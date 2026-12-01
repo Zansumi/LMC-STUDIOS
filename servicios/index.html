@@ -982,9 +982,33 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
 .foot-mail{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;margin-top:12px;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere;transition:color .2s}
 .foot-mail i{color:var(--red-soft);font-size:.85rem}
 .foot-mail:hover{color:var(--text)}
+
+/* ===== BLACK FRIDAY ===== */
+.bf-cd{font-variant-numeric:tabular-nums;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:8px;font-size:.9rem}
+.bf-banner{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:11px 4vw;background:linear-gradient(90deg,#7a0a14,#e0212f 50%,#7a0a14);background-size:200% 100%;animation:bfmove 6s linear infinite;color:#fff;text-align:center;font-weight:700;letter-spacing:.02em;border-bottom:1px solid rgba(255,255,255,.25)}
+@keyframes bfmove{to{background-position:200% 0}}
+.bf-banner .bf-tag{background:#000;color:#fff;padding:3px 10px;border-radius:999px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase}
+.bf-banner b{font-size:1.02rem}
+.bf-banner button{font:inherit;font-size:.82rem;font-weight:700;color:#e0212f;background:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;transition:transform .2s}
+.bf-banner button:hover{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){.bf-banner{animation:none}}
+.nv-bf .nv-tw-body{display:block;text-align:center;padding:18px 28px}
+.nv-bf .bf-big{font-size:clamp(2.6rem,6vw,4.2rem);font-weight:800;color:#ff2a38;line-height:1}
+.nv-bf p{margin:10px auto;max-width:46ch;color:var(--muted)}
+.nv-bf .bf-btn{margin-top:8px;font:inherit;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:999px;padding:9px 20px;cursor:pointer}
+#bfModal{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;padding:4vw;background:rgba(0,0,0,.78)}
+#bfModal.open{display:flex}
+#bfModal .bf-doc{background:var(--panel);color:var(--text);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:10px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:28px clamp(18px,4vw,40px)}
+#bfModal .bf-seal{text-align:center;font:700 .74rem var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--red-soft)}
+#bfModal h2{text-align:center;font-size:1.35rem;margin:8px 0 4px}
+#bfModal .bf-sub{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:18px}
+#bfModal h4{margin:16px 0 4px;font-size:.95rem;color:var(--red-soft)}
+#bfModal p{font-size:.92rem;line-height:1.6;margin:0 0 6px}
+#bfModal .bf-close{float:right;font:inherit;font-weight:700;background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:4px 12px;cursor:pointer}
 </style>
 </head>
 <body>
+<div class="bf-banner" id="bfBanner" role="region" aria-label="Oferta Black Friday"><span class="bf-tag">Black Friday</span><b>99% de descuento en eventos de Minecraft · hasta el 3 de diciembre</b><span class="bf-cd" id="bfCd"></span><button type="button" data-bf-open>Ver términos y condiciones</button></div>
 
 <div class="topbar">Orgullosos partners de <a class="tb-logo" href="https://www.minemu.net/" target="_blank" rel="noopener"><img src="assets/color%20degradado.png" alt="" aria-hidden="true"><span>Minemu Hosting</span></a></div>
 
@@ -1116,6 +1140,7 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
             <li><b>04</b>Pruebas</li>
             <li><b>05</b>Producción</li>
           </ol>
+          <p class="flow-note"><b>Producción y hosting:</b> dependerán de la duración del evento. En caso de durar más de 10 días, el hosting deberá ser cubierto por el cliente y el estudio ofertará un precio exclusivo para la producción mediante Minemu Hosting. No trabajamos fuera de ese hosting; su coste va por separado y no se incluye dentro del presupuesto para el desarrollo.</p>
         </div>
         <figure class="svc-video">
           <div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/ColQa3lkBs8?rel=0&amp;playsinline=1" title="Video de LMC Studios ™" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
@@ -1405,6 +1430,12 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
   <section><div class="wrap legal-doc">
     <h2>Aviso legal y condiciones de uso</h2>
     <p class="upd">Última actualización: 13 de noviembre de 2026</p>
+    <div class="bf-temp" data-bf-temp style="border:1px solid var(--red);border-radius:10px;padding:16px 20px;margin:0 0 28px;background:rgba(224,33,47,.08)">
+      <h3 style="margin:0 0 8px">Aviso temporal · Campaña «Black Friday»</h3>
+      <p>Hasta el 3 de diciembre de 2026 (hora local de quien visita el Sitio), cualquier oferta de eventos personalizados de Minecraft tiene un 99 % de descuento, por tiempo limitado o hasta agotar existencias. Ofrecemos disculpas por lo tardío de nuestras ofertas.</p>
+      <p>Los eventos tienen una duración máxima de 8 días; a partir de ese límite el hosting corre por cuenta del cliente, y el desarrollo es totalmente gratuito. El hosting se contrata únicamente mediante Minemu Hosting, con coste aparte.</p>
+      <p><a href="#" data-bf-open>Ver términos y condiciones completos</a></p>
+    </div>
     <p>Este documento regula el acceso y el uso del sitio web <b>lmcstudios.art</b> (en adelante, el «Sitio»). Al navegar por el Sitio aceptas lo que aquí se indica. Si no estás de acuerdo, te pedimos que no lo utilices.</p>
 
     <h3>1. Identificación del titular</h3>
@@ -1557,6 +1588,12 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
   <section><div class="wrap legal-doc">
     <h2>Política de cookies</h2>
     <p class="upd">Última actualización: 13 de noviembre de 2026</p>
+    <div class="bf-temp" data-bf-temp style="border:1px solid var(--red);border-radius:10px;padding:16px 20px;margin:0 0 28px;background:rgba(224,33,47,.08)">
+      <h3 style="margin:0 0 8px">Aviso temporal · Campaña «Black Friday»</h3>
+      <p>Hasta el 3 de diciembre de 2026 (hora local de quien visita el Sitio), cualquier oferta de eventos personalizados de Minecraft tiene un 99 % de descuento, por tiempo limitado o hasta agotar existencias. Ofrecemos disculpas por lo tardío de nuestras ofertas.</p>
+      <p>Los eventos tienen una duración máxima de 8 días; a partir de ese límite el hosting corre por cuenta del cliente, y el desarrollo es totalmente gratuito. El hosting se contrata únicamente mediante Minemu Hosting, con coste aparte.</p>
+      <p><a href="#" data-bf-open>Ver términos y condiciones completos</a></p>
+    </div>
     <p>Esta política explica qué cookies y tecnologías similares pueden usarse en <b>lmcstudios.art</b>, para qué sirven y cómo puedes controlarlas.</p>
 
     <h3>1. Qué son las cookies</h3>
@@ -1996,11 +2033,13 @@ const DISCORD_ANUNCIO = {
     <div class="nv-tw-head"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><div><h3>Noticias del studio <span class="tag-new" data-until="2026-12-10">Nuevo</span></h3><span>Lo más reciente en @LMCStudi0s</span></div></div>
     <div class="nv-tw-body" id="tw-embed"><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none" data-lang="es"><a href="https://twitter.com/LMCStudi0s/status/2126102263806546043">Ver el último tuit del studio</a></blockquote></div>
     <a class="nv-tw-foot" href="https://x.com/LMCStudi0s/status/2126102263806546043" target="_blank" rel="noopener">Ver en X<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>`;
-  const slide = s => s.tweet ? tweetSlide : `<a class="nv-slide${s.img ? '' : ' tease'}" href="${esc(s.href)}"${s.ext ? ' target="_blank" rel="noopener"' : ''}>
+  const bfSlide = `<div class="nv-slide nv-tweet nv-bf"><div class="nv-tw-head"><i class="fa-solid fa-tags" aria-hidden="true"></i><div><h3>Black Friday <span class="tag-new" data-until="2026-12-10">Nuevo</span></h3><span>Noticias del studio · @LMCStudi0s</span></div></div><div class="nv-tw-body"><div><div class="bf-big">99% OFF</div><p>A partir de hoy, cualquier oferta de eventos de Minecraft tiene un 99% de descuento, válido hasta el 3 de diciembre. Se aplican términos y condiciones.</p><p>Ofrecemos disculpas por lo tardío de nuestras ofertas.</p><button class="bf-btn" type="button" data-bf-open>Ver términos y condiciones</button></div></div></div>`;
+  const slide = s => s.bf ? bfSlide : s.tweet ? tweetSlide : `<a class="nv-slide${s.img ? '' : ' tease'}" href="${esc(s.href)}"${s.ext ? ' target="_blank" rel="noopener"' : ''}>
     <div class="nv-img"${s.img ? ` style="--bg:url('${encodeURI(s.img)}')"` : ''}>${s.img ? `<img src="${encodeURI(s.img)}" alt="" loading="lazy">` : ''}</div>
     <div class="nv-txt"><span class="nv-badge"><i></i><b>${esc(s.badge)}</b></span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><span class="nv-more">Ver detalles</span></div></a>`;
   /* Para editar las novedades: cambia esta lista (badge = etiqueta, title, desc, href, img) */
   const list = [
+    ...(Date.now() < new Date(2026,11,4).getTime() ? [{bf:true}] : []),
     {tweet:true},
     {badge:'Beta', title:'LMC Launcher', desc:'Launcher de uso exclusivo para eventos. En beta, en espera de ser lanzado.', href:'/launcher', img:A + 'lmcstudios.png'},
     ...projects.filter(p => p.news).slice(0, 4).map(p => ({badge:p.status || p.cat, title:p.name, desc:p.desc, href:'/proyecto/' + p.slug, img:A + p.img})),
@@ -2529,5 +2568,44 @@ buildLights();place();apply();
 })();
 </script>
 <!-- xmas:end -->
+<div id="bfModal" role="dialog" aria-modal="true" aria-labelledby="bfTitle"><div class="bf-doc">
+<button class="bf-close" type="button" data-bf-close>Cerrar ✕</button>
+<div class="bf-seal">LMC Studios ™ · Comunicado oficial</div>
+<h2 id="bfTitle">Términos y Condiciones de la Campaña «Black Friday»</h2>
+<div class="bf-sub">Disposiciones generales · Vigencia hasta el 3 de diciembre de 2026</div>
+<h4>Preámbulo</h4>
+<p>LMC Studios ™, en ejercicio de sus facultades y en atención a su comunidad, hace del conocimiento público la presente campaña. Reconocemos con total transparencia que nuestras ofertas llegan con retraso respecto a la fecha habitual de Black Friday, por lo que <b>pedimos disculpas por la tardanza</b> y agradecemos la paciencia de quienes confían en nosotros.</p>
+<h4>Artículo 1. Objeto</h4>
+<p>La presente campaña otorga un descuento del 99 % sobre cualquier oferta de eventos personalizados de Minecraft ofrecida por LMC Studios ™.</p>
+<h4>Artículo 2. Vigencia</h4>
+<p>La campaña rige a partir de su publicación y hasta el 3 de diciembre de 2026, o hasta agotar existencias, lo que ocurra primero. Se trata de una oferta por tiempo limitado.</p>
+<h4>Artículo 3. Duración máxima de los eventos</h4>
+<p>Los eventos acogidos a esta campaña tendrán una duración máxima de 8 (ocho) días. A partir de ese límite, el costo del hosting correrá por cuenta del cliente.</p>
+<h4>Artículo 4. Desarrollo</h4>
+<p>El desarrollo del evento es totalmente gratuito, sin perjuicio de lo dispuesto sobre el hosting en el artículo anterior.</p>
+<h4>Artículo 5. Hosting</h4>
+<p>El hosting se contrata exclusivamente a través de Minemu Hosting, con costo independiente que no forma parte del presupuesto de desarrollo.</p>
+<h4>Artículo 6. Disponibilidad</h4>
+<p>Los cupos son limitados. LMC Studios ™ podrá dar por concluida la campaña al agotarse las existencias, sin necesidad de aviso previo.</p>
+<h4>Artículo 7. Disposición final</h4>
+<p>LMC Studios ™ se reserva el derecho de interpretar y aclarar los presentes términos. La participación en la campaña implica su aceptación. Para cualquier consulta, diríjase a la sección de Contacto.</p>
+</div></div>
+<script>
+(function(){var m=document.getElementById('bfModal');if(!m)return;
+function o(){m.classList.add('open');}function c(){m.classList.remove('open');}
+document.addEventListener('click',function(e){if(e.target.closest('[data-bf-open]')){e.preventDefault();o();}else if(e.target.closest('[data-bf-close]')||e.target===m){c();}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')c();});})();
+</script>
+<script>
+(function(){var END=new Date(2026,11,4,0,0,0).getTime();
+function done(){['bfBanner'].forEach(function(i){var e=document.getElementById(i);if(e)e.remove();});document.querySelectorAll('[data-bf-temp]').forEach(function(e){e.remove();});var m=document.getElementById('bfModal');if(m)m.remove();return true;}
+if(Date.now()>=END){done();return;}
+var cd=document.getElementById('bfCd');
+function p(n){return String(n).padStart(2,'0');}
+function tick(){var d=END-Date.now();if(d<=0){done();clearInterval(t);return;}
+var s=Math.floor(d/1000),dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+if(cd)cd.textContent='Termina en '+(dd?dd+'d ':'')+p(h)+':'+p(m)+':'+p(x);}
+var t=setInterval(tick,1000);tick();})();
+</script>
 </body>
 </html>
