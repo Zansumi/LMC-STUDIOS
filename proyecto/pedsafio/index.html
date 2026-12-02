@@ -1004,26 +1004,6 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
 .nav ul.sub a:hover{color:#fff;background:#0e0e0f}
 @media(max-width:900px){.nav ul.sub{display:none!important}}
 [data-theme=light] .nav ul.sub{background:var(--bg)}
-/* equipo: lista sobria sobre negro */
-.org{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:clamp(30px,4vw,48px)!important;direction:ltr!important;max-width:900px;margin-inline:auto}
-.org .tier,.org .tier-grid{direction:ltr!important;flex:none!important;grid-column:auto!important;margin:0!important;padding:0!important;border:0!important}
-.org .tier-label{justify-content:flex-start;margin-bottom:12px}
-.org .tier-label::before{display:none}
-.org .tier-label h3{color:var(--muted)}
-.org .tier-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;max-width:none!important;background:#000;border:1px solid var(--line)!important;border-radius:10px;overflow:hidden}
-.org .member,.org .tier-1 .member,.org .tier-2 .member,.org .tier-3 .member{display:grid!important;grid-template-columns:64px minmax(0,1fr) auto;column-gap:18px;row-gap:6px;align-items:center;text-align:left;justify-items:start;padding:20px 24px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0;background:transparent!important;box-shadow:none!important;scroll-margin-top:110px}
-.org .tier-grid>.member:last-child{border-bottom:0!important}
-.org .member:hover{background:#0b0b0c!important}
-.org .member>img,.org .member>.av-ini{grid-column:1!important;grid-row:1/span 4!important;width:64px!important;height:64px!important;font-size:1.5rem;border:1px solid var(--line2)!important;transform:none!important;align-self:start}
-.org .member h3{grid-column:2;grid-row:1;font-size:1.15rem!important;overflow-wrap:anywhere}
-.org .member .rank{grid-column:2;grid-row:2;background:none!important;border:0!important;padding:0!important;color:var(--red-soft)!important;font-size:.72rem}
-.org .member .tags{grid-column:2/-1;grid-row:3;justify-content:flex-start}
-.org .member p{grid-column:2/-1;grid-row:4;font-size:.9rem!important;color:var(--muted)}
-.org .member>a.link,.org .member>.handle,.org .member>a.link.pill{grid-column:3!important;grid-row:1/span 2!important;margin:0!important;align-self:center;justify-self:end;white-space:nowrap}
-.org .tg{background:transparent;color:var(--muted);border-color:var(--line)}
-@media(max-width:640px){.org .member,.org .tier-1 .member,.org .tier-2 .member,.org .tier-3 .member{grid-template-columns:52px minmax(0,1fr);padding:16px!important}
-.org .member>img,.org .member>.av-ini{width:52px!important;height:52px!important}
-.org .member>a.link,.org .member>.handle,.org .member>a.link.pill{grid-column:2!important;grid-row:auto!important;justify-self:start;margin-top:6px!important}}
 /* banner BF */
 .bf-banner a.bf-link{font:inherit;font-size:.82rem;font-weight:700;color:#e0212f;background:#fff;border:0;border-radius:999px;padding:6px 14px;transition:transform .2s;display:inline-block}
 .bf-banner a.bf-link:hover{transform:scale(1.06)}
@@ -1040,6 +1020,64 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
 .bf-pimg img{display:block;width:100%;height:105px;object-fit:contain}
 .bf-pf{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.8rem}
 .bf-pf a{font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:7px 16px}
+
+/* ===== V3: color, sobriedad y novedades ===== */
+:root{--a2:#ff9f1c;--a3:#2ec4b6;--a4:#8b7bff}
+.btn.primary{background:linear-gradient(135deg,#e0212f,#ff5a36);border-color:transparent}
+.eyebrow{background:linear-gradient(90deg,var(--red-soft),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.sec-head h2::after{content:"";display:block;width:56px;height:3px;border-radius:3px;margin-top:16px;background:linear-gradient(90deg,var(--red),var(--a2))}
+.sv,.p-feat,.prod,.dl-card,.card,.flow2 li{--ac:var(--red);box-shadow:inset 0 2px 0 var(--ac)}
+.sv:nth-child(4n+2),.p-feat:nth-child(4n+2),.prod:nth-child(4n+2),.flow2 li:nth-child(4n+2){--ac:var(--a2)}
+.sv:nth-child(4n+3),.p-feat:nth-child(4n+3),.prod:nth-child(4n+3),.flow2 li:nth-child(4n+3){--ac:var(--a3)}
+.sv:nth-child(4n+4),.p-feat:nth-child(4n+4),.prod:nth-child(4n+4),.flow2 li:nth-child(4n+4){--ac:var(--a4)}
+.p-feat:hover,.card:hover{box-shadow:inset 0 2px 0 var(--ac)}
+.sv>i,.p-feat>i,.prod>i{color:var(--ac)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,#e0212f,#ff5a36);color:#fff;border-color:transparent}
+.member{scroll-margin-top:110px}
+/* flechita del menú */
+.nav ul li.has-sub>a .car{display:inline-block;width:6px;height:6px;margin-left:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);position:relative;top:-2px;transition:transform .25s}
+.nav ul li.has-sub:hover>a .car,.nav ul li.has-sub:focus-within>a .car{transform:rotate(225deg);top:1px}
+.nav ul.sub-proj{max-height:70vh;overflow:auto;min-width:240px}
+/* produccion */
+.flow2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;list-style:none;padding:0;margin:0 0 20px}
+.flow2 li{padding:18px 16px;border:1px solid var(--line);border-radius:10px;background:#000}
+.flow2 li b{display:block;font:800 1.5rem var(--display);color:var(--ac);margin-bottom:6px}
+.flow2 h4{font-size:1rem;margin-bottom:6px}
+.flow2 p{font-size:.85rem;color:var(--muted);line-height:1.5}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.prod{padding:20px;border:1px solid var(--line);border-radius:10px;background:#000}
+.prod>i{display:block;font-size:1.3rem;margin-bottom:10px}
+.prod h4{font-size:1.02rem;margin-bottom:6px}
+.prod p{font-size:.9rem;color:var(--muted);line-height:1.55}
+/* es tiempo de cocinar */
+.cook-sec{padding:clamp(28px,4vw,48px) 0 0}
+.cook{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:22px 26px;border:1px solid rgba(255,159,28,.45);border-radius:12px;background:linear-gradient(90deg,rgba(255,159,28,.14),transparent 70%),#000}
+.cook-tag{font:700 .72rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:#1a1100;background:var(--a2);border-radius:999px;padding:5px 12px}
+.cook h3{font-size:clamp(1.2rem,2.4vw,1.6rem)}
+.cook p{flex:1 1 280px;color:var(--muted);margin:0}
+.cook-wrap{margin-bottom:28px}
+/* launcher proximamente */
+.soon-screen{display:grid;justify-items:center;text-align:center;gap:16px;padding:clamp(48px,9vw,110px) 0}
+.soon-screen h2{font-size:clamp(1.4rem,3vw,2rem);color:var(--muted)}
+.soon-big{font:800 clamp(2.6rem,9vw,6rem)/1 var(--display);background:linear-gradient(90deg,var(--red-soft),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.03em;margin:0}
+.soon-screen p{max-width:52ch;color:var(--muted)}
+/* formulario */
+.fld select{width:100%;font:inherit;color:inherit;background:transparent;border:0;outline:0;padding:0;appearance:none;cursor:pointer}
+.fld select option{background:#111;color:#fff}
+/* novedades mas grandes y ordenadas */
+@media(min-width:1000px){.hero .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important}}
+.nv-stage{min-height:0!important;height:clamp(500px,42vw,590px);border:1px solid var(--line2)!important;border-radius:14px!important;box-shadow:none!important;background:#0b0b0c}
+.nv-arrow{display:grid!important;place-items:center;opacity:0;transition:opacity .25s,border-color .25s,background .25s}
+.nv-stage:hover .nv-arrow,.nv-arrow:focus-visible{opacity:1}
+.nv-txt{bottom:clamp(24px,3vw,34px)}
+.nv-slide.nv-tweet{background:#0b0b0c}
+.nv-tw-body{padding:12px 20px 14px!important}
+.nv-bf{overflow:hidden}
+.bf-post{height:100%;padding:22px clamp(22px,4vw,46px)!important;gap:14px!important;justify-content:center}
+.bf-ph img{width:48px;height:48px}
+.bf-pt{font-size:1.02rem!important}
+.bf-pimg img{height:200px!important;object-fit:contain!important}
+.nv-dots{margin-top:16px}
 /* ===== BLACK FRIDAY ===== */
 .bf-cd{font-variant-numeric:tabular-nums;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:8px;font-size:.9rem}
 .bf-banner{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:11px 4vw;background:linear-gradient(90deg,#7a0a14,#e0212f 50%,#7a0a14);background-size:200% 100%;animation:bfmove 6s linear infinite;color:#fff;text-align:center;font-weight:700;letter-spacing:.02em;border-bottom:1px solid rgba(255,255,255,.25)}
@@ -1077,9 +1115,9 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
     <ul id="menu">
       <li><a href="/" data-link="inicio">Inicio</a></li>
       <li><a href="/servicios" data-link="servicios">Servicios</a></li>
-      <li><a href="/proyectos" data-link="proyectos">Proyectos</a></li>
+      <li class="has-sub"><a href="/proyectos" data-link="proyectos">Proyectos<span class="car" aria-hidden="true"></span></a><ul class="sub sub-proj" aria-label="Proyectos"><li><a href="/proyecto/zoulcraft">ZOULCRAFT</a></li><li><a href="/proyecto/lmc-battles">LMC Battles</a></li><li><a href="/proyecto/destruye-el-nexus">Destruye el Nexus</a></li><li><a href="/proyecto/pedsafio">PEDSAFIO</a></li><li><a href="/proyecto/deadlands-smp">DeadLands SMP</a></li><li><a href="/proyecto/lmc-project">LMC Project</a></li><li><a href="/proyecto/skyblock-de-los-panas">Skyblock de los Panas</a></li><li><a href="/proyecto/team-lmcraft-roleplay">Team LMCraft Roleplay</a></li><li><a href="/proyecto/exodo-smp">EXODO SMP</a></li><li><a href="/proyecto/hardcore-of-elite">Hardcore Of Elite</a></li><li><a href="/proyecto/oshanzumi">OshanZumi</a></li><li><a href="/proyecto/sumixcraft">SumixCraft</a></li><li><a href="/proyecto/zanfirxz">ZanFirxz</a></li></ul></li>
       <li><a href="/launcher" data-link="launcher">Launcher</a></li>
-      <li class="has-sub"><a href="/estudio" data-link="estudio">Equipo</a><ul class="sub" aria-label="Integrantes del equipo"><li><a href="/estudio#m-zansumi">Zansumi</a></li><li><a href="/estudio#m-iwanmc">IwanMC</a></li><li><a href="/estudio#m-zfrixz">zFrixz</a></li><li><a href="/estudio#m-theandreuspr">TheandreusPR</a></li><li><a href="/estudio#m-yokiu">Yokiu</a></li><li><a href="/estudio#m-tony">Tony</a></li><li><a href="/estudio#m-narell">Narell</a></li><li><a href="/estudio#m-x">ᴛᴜᴛᴏxᴛᴠ</a></li><li><a href="/estudio#m-fhideo2o2l">fhideo2o2l</a></li></ul></li>
+      <li class="has-sub"><a href="/estudio" data-link="estudio">Equipo<span class="car" aria-hidden="true"></span></a><ul class="sub" aria-label="Integrantes del equipo"><li><a href="/estudio#m-zansumi">Zansumi</a></li><li><a href="/estudio#m-iwanmc">IwanMC</a></li><li><a href="/estudio#m-zfrixz">zFrixz</a></li><li><a href="/estudio#m-theandreuspr">TheandreusPR</a></li><li><a href="/estudio#m-yokiu">Yokiu</a></li><li><a href="/estudio#m-tony">Tony</a></li><li><a href="/estudio#m-narell">Narell</a></li><li><a href="/estudio#m-x">ᴛᴜᴛᴏxᴛᴠ</a></li><li><a href="/estudio#m-fhideo2o2l">fhideo2o2l</a></li></ul></li>
       <li><a href="/partners" data-link="partners">Partners</a></li>
       <li><a href="/contacto" data-link="contacto">Contacto</a></li>
     </ul>
@@ -1119,6 +1157,8 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
       </div>
     </div>
   </section>
+
+  <section class="cook-sec"><div class="wrap"><div class="cook"><span class="cook-tag">Próximamente</span><h3>Es tiempo de cocinar 🍳</h3><p>Algo se está cocinando en el estudio: un nuevo evento aún sin anunciar. Mantente atento a nuestras redes.</p></div></div></section>
 
   <section class="studio">
     <div class="wrap">
@@ -1190,14 +1230,18 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
             <article class="sv"><i class="fa-solid fa-cubes" aria-hidden="true"></i><div><h3>Experiencias a medida</h3><p>Survival, roleplay, minijuegos y competiciones.</p></div></article>
           </div>
           <h3 class="flow-h">Cómo trabajamos</h3>
-          <ol class="flow">
-            <li><b>01</b>Aprobación</li>
-            <li><b>02</b>Concepto</li>
-            <li><b>03</b>Desarrollo</li>
-            <li><b>04</b>Pruebas</li>
-            <li><b>05</b>Producción</li>
+          <ol class="flow2">
+            <li><b>01</b><h4>Aprobación</h4><p>Revisamos tu idea y confirmamos que podemos llevarla a cabo.</p></li>
+            <li><b>02</b><h4>Concepto</h4><p>Definimos contigo las mecánicas, el estilo y el alcance del evento.</p></li>
+            <li><b>03</b><h4>Desarrollo</h4><p>Construimos mapas, plugins, mods y la identidad visual.</p></li>
+            <li><b>04</b><h4>Pruebas</h4><p>Probamos todo con un grupo reducido antes del lanzamiento.</p></li>
+            <li><b>05</b><h4>Producción</h4><p>Lanzamos el evento y damos soporte técnico mientras dure.</p></li>
           </ol>
-          <p class="flow-note"><b>Producción y hosting:</b> dependerán de la duración del evento. En caso de durar más de 10 días, el hosting deberá ser cubierto por el cliente y el estudio ofertará un precio exclusivo para la producción mediante Minemu Hosting. No trabajamos fuera de ese hosting; su coste va por separado y no se incluye dentro del presupuesto para el desarrollo.</p>
+          <div class="prod-grid">
+            <article class="prod"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i><h4>Presupuesto a medida</h4><p>El precio de cada evento nuevo varía según sus especificaciones. Con tu idea armamos un presupuesto para el desarrollo.</p></article>
+            <article class="prod"><i class="fa-regular fa-clock" aria-hidden="true"></i><h4>Duración del evento</h4><p>La producción y el hosting dependen de cuánto dure. Si el evento supera los 10 días, el hosting lo cubre el cliente.</p></article>
+            <article class="prod"><i class="fa-solid fa-server" aria-hidden="true"></i><h4>Solo Minemu Hosting</h4><p>No trabajamos fuera de Minemu Hosting. El estudio ofrece un precio exclusivo para la producción con ellos. Su coste va por separado y no está incluido en el presupuesto de desarrollo.</p></article>
+          </div>
         </div>
         <figure class="svc-video">
           <div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/ColQa3lkBs8?rel=0&amp;playsinline=1" title="Video de LMC Studios ™" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
@@ -1216,6 +1260,7 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
         <h2>Proyectos</h2>
         <p>Eventos, servidores y experiencias en las que ha participado LMC Studios ™, solo o junto a otros equipos.</p>
       </div>
+      <div class="cook-wrap"><div class="cook"><span class="cook-tag">Próximamente</span><h3>Es tiempo de cocinar 🍳</h3><p>Algo se está cocinando en el estudio: un nuevo evento aún sin anunciar. Mantente atento a nuestras redes.</p></div></div>
       <div class="filters" role="group" aria-label="Filtrar proyectos">
         <button class="chip" data-f="all" aria-pressed="true">Todos</button>
         <button class="chip" data-f="Eventos" aria-pressed="false">Eventos</button>
@@ -1233,38 +1278,18 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
 <div class="page" data-page="launcher" tabindex="-1">
   <section class="launcher">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="beta-pill"><i aria-hidden="true"></i>En beta</span>
-        <h2>LMC Launcher</h2>
-        <p>Nuestro launcher está en beta, en espera de ser lanzado. Mira nuestras redes para saber más próximamente. Launcher de uso exclusivo para eventos.</p>
-      </div>
-      <div class="socials" aria-label="Redes sociales de LMC Studios">
-        <a href="https://x.com/LMCStudi0s" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter"></i></a>
-        <a href="https://discord.gg/jCFjYJ5Eye" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>
-        <a href="https://www.tiktok.com/@lmcstudi0s" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-        <a href="https://www.instagram.com/lmcstudi0s/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.youtube.com/@LMC_Studi0s" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-      </div>
-      <div class="dl-grid">
-        <article class="dl-card">
-          <i class="fa-solid fa-download" aria-hidden="true"></i>
-          <h3>Versión estándar</h3>
-          <span class="dl-ver">v0.4.0 · No premium</span>
-          <p>Versión temprana del launcher, aún con errores. Ayúdanos con tu feedback mediante nuestro Discord oficial.</p>
-          <span class="btn ghost off" aria-disabled="true"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>No disponible · Mantenimiento · Actualización próxima</span>
-          <p class="jar-hint">Es un archivo .jar: necesitas Java instalado para ejecutarlo.</p>
-        </article>
-        <article class="dl-card soon" aria-disabled="true">
-          <i class="fa-solid fa-crown" aria-hidden="true"></i>
-          <h3>Versión Premium</h3>
-          <span class="dl-ver">Próximamente</span>
-          <p>La versión premium estará disponible próximamente. Síguenos en nuestras redes para enterarte cuando salga.</p>
-          <span class="btn ghost"><i class="fa-solid fa-lock" aria-hidden="true"></i>No disponible aún</span>
-        </article>
-      </div>
-      <div class="beta-note">
-        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-        <p><b>Versión temprana.</b> El launcher todavía puede presentar errores. Ayúdanos con tu feedback mediante nuestro <a href="https://discord.gg/jCFjYJ5Eye" target="_blank" rel="noopener">Discord oficial</a>.</p>
+      <div class="soon-screen">
+        <span class="beta-pill"><i aria-hidden="true"></i>LMC Launcher</span>
+        <p class="soon-big">Próximamente</p>
+        <h2>Launcher exclusivo para nuestros eventos</h2>
+        <p>Estamos trabajando en él. Síguenos en nuestras redes para enterarte cuando salga.</p>
+        <div class="socials" aria-label="Redes sociales de LMC Studios">
+          <a href="https://x.com/LMCStudi0s" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://discord.gg/jCFjYJ5Eye" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>
+          <a href="https://www.tiktok.com/@lmcstudi0s" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="https://www.instagram.com/lmcstudi0s/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.youtube.com/@LMC_Studi0s" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
       </div>
     </div>
   </section>
@@ -1469,8 +1494,14 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
             <label class="fld"><input name="correo" type="email" required autocomplete="email" inputmode="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" placeholder="Correo electrónico *" aria-label="Correo electrónico"><i class="fa-regular fa-envelope" aria-hidden="true"></i></label>
           </div>
           <label class="fld"><input name="asunto" required placeholder="Asunto *" aria-label="Asunto"><i class="fa-solid fa-align-left" aria-hidden="true"></i></label>
+                    <div class="two">
+            <label class="fld"><input name="presupuesto" required placeholder="Presupuesto disponible (ej. 50 USD) *" aria-label="Presupuesto disponible"><i class="fa-solid fa-wallet" aria-hidden="true"></i></label>
+            <label class="fld"><select name="plataforma" required aria-label="Plataforma de contacto"><option value="Discord">Contactarme por Discord</option><option value="X (Twitter)">Contactarme por X / Twitter</option></select><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></label>
+          </div>
+          <label class="fld"><input name="usuario" required placeholder="Tu usuario de Discord o X (ej. @usuario) *" aria-label="Usuario de Discord o X"><i class="fa-solid fa-at" aria-hidden="true"></i></label>
           <div class="fld area"><label for="f-msg">Mensaje <b>*</b></label><textarea id="f-msg" name="mensaje" rows="5" required placeholder="Escribe tu mensaje para nosotros aquí."></textarea></div>
           <p class="hint">Recuerda incluir tu idea, el servicio que necesitas, la fecha estimada y el número de participantes.</p>
+          <p class="hint">Te contactaremos por el Discord o X que indiques y el seguimiento de tu proyecto se hará mediante un ticket en nuestro Discord.</p>
           <p class="consent-note">Al enviar el mensaje aceptas que usemos tus datos solo para responderte, según el <a href="/privacidad">aviso de privacidad</a>.</p>
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
           <div class="row"><button class="btn primary" type="submit">Enviar mensaje</button><button class="btn ghost" type="button" id="copy-msg">Copiar mensaje</button></div>
@@ -2001,15 +2032,15 @@ const projects = [
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · presentación, mapa y setup"}, {"name": "zFrixz", "role": "Presentación y coordinación"}, {"name": "Oshawott0M", "role": "Setup base (OshanZumi)"}]}},
 
   {name:'DeadLands SMP', cat:'Roleplay y experiencias', img:'COMISION_ANDREUS_WASA.png', date:'2026-05-17', dateLabel:'17 may 2026', dateNote:'Finalización', news:true,
-   desc:'SMP de lore y roleplay durante mes y medio, con cine comunitario incluido.',
-   credit:'LMC Studios ™', url:'https://x.com/DeadLandsSMP/status/2055123133535867182', status:'Evento terminado',
+   desc:'SMP de lore y roleplay dirigido por TheandreusPR, con mes y medio de duración y cine comunitario incluido.',
+   credit:'TheandreusPR (dirección e idea original) y LMC Studios ™', url:'https://x.com/DeadLandsSMP/status/2055123133535867182', status:'Evento terminado',
    details:{
      stats:[{icon:'fa-solid fa-users', value:'20', label:'Pico de jugadores'},{icon:'fa-regular fa-clock', value:'1.5 meses', label:'De duración'},{icon:'fa-solid fa-microchip', value:'Mohist 1.21.1', label:'Loader'}],
-     long:['Evento hecho por LMC Studios como iniciativa de nuevos proyectos en el estudio, de los primeros en concretarse y con una duración de mes y medio. Lore, roleplay y una experiencia inmersiva con mods gratuitos, producida por LMC Studios.',
+     long:['Dirigido y con idea original de TheandreusPR, este evento fue hecho por LMC Studios como iniciativa de nuevos proyectos en el estudio, de los primeros en concretarse y con una duración de mes y medio. Lore, roleplay y una experiencia inmersiva con mods gratuitos, producida por LMC Studios.',
        'Con aportaciones de Santiagovlog, que ayudó a LMC Studios a convertirlo en un servidor muy entretenido: cumpleaños, series en un cine comunitario y más. Marcó un antes y un después en el estudio.'],
-     points:["Idea de Juliokingdom, ElMarcoPlays y LMC Studios; concluyó el 17 de mayo de 2026 tras mes y medio de actividad.", "Migrado de Mohist 1.20.1 a 1.21.1 con apoyo de Santiagovlog; modpack optimizado por Raulcasual_07.", "El costo del host contó con el respaldo económico de Emcant.", "Picos de 20 jugadores simultáneos, con hosting de Minemu Hosting y promoción desde @DeadLandsSMP en X.", "Fue uno de los proyectos más grandes del estudio hasta ser superado por ZOULCRAFT."],
+     points:["Idea original y dirección de TheandreusPR, con aportes de Juliokingdom, ElMarcoPlays y LMC Studios; concluyó el 17 de mayo de 2026 tras mes y medio de actividad.", "Migrado de Mohist 1.20.1 a 1.21.1 con apoyo de Santiagovlog; modpack optimizado por Raulcasual_07.", "El costo del host contó con el respaldo económico de Emcant.", "Picos de 20 jugadores simultáneos, con hosting de Minemu Hosting y promoción desde @DeadLandsSMP en X.", "Fue uno de los proyectos más grandes del estudio hasta ser superado por ZOULCRAFT."],
      links:[{label:'Cine comunitario', url:'https://x.com/LMCStudi0s/status/2056803443797360729/video/1', icon:'fa-brands fa-x-twitter'},{label:'Créditos finales', url:'https://x.com/LMCStudi0s/status/2056226683246563512/video/1', icon:'fa-brands fa-x-twitter'}],
-     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · producción, dirección y migración"}, {"name": "Juliokingdom", "role": "Idea original"}, {"name": "ElMarcoPlays", "role": "Idea original"}, {"name": "Santiagovlog", "role": "Apoyo en desarrollo y dinámicas"}, {"name": "Raulcasual_07", "role": "Optimización del modpack"}, {"name": "Emcant", "role": "Apoyo económico"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
+     team:[{"name": "TheandreusPR", "role": "Director e idea original"}, {"name": "LMC Studios ™", "role": "Equipo de desarrollo · producción, dirección y migración"}, {"name": "Juliokingdom", "role": "Idea original"}, {"name": "ElMarcoPlays", "role": "Idea original"}, {"name": "Santiagovlog", "role": "Apoyo en desarrollo y dinámicas"}, {"name": "Raulcasual_07", "role": "Optimización del modpack"}, {"name": "Emcant", "role": "Apoyo económico"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
 
   {name:'ZOULCRAFT', cat:'Eventos', img:'zoulcraft.gif', date:'2026-10-09', dateLabel:'9 oct 2026', dateNote:'Finalización', news:true, status:'Evento terminado',
    desc:'Evento de supervivencia en el que 60 participantes compiten por sobrevivir a una invasión zombie.',
@@ -2113,8 +2144,8 @@ const DISCORD_ANUNCIO = {
   const d = DISCORD_ANUNCIO, root = document.getElementById('news');
   const tweetSlide = `<div class="nv-slide nv-tweet">
     <div class="nv-tw-head"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><div><h3>Noticias del studio <span class="tag-new" data-until="2026-12-10">Nuevo</span></h3><span>Lo más reciente en @LMCStudi0s</span></div></div>
-    <div class="nv-tw-body" id="tw-embed"><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none" data-lang="es"><a href="https://twitter.com/LMCStudi0s/status/2126102263806546043">Ver el último tuit del studio</a></blockquote></div>
-    <a class="nv-tw-foot" href="https://x.com/LMCStudi0s/status/2126102263806546043" target="_blank" rel="noopener">Ver en X<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>`;
+    <div class="nv-tw-body" id="tw-embed"><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none" data-lang="es"><a href="https://twitter.com/LMCStudi0s/status/2127911628847149518">Ver el último tuit del studio</a></blockquote></div>
+    <a class="nv-tw-foot" href="https://x.com/LMCStudi0s/status/2127911628847149518" target="_blank" rel="noopener">Ver en X<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>`;
   const bfSlide = `<div class="nv-slide nv-tweet nv-bf"><div class="bf-post"><div class="bf-ph"><img src="assets/avatars/lmcstudios.png" alt="" onerror="this.style.visibility='hidden'"><div><b>LMC Studios ™<i class="fa-solid fa-circle-check" aria-hidden="true"></i></b><span class="h">@LMCStudi0s · Noticias del studio</span></div><span class="tag-new" data-until="2026-12-10">Nuevo</span></div><p class="bf-pt"><b>🔥 Black Friday en LMC Studios.</b> A partir de hoy, cualquier oferta de eventos de Minecraft tiene un 99% de descuento, válido hasta el 3 de diciembre. Perdón por lo tardío de nuestras ofertas.</p><a class="bf-pimg" href="/terminos-black-friday"><img src="assets/blackfriday.png" alt="Black Friday: 99% de descuento en eventos de Minecraft" onerror="this.parentNode.style.display='none'"></a><div class="bf-pf"><span>Se aplican términos y condiciones</span><a href="/terminos-black-friday">Ver términos y condiciones</a></div></div></div>`;
   const slide = s => s.bf ? bfSlide : s.tweet ? tweetSlide : `<a class="nv-slide${s.img ? '' : ' tease'}" href="${esc(s.href)}"${s.ext ? ' target="_blank" rel="noopener"' : ''}>
     <div class="nv-img"${s.img ? ` style="--bg:url('${encodeURI(s.img)}')"` : ''}>${s.img ? `<img src="${encodeURI(s.img)}" alt="" loading="lazy">` : ''}</div>
@@ -2123,7 +2154,7 @@ const DISCORD_ANUNCIO = {
   const list = [
     ...(Date.now() < new Date(2026,11,4).getTime() ? [{bf:true}] : []),
     {tweet:true},
-    {badge:'Beta', title:'LMC Launcher', desc:'Launcher de uso exclusivo para eventos. En beta, en espera de ser lanzado.', href:'/launcher', img:A + 'lmcstudios.png'},
+    {badge:'Próximamente', title:'LMC Launcher', desc:'Launcher de uso exclusivo para eventos. Muy pronto.', href:'/launcher', img:A + 'lmcstudios.png'},
     ...projects.filter(p => p.news).slice(0, 4).map(p => ({badge:p.status || p.cat, title:p.name, desc:p.desc, href:'/proyecto/' + p.slug, img:A + p.img})),
   ];
   root.innerHTML = `<div class="nv" role="region" aria-roledescription="carrusel" aria-label="Novedades">
@@ -2430,7 +2461,7 @@ const CONTACT = {
 (function(){
 
   const f = document.getElementById('cform'), st = document.getElementById('cform-status');
-  const build = () => { const d = new FormData(f); return { subject: d.get('asunto'), body: `Nombre: ${d.get('nombre')}\nCorreo: ${d.get('correo')}\n\n${d.get('mensaje')}` }; };
+  const build = () => { const d = new FormData(f); return { subject: d.get('asunto'), body: `Nombre: ${d.get('nombre')}\nCorreo: ${d.get('correo')}\nPresupuesto: ${d.get('presupuesto')}\nContacto: ${d.get('plataforma')} ${d.get('usuario')}\n\n${d.get('mensaje')}` }; };
   const mail = f.correo;
   mail.addEventListener('input', () => mail.setCustomValidity(''));
   mail.addEventListener('invalid', () => mail.setCustomValidity(mail.validity.valueMissing ? 'Escribe tu correo para poder responderte.' : 'Escribe un correo válido, por ejemplo nombre@correo.com.'));
@@ -2444,7 +2475,7 @@ const CONTACT = {
     const viaMail = async () => {
       try {
         const data = JSON.stringify({
-          Nombre: fd.get('nombre'), Correo: fd.get('correo'), Asunto: fd.get('asunto'), Mensaje: fd.get('mensaje'),
+          Nombre: fd.get('nombre'), Correo: fd.get('correo'), Asunto: fd.get('asunto'), Presupuesto: fd.get('presupuesto'), 'Contacto (Discord/X)': fd.get('plataforma') + ' ' + fd.get('usuario'), Mensaje: fd.get('mensaje'),
           _honey: fd.get('_honey') || '',
           _subject: 'LMC Studios ™ · ' + subject, _replyto: fd.get('correo'), _template: 'table', _captcha: 'false'
         });
@@ -2465,7 +2496,7 @@ const CONTACT = {
       if (!CONTACT.discord) return false;
       try {
         const r = await post(CONTACT.discord, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nombre: fd.get('nombre'), correo: fd.get('correo'), asunto: fd.get('asunto'), mensaje: fd.get('mensaje'), _honey: fd.get('_honey') }) }, 10000);
+          body: JSON.stringify({ nombre: fd.get('nombre'), correo: fd.get('correo'), asunto: fd.get('asunto'), mensaje: fd.get('mensaje') + '\n\nPresupuesto: ' + fd.get('presupuesto') + '\nContacto: ' + fd.get('plataforma') + ' ' + fd.get('usuario') + ' (seguimiento por ticket de Discord)', presupuesto: fd.get('presupuesto'), plataforma: fd.get('plataforma'), usuario: fd.get('usuario'), _honey: fd.get('_honey') }) }, 10000);
         if (r.ok) return true;
         console.warn('Discord:', r.status);
       } catch (err) { console.warn('Discord:', err); }
