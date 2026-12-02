@@ -1197,6 +1197,12 @@ main .page[data-page=inicio] .hero .wrap{display:grid;grid-template-columns:minm
   .hero .actions{grid-template-columns:1fr}
   .page[data-page=inicio] .facts>div{padding:22px 12px}
 }
+/* novedades: logo sin recortes + video teaser */
+.nv-img.nv-logo{inset:0 0 200px 0!important}
+.nv-img.nv-logo img{padding:28px 28px 20px!important;object-fit:contain!important;object-position:center!important;max-width:100%;max-height:100%}
+.nv-slide.nv-video{background:#000;display:block}
+.nv-slide.nv-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.nv-vt{position:absolute;left:16px;top:14px;z-index:3;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1212,7 +1218,7 @@ main .page[data-page=inicio] .hero .wrap{display:grid;grid-template-columns:minm
     <ul id="menu">
       <li><a href="/" data-link="inicio">Inicio</a></li>
       <li><a href="/servicios" data-link="servicios">Servicios</a></li>
-      <li class="has-sub"><a href="/proyectos" data-link="proyectos">Proyectos<span class="car" aria-hidden="true"></span></a><ul class="sub sub-proj" aria-label="Proyectos"><li><a href="/proyecto/zoulcraft">ZOULCRAFT</a></li><li><a href="/proyecto/lmc-battles">LMC Battles</a></li><li><a href="/proyecto/destruye-el-nexus">Destruye el Nexus</a></li><li><a href="/proyecto/pedsafio">PEDSAFIO</a></li><li><a href="/proyecto/deadlands-smp">DeadLands SMP</a></li><li><a href="/proyecto/lmc-project">LMC Project</a></li><li><a href="/proyecto/skyblock-de-los-panas">Skyblock de los Panas</a></li><li><a href="/proyecto/team-lmcraft-roleplay">Team LMCraft Roleplay</a></li><li><a href="/proyecto/exodo-smp">EXODO SMP</a></li><li><a href="/proyecto/hardcore-of-elite">Hardcore Of Elite</a></li><li><a href="/proyecto/oshanzumi">OshanZumi</a></li><li><a href="/proyecto/sumixcraft">SumixCraft</a></li><li><a href="/proyecto/zanfirxz">ZanFirxz</a></li></ul></li>
+      <li class="has-sub"><a href="/proyectos" data-link="proyectos">Proyectos<span class="car" aria-hidden="true"></span></a><ul class="sub sub-proj" aria-label="Proyectos"><li><a href="/proyecto/coming-soon">Coming soon</a></li><li><a href="/proyecto/zoulcraft">ZOULCRAFT</a></li><li><a href="/proyecto/lmc-battles">LMC Battles</a></li><li><a href="/proyecto/destruye-el-nexus">Destruye el Nexus</a></li><li><a href="/proyecto/pedsafio">PEDSAFIO</a></li><li><a href="/proyecto/deadlands-smp">DeadLands SMP</a></li><li><a href="/proyecto/lmc-project">LMC Project</a></li><li><a href="/proyecto/skyblock-de-los-panas">Skyblock de los Panas</a></li><li><a href="/proyecto/team-lmcraft-roleplay">Team LMCraft Roleplay</a></li><li><a href="/proyecto/exodo-smp">EXODO SMP</a></li><li><a href="/proyecto/hardcore-of-elite">Hardcore Of Elite</a></li><li><a href="/proyecto/oshanzumi">OshanZumi</a></li><li><a href="/proyecto/sumixcraft">SumixCraft</a></li><li><a href="/proyecto/zanfirxz">ZanFirxz</a></li></ul></li>
       <li><a href="/launcher" data-link="launcher">Launcher</a></li>
       <li class="has-sub"><a href="/estudio" data-link="estudio">Equipo<span class="car" aria-hidden="true"></span></a><ul class="sub" aria-label="Integrantes del equipo"><li><a href="/estudio#m-zansumi">Zansumi</a></li><li><a href="/estudio#m-iwanmc">IwanMC</a></li><li><a href="/estudio#m-zfrixz">zFrixz</a></li><li><a href="/estudio#m-theandreuspr">TheandreusPR</a></li><li><a href="/estudio#m-yokiu">Yokiu</a></li><li><a href="/estudio#m-tony">Tony</a></li><li><a href="/estudio#m-narell">Narell</a></li><li><a href="/estudio#m-x">ᴛᴜᴛᴏxᴛᴠ</a></li><li><a href="/estudio#m-fhideo2o2l">fhideo2o2l</a></li></ul></li>
       <li><a href="/partners" data-link="partners">Partners</a></li>
@@ -2012,6 +2018,9 @@ function twitchEmbed(clip, title){
 const A = 'assets/avatars/';
 const G = 'assets/projects/';
 const projects = [
+  {name:'Coming soon', slug:'coming-soon', soon:true, cat:'Eventos', img:'lmcstudios.png', date:'2099-12-30', dateLabel:'Próximamente', dateNote:'',
+   desc:'Teaser Trailer',
+   details:{long:[''], videos:[{src:'assets/teaser.mp4', caption:'Teaser Trailer'}]}},
   {name:'PEDSAFIO', cat:'Eventos', img:'pedaafio2026.png', date:'2026-05-21', dateLabel:'21 may 2026', dateNote:'Inicio', news:true,
    desc:'Evento extremo fanmade basado en DEDSAFIO 3. ¿Crees poder sobrevivir?',
    credit:'LMC Studios ™ y Axolotl Studios', url:'https://x.com/LMCStudi0s/status/2057556127861129547', status:'Evento terminado',
@@ -2183,7 +2192,7 @@ projects.forEach(p => {
 (function(){
   const box = document.getElementById('evt-box'), tabs = document.getElementById('evt-tabs'), stage = document.getElementById('evt-stage');
   if (!box) return;
-  const list = projects.filter(p => p.cat === 'Eventos' && !p.news && !p.censored);   /* solo los que no salen en Novedades */
+  const list = projects.filter(p => p.cat === 'Eventos' && !p.news && !p.censored && !p.soon);   /* solo los que no salen en Novedades */
   if (!list.length) { box.hidden = true; return; }
   tabs.innerHTML = list.map((p, i) =>
     `<button type="button" class="evt-tab" role="tab" id="evt-t${i}" data-i="${i}" aria-selected="false" aria-controls="evt-stage" tabindex="-1">${p.censored ? 'Próximamente' : esc(p.name)}</button>`).join('');
@@ -2247,14 +2256,16 @@ const DISCORD_ANUNCIO = {
     <div class="nv-tw-body" id="tw-embed"><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none" data-lang="es"><a href="https://twitter.com/LMCStudi0s/status/2127911628847149518">Ver el último tuit del studio</a></blockquote></div>
     <a class="nv-tw-foot" href="https://x.com/LMCStudi0s/status/2127911628847149518" target="_blank" rel="noopener">Ver en X<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>`;
   const bfSlide = `<div class="nv-slide nv-tweet nv-bf"><div class="bf-post"><div class="bf-ph"><img src="assets/avatars/lmcstudios.png" alt="" onerror="this.style.visibility='hidden'"><div><b>LMC Studios ™<i class="fa-solid fa-circle-check" aria-hidden="true"></i></b><span class="h">@LMCStudi0s · Noticias del studio</span></div><span class="tag-new" data-until="2026-12-10">Nuevo</span></div><p class="bf-pt"><b>🔥 Black Friday en LMC Studios.</b> A partir de hoy, cualquier oferta de eventos de Minecraft tiene un 99% de descuento, válido hasta el 3 de diciembre. Perdón por lo tardío de nuestras ofertas.</p><a class="bf-pimg" href="/terminos-black-friday"><img src="assets/blackfriday.png" alt="Black Friday: 99% de descuento en eventos de Minecraft" onerror="this.parentNode.style.display='none'"></a><div class="bf-pf"><span>Se aplican términos y condiciones</span><a href="/terminos-black-friday">Ver términos y condiciones</a></div></div></div>`;
-  const slide = s => s.bf ? bfSlide : s.tweet ? tweetSlide : `<a class="nv-slide${s.img ? '' : ' tease'}" href="${esc(s.href)}"${s.ext ? ' target="_blank" rel="noopener"' : ''}>
-    <div class="nv-img"${s.img ? ` style="--bg:url('${encodeURI(s.img)}')"` : ''}>${s.img ? `<img src="${encodeURI(s.img)}" alt="" loading="lazy">` : ''}</div>
+  const videoSlide = `<div class="nv-slide nv-video"><video controls preload="metadata" playsinline src="assets/teaser.mp4"></video><span class="nv-vt"><span class="nv-badge"><i></i><b>Teaser Trailer</b></span></span></div>`;
+  const slide = s => s.bf ? bfSlide : s.video ? videoSlide : s.tweet ? tweetSlide : `<a class="nv-slide${s.img ? '' : ' tease'}" href="${esc(s.href)}"${s.ext ? ' target="_blank" rel="noopener"' : ''}>
+    <div class="nv-img${s.logo ? ' nv-logo' : ''}"${s.img ? ` style="--bg:url('${encodeURI(s.img)}')"` : ''}>${s.img ? `<img src="${encodeURI(s.img)}" alt="" loading="lazy">` : ''}</div>
     <div class="nv-txt"><span class="nv-badge"><i></i><b>${esc(s.badge)}</b></span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><span class="nv-more">Ver detalles</span></div></a>`;
   /* Para editar las novedades: cambia esta lista (badge = etiqueta, title, desc, href, img) */
   const list = [
     ...(Date.now() < new Date(2026,11,4).getTime() ? [{bf:true}] : []),
+    {video:true},
     {tweet:true},
-    {badge:'Próximamente', title:'LMC Launcher', desc:'Launcher de uso exclusivo para eventos. Muy pronto.', href:'/launcher', img:A + 'lmcstudios.png'},
+    {badge:'Próximamente', title:'LMC Launcher', desc:'Launcher de uso exclusivo para eventos. Muy pronto.', href:'/launcher', img:A + 'lmcstudios.png', logo:true},
     ...projects.filter(p => p.news).slice(0, 4).map(p => ({badge:p.status || p.cat, title:p.name, desc:p.desc, href:'/proyecto/' + p.slug, img:A + p.img})),
   ];
   root.innerHTML = `<div class="nv" role="region" aria-roledescription="carrusel" aria-label="Novedades">
@@ -2266,28 +2277,30 @@ const DISCORD_ANUNCIO = {
     <div class="nv-dots">${list.map((_, k) => `<button type="button" data-k="${k}" aria-label="Ir a la novedad ${k + 1}"></button>`).join('')}</div>
   </div>`;
   const nv = root.querySelector('.nv'), els = [...root.querySelectorAll('.nv-slide')], dots = [...root.querySelectorAll('.nv-dots button')], bar = root.querySelector('.nv-bar i');
-  const n = els.length, DUR = 10000; let cur = 0, t = 0, hold = false;
+  const n = els.length, DUR = 10000; let cur = 0, t = 0, hold = false, vhold = false;
   function show(k){
     cur = (k + n) % n; t = 0;
     els.forEach((el, i) => { const on = i === cur; el.classList.toggle('on', on); el.tabIndex = on ? 0 : -1; el.setAttribute('aria-hidden', !on); });
+    els.forEach((el, i) => { if (i !== cur) { const v = el.querySelector('video'); if (v) v.pause(); } });
     dots.forEach((b, i) => b.setAttribute('aria-current', i === cur));
     bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth; bar.style.transition = '';
   }
   setInterval(() => {
-    if (hold || document.hidden || !nv.offsetParent) return;
+    if (hold || vhold || document.hidden || !nv.offsetParent) return;
     t += 100; bar.style.transform = `scaleX(${Math.min(t / DUR, 1)})`;
     if (t >= DUR) show(cur + 1);
   }, 100);
   root.querySelector('.pv').addEventListener('click', () => show(cur - 1));
   root.querySelector('.nx').addEventListener('click', () => show(cur + 1));
   dots.forEach(b => b.addEventListener('click', () => show(+b.dataset.k)));
+  const tv = root.querySelector('.nv-video video'); if (tv) { tv.addEventListener('play', () => vhold = true); tv.addEventListener('pause', () => vhold = false); tv.addEventListener('ended', () => vhold = false); }
   nv.addEventListener('mouseenter', () => hold = true); nv.addEventListener('mouseleave', () => hold = false);
   nv.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold = true; }); nv.addEventListener('focusout', () => hold = false);
   show(0);
 })();
 
 /* Contador de proyectos en "Sobre el estudio" */
-document.querySelectorAll('[data-count]').forEach(el => el.textContent = projects.filter(p => !p.censored).length);
+document.querySelectorAll('[data-count]').forEach(el => el.textContent = projects.filter(p => !p.censored && !p.soon).length);
 
 /* Último tuit (Noticias del studio): cambia el ID en el HTML (#tw-embed) cuando publiquen uno nuevo */
 (function(){
@@ -2356,10 +2369,10 @@ function renderProject(p){
     ...(p.status ? [{icon:'fa-solid fa-circle-check', value:p.status, label:''}] : []),
     ...(d.stats || [])
   ];
-  const paras = d.long && d.long.length ? d.long : [p.desc];
+  const paras = (d.long && d.long.length ? d.long : [p.desc]).filter(Boolean);
   const team = d.team && d.team.length ? d.team
     : (p.credit ? p.credit.split(/\s+y\s+/).map(n => ({name:n.trim()})) : []);
-  const [lbl, ico] = srcLabel(p.url);
+  const [lbl, ico] = srcLabel(p.url || '');
   shots = (d.gallery || []).map(g => typeof g === 'string' ? {src:g} : g)
     .map(g => ({src: /^https?:|^assets\//.test(g.src) ? g.src : G + g.src, caption: g.caption || ''}));
   const xl = [...(d.links || []).filter(l => /\/video\/\d+/.test(l.url)), ...(d.xvideos || [])];
@@ -2390,7 +2403,7 @@ function renderProject(p){
          <div class="proj-desc">${paras.map(t => `<p>${esc(t)}</p>`).join('')}</div>
          ${d.points && d.points.length ? `<h2 class="dev-h">Historia de desarrollo</h2><ol class="tl">${d.points.map((t,k) => `<li class="tl-i"><div class="tl-c"><span class="tl-n">Etapa ${String(k+1).padStart(2,'0')}</span><p>${esc(t)}</p></div></li>`).join('')}</ol>` : ''}
          <div class="proj-actions">
-           ${p.censored ? '<span class="btn ghost off"><i class="fa-solid fa-lock" aria-hidden="true"></i>???</span>' : `<a class="btn primary" href="${esc(p.url)}" target="_blank" rel="noopener"><i class="${ico}" aria-hidden="true"></i>${lbl}</a>`}
+           ${p.censored ? '<span class="btn ghost off"><i class="fa-solid fa-lock" aria-hidden="true"></i>???</span>' : !p.url ? '' : `<a class="btn primary" href="${esc(p.url)}" target="_blank" rel="noopener"><i class="${ico}" aria-hidden="true"></i>${lbl}</a>`}
            ${extra}
            <a class="btn ghost" href="/contacto">Quiero algo así</a>
          </div>
