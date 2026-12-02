@@ -1137,6 +1137,65 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
 #bfModal p{font-size:.92rem;line-height:1.6;margin:0 0 6px}
 #bfModal .bf-close{float:right;font:inherit;font-weight:700;background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:4px 12px;cursor:pointer}
 </style>
+<style id="lmc-kick-icon">.ico-kick{display:block;width:1.05em;height:1.05em;fill:currentColor}</style>
+<style id="lmc-polish">
+/* ===== LMC Studios · home: proporciones y simetría ===== */
+:root{--r:10px;--gap:clamp(28px,4vw,64px);--sec:clamp(64px,8vw,112px)}
+.page[data-page=inicio]>section:not(.hero){padding-block:var(--sec)}
+.page[data-page=inicio]>.studio{padding-top:var(--sec)}
+
+/* Hero: dos columnas iguales, contenido centrado en vertical */
+main .page[data-page=inicio] .hero{min-height:clamp(460px,66svh,620px);padding:clamp(56px,7vw,96px) 0}
+main .page[data-page=inicio] .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);align-items:center;padding:0}
+.hero-copy{width:min(100%,460px);justify-self:center;display:grid;gap:22px;justify-items:stretch}
+.hero-copy>*{width:100%;max-width:none}
+.hero h1.hero-logo img{width:100%;max-width:460px}
+.hero-copy>p{font-size:1.08rem;line-height:1.6}
+.hero .socials{display:flex;justify-content:space-between;flex-wrap:nowrap;gap:0}
+.hero .socials a{flex:0 0 auto;width:44px;height:44px;font-size:1.05rem}
+.hero .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.hero .actions .btn{justify-content:center;width:100%;padding-inline:14px;white-space:nowrap}
+.hero-news{width:100%;align-content:center;justify-self:stretch}
+.nv-stage,.evt-mini,.facts,.renew{border-radius:var(--r)}
+.nv-stage{border-radius:var(--r)}
+
+/* Sobre el estudio: texto y eventos con la misma altura */
+.studio-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:stretch}
+.studio-copy{display:grid;align-content:center}
+.evt-mini{display:flex;flex-direction:column}
+.evt-mini .evt-stage{flex:1;display:flex;flex-direction:column}
+.evt-mini .evt-stage>*{flex:1;display:flex;flex-direction:column}
+.evt-mini .evt-media{flex:1 1 auto;min-height:200px}
+.evt-info{align-content:start}
+
+/* Datos: 4 celdas idénticas, sin bordes desparejos */
+.page[data-page=inicio] .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);overflow:hidden;margin-top:clamp(40px,5vw,64px)}
+.page[data-page=inicio] .facts>div{background:var(--bg);border:0!important;display:grid;align-content:center;justify-items:center;gap:6px;padding:28px 18px;text-align:center}
+.page[data-page=inicio] .facts b{font-size:1.3rem;line-height:1.2}
+.page[data-page=inicio] .facts span{margin:0;max-width:22ch}
+
+/* Historia: dos columnas del mismo ancho */
+.story .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+.story h2{max-width:none}
+.story-side{gap:24px}
+.renew{max-width:none;width:100%}
+.story .txt{max-width:none}
+
+@media(min-width:901px){
+  main .page[data-page=inicio] .hero .wrap{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .hero-copy{justify-self:start}
+}
+@media(max-width:900px){
+  .studio-top,.story .wrap{grid-template-columns:minmax(0,1fr)}
+  .page[data-page=inicio] .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-copy{justify-self:center}
+}
+@media(max-width:420px){
+  .hero .socials a{width:40px;height:40px}
+  .hero .actions{grid-template-columns:1fr}
+  .page[data-page=inicio] .facts>div{padding:22px 12px}
+}
+</style>
 </head>
 <body>
 <div class="bf-banner" id="bfBanner" role="region" aria-label="Oferta Black Friday"><span class="bf-tag">Black Friday</span><b>99% de descuento en eventos de Minecraft · hasta el 3 de diciembre</b><span class="bf-cd" id="bfCd"></span><a class="bf-link" href="/terminos-black-friday">Ver términos y condiciones</a></div>
@@ -1181,6 +1240,8 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
           <a href="https://www.tiktok.com/@lmcstudi0s" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
           <a href="https://www.instagram.com/lmcstudi0s/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
           <a href="https://www.youtube.com/@LMC_Studi0s" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.twitch.tv/lmcstudioa" target="_blank" rel="noopener" aria-label="Twitch de LMC Studios"><i class="fab fa-twitch"></i></a>
+          <a href="https://kick.com/lmcstudios" target="_blank" rel="noopener" aria-label="Kick de LMC Studios"><svg class="ico-kick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 2h5v6h2V5h3V2h5v6h-3v3h-3v2h3v3h3v6h-5v-3h-3v-3h-2v6H3z"/></svg></a>
         </div>
         <div class="actions">
           <a class="btn primary" href="/proyectos">Explorar proyectos</a>
@@ -1322,6 +1383,8 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
           <a href="https://www.tiktok.com/@lmcstudi0s" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
           <a href="https://www.instagram.com/lmcstudi0s/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
           <a href="https://www.youtube.com/@LMC_Studi0s" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.twitch.tv/lmcstudioa" target="_blank" rel="noopener" aria-label="Twitch de LMC Studios"><i class="fab fa-twitch"></i></a>
+          <a href="https://kick.com/lmcstudios" target="_blank" rel="noopener" aria-label="Kick de LMC Studios"><svg class="ico-kick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 2h5v6h2V5h3V2h5v6h-3v3h-3v2h3v3h3v6h-5v-3h-3v-3h-2v6H3z"/></svg></a>
         </div>
       </div>
     </div>
@@ -1831,6 +1894,8 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
           <a href="https://www.tiktok.com/@lmcstudi0s" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
           <a href="https://www.instagram.com/lmcstudi0s/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
           <a href="https://www.youtube.com/@LMC_Studi0s" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.twitch.tv/lmcstudioa" target="_blank" rel="noopener" aria-label="Twitch de LMC Studios"><i class="fab fa-twitch"></i></a>
+          <a href="https://kick.com/lmcstudios" target="_blank" rel="noopener" aria-label="Kick de LMC Studios"><svg class="ico-kick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 2h5v6h2V5h3V2h5v6h-3v3h-3v2h3v3h3v6h-5v-3h-3v-3h-2v6H3z"/></svg></a>
         </div>
       </div>
     </div>
