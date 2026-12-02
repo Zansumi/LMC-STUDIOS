@@ -1080,6 +1080,42 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
 .bf-pt{font-size:1.02rem!important}
 .bf-pimg img{height:200px!important;object-fit:contain!important}
 .nv-dots{margin-top:16px}
+
+/* ===== V4: toasts + novedades ===== */
+#xm-tree{pointer-events:auto!important;cursor:pointer;transition:opacity .3s}
+#xm-tree:hover{opacity:.8}
+#lmc-toasts{position:fixed;right:18px;top:calc(env(safe-area-inset-top,0px) + 190px);z-index:90;display:grid;gap:12px;width:min(380px,calc(100vw - 36px));pointer-events:none}
+.lmc-toast{pointer-events:auto;background:#0b0b0c;color:#f2f2f0;border:1px solid #2c2c2f;border-radius:14px;padding:14px 16px 16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.9);opacity:0;transform:translateY(-12px) scale(.98);transition:opacity .35s,transform .35s;font-size:.92rem;line-height:1.45}
+.lmc-toast.in{opacity:1;transform:none}
+.lmc-toast .tx-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.lmc-toast .tx-h img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#141415;border:1px solid #2c2c2f}
+.lmc-toast .tx-h b{display:block;font-size:.95rem}
+.lmc-toast .tx-h small{display:block;color:#a3a3a0;font-size:.76rem}
+.lmc-toast .tx-x{margin-left:auto;background:none;border:0;color:#a3a3a0;font-size:1.2rem;line-height:1;cursor:pointer;padding:4px 6px}
+.lmc-toast .tx-x:hover{color:#fff}
+.lmc-toast p{margin:0 0 10px;color:#d4d4d1}
+.lmc-toast .tx-img{display:block;border:1px solid #2c2c2f;border-radius:10px;overflow:hidden;background:#000;margin-bottom:10px}
+.lmc-toast .tx-img img{display:block;width:100%;height:120px;object-fit:contain}
+.lmc-toast .tx-a{display:inline-block;font-weight:700;font-size:.82rem;color:#fff;background:linear-gradient(135deg,#e0212f,#ff5a36);border-radius:999px;padding:7px 16px}
+.lmc-toast.egg{border-color:rgba(255,159,28,.5)}
+.lmc-toast.egg .tx-a{color:#1a1100;background:#ff9f1c}
+@media(max-width:600px){#lmc-toasts{top:auto;bottom:90px;right:12px;left:12px;width:auto}}
+/* novedades proporcionadas */
+@media(min-width:1000px){.hero .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;align-items:center}}
+.hero-news{width:100%}
+.nv-stage{height:clamp(470px,38vw,550px)!important}
+.nv-img{inset:0 0 180px 0!important}
+.nv-img img{padding:18px 18px 8px!important;object-fit:contain!important;object-position:center!important}
+.nv-img::after{background:linear-gradient(0deg,#0b0b0c 0%,transparent 30%)!important}
+.nv-txt{left:0!important;right:0!important;bottom:0!important;height:180px;padding:0 clamp(22px,3vw,34px) 24px;align-content:end;background:#0b0b0c;border-top:1px solid #1d1d1f;box-sizing:border-box;gap:8px}
+.nv-txt h3{font-size:clamp(1.5rem,2.6vw,2.1rem)!important;margin-top:2px!important}
+.nv-txt p{-webkit-line-clamp:2!important;font-size:.9rem!important}
+.nv-more{margin-top:2px!important;font-size:.9rem}
+.nv-slide.tease .nv-txt{height:100%;border:0}
+.bf-post{padding:24px clamp(22px,4vw,44px)!important}
+.bf-pimg img{height:170px!important}
+.nv-tw-body{padding:14px 24px!important}
+.nv-dots{margin-top:14px}
 /* ===== BLACK FRIDAY ===== */
 .bf-cd{font-variant-numeric:tabular-nums;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:8px;font-size:.9rem}
 .bf-banner{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:11px 4vw;background:linear-gradient(90deg,#7a0a14,#e0212f 50%,#7a0a14);background-size:200% 100%;animation:bfmove 6s linear infinite;color:#fff;text-align:center;font-weight:700;letter-spacing:.02em;border-bottom:1px solid rgba(255,255,255,.25)}
@@ -1159,8 +1195,6 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
       </div>
     </div>
   </section>
-
-  <section class="cook-sec"><div class="wrap"><div class="cook"><span class="cook-tag">Próximamente</span><h3>Es tiempo de cocinar 🍳</h3><p>Algo se está cocinando en el estudio: un nuevo evento aún sin anunciar. Mantente atento a nuestras redes.</p></div></div></section>
 
   <section class="studio">
     <div class="wrap">
@@ -1262,7 +1296,6 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
         <h2>Proyectos</h2>
         <p>Eventos, servidores y experiencias en las que ha participado LMC Studios ™, solo o junto a otros equipos.</p>
       </div>
-      <div class="cook-wrap"><div class="cook"><span class="cook-tag">Próximamente</span><h3>Es tiempo de cocinar 🍳</h3><p>Algo se está cocinando en el estudio: un nuevo evento aún sin anunciar. Mantente atento a nuestras redes.</p></div></div>
       <div class="filters" role="group" aria-label="Filtrar proyectos">
         <button class="chip" data-f="all" aria-pressed="true">Todos</button>
         <button class="chip" data-f="Eventos" aria-pressed="false">Eventos</button>
@@ -2688,6 +2721,36 @@ function tick(){var d=END-Date.now();if(d<=0){done();clearInterval(t);return;}
 var s=Math.floor(d/1000),dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
 if(cd)cd.textContent='Termina en '+(dd?dd+'d ':'')+p(h)+':'+p(m)+':'+p(x);}
 var t=setInterval(tick,1000);tick();})();
+</script>
+<script>
+(function(){
+var box=document.createElement('div');box.id='lmc-toasts';box.setAttribute('aria-live','polite');document.body.appendChild(box);
+function toast(o){
+  if(o.id&&document.getElementById(o.id))return;
+  var t=document.createElement('div');t.className='lmc-toast'+(o.cls?' '+o.cls:'');if(o.id)t.id=o.id;
+  t.innerHTML='<div class="tx-h"><img src="assets/avatars/lmcstudios.png" alt="" onerror="this.style.visibility=\'hidden\'"><div><b>LMC Studios \u2122</b><small>@LMCStudi0s</small></div><button class="tx-x" type="button" aria-label="Cerrar">\u00d7</button></div><p>'+o.text+'</p>'+(o.img?'<a class="tx-img" href="'+o.href+'"><img src="'+o.img+'" alt="" onerror="this.parentNode.style.display=\'none\'"></a>':'')+(o.href?'<a class="tx-a" href="'+o.href+'">'+o.cta+'</a>':'');
+  box.appendChild(t);requestAnimationFrame(function(){requestAnimationFrame(function(){t.classList.add('in')})});
+  var timer=setTimeout(close,o.ms||10000);
+  function close(){clearTimeout(timer);t.classList.remove('in');setTimeout(function(){t.remove()},400)}
+  t.querySelector('.tx-x').addEventListener('click',close);
+  t.addEventListener('mouseenter',function(){clearTimeout(timer)});
+  t.addEventListener('mouseleave',function(){timer=setTimeout(close,4000)});
+  t.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close)});
+}
+var END=new Date(2026,11,4,0,0,0).getTime(),seen=false;
+try{seen=sessionStorage.getItem('bf-toast')==='1'}catch(e){}
+if(Date.now()<END&&!seen){
+  setTimeout(function(){
+    toast({id:'bf-toast',text:'\ud83d\udd25 <b>Black Friday:</b> 99% de descuento en eventos de Minecraft hasta el 3 de diciembre. Perd\u00f3n por lo tard\u00edo de nuestras ofertas.',img:'assets/blackfriday.png',href:'/terminos-black-friday',cta:'Ver t\u00e9rminos y condiciones',ms:15000});
+    try{sessionStorage.setItem('bf-toast','1')}catch(e){}
+  },1500);
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('#xm-tree')){
+    toast({id:'egg-toast',cls:'egg',text:'\ud83c\udf73 <b>Es tiempo de cocinar.</b> Algo se est\u00e1 cocinando en el estudio: un nuevo evento a\u00fan sin anunciar. Mantente atento a nuestras redes.',ms:9000});
+  }
+});
+})();
 </script>
 </body>
 </html>
