@@ -1370,17 +1370,24 @@ img{max-width:100%}.legal-doc{line-height:1.75}
 .lb .pv:hover,.lb .nx:hover{transform:translateY(-50%) scale(1.1)}
 .lb .x:hover{transform:rotate(90deg) scale(1.08)}
 /* ===== Transición entre secciones ===== */
-.pt{position:fixed;inset:0;z-index:10000;display:flex;pointer-events:none;visibility:hidden}
-.pt i{flex:1;background:linear-gradient(180deg,var(--red) 0%,#8a1018 100%);transform:scaleY(0);transform-origin:bottom;will-change:transform}
-.pt i:nth-child(even){background:linear-gradient(180deg,#b3141f 0%,#2a0508 100%)}
-.pt b{position:absolute;left:50%;top:50%;translate:-50% -50%;color:#fff;font:800 clamp(1.1rem,2.6vw,1.8rem)/1 var(--display);letter-spacing:.28em;text-transform:uppercase;opacity:0;white-space:nowrap}
+.pt{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;pointer-events:none;visibility:hidden;background:radial-gradient(circle at 50% 50%,rgba(224,33,47,.18),transparent 55%),var(--bg);opacity:0}
+.pt img{width:clamp(84px,16vw,140px);height:auto;aspect-ratio:1;object-fit:contain;will-change:transform,opacity;filter:drop-shadow(0 0 28px rgba(224,33,47,.55))}
 .pt.cover,.pt.reveal{visibility:visible;pointer-events:auto}
-.pt.cover i{transform:scaleY(1);transition:transform .38s cubic-bezier(.7,0,.2,1)}
-.pt.cover i:nth-child(1){transition-delay:0s}.pt.cover i:nth-child(2){transition-delay:.04s}.pt.cover i:nth-child(3){transition-delay:.08s}.pt.cover i:nth-child(4){transition-delay:.12s}.pt.cover i:nth-child(5){transition-delay:.16s}
-.pt.cover b{opacity:1;transition:opacity .3s .3s}
-.pt.reveal i{transform:scaleY(0);transform-origin:top;transition:transform .42s cubic-bezier(.7,0,.2,1)}
-.pt.reveal i:nth-child(1){transition-delay:.16s}.pt.reveal i:nth-child(2){transition-delay:.12s}.pt.reveal i:nth-child(3){transition-delay:.08s}.pt.reveal i:nth-child(4){transition-delay:.04s}.pt.reveal i:nth-child(5){transition-delay:0s}
-.pt.reveal b{opacity:0;transition:opacity .2s}
+.pt.cover{animation:ptBgIn .16s ease-out forwards}
+.pt.cover img{animation:ptZoomIn .34s cubic-bezier(.2,.8,.2,1) forwards}
+.pt.reveal{opacity:1;animation:ptBgOut .3s .1s ease-in forwards}
+.pt.reveal img{animation:ptZoomOut .36s cubic-bezier(.5,0,.8,.3) forwards}
+@keyframes ptBgIn{to{opacity:1}}
+@keyframes ptBgOut{to{opacity:0}}
+@keyframes ptZoomIn{from{transform:scale(.2) rotate(-200deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes ptZoomOut{from{transform:scale(1) rotate(0);opacity:1}to{transform:scale(2.6) rotate(300deg);opacity:0}}
+/* Skeleton screens */
+.sk{position:relative;background:linear-gradient(100deg,var(--panel) 30%,var(--line) 50%,var(--panel) 70%)!important;background-size:250% 100%;animation:skm 1.3s linear infinite;color:transparent!important}
+img.sk{min-height:32px;border-color:transparent}
+.sk>*{visibility:hidden}
+#tw-embed.sk,.vbox.sk{min-height:220px;border-radius:12px}
+@keyframes skm{from{background-position:150% 0}to{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
 @keyframes pageIn{from{opacity:0;transform:translateY(22px) scale(.99);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.pt{display:none}.sp{display:none}}
 /* ===== Nota VirusTotal ===== */
@@ -2132,7 +2139,7 @@ img{max-width:100%}.legal-doc{line-height:1.75}
 
 <button class="totop" id="totop" type="button" aria-label="Volver arriba"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
 <div class="sp" id="sp" aria-hidden="true"><i></i></div>
-<div class="pt" id="pt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>LMC Studios ™</b></div>
+<div class="pt" id="pt" aria-hidden="true"><img src="assets/avatars/lmcstudios.png" alt="" width="140" height="140"></div>
 <nav class="pager" id="pager" aria-label="Cambiar de sección">
   <a class="pg" id="pg-prev" href="/" hidden><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span></span></a>
   <a class="pg" id="pg-next" href="/servicios"><span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
@@ -2740,7 +2747,7 @@ function route(){
   firstLoad = false; prevId = id;
   setMenu(false);
 }
-/* Transición entre secciones: cortina roja que cubre, cambia la página y revela */
+/* Transición entre secciones: el logo del estudio entra con zoom girando, cambia la página y sale girando */
 function lmcGo(fn){
   const pt = document.getElementById('pt');
   if (!pt || pt.dataset.busy || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { fn(); return; }
@@ -2748,9 +2755,28 @@ function lmcGo(fn){
   setTimeout(() => {
     fn();
     pt.className = 'pt reveal';
-    setTimeout(() => { pt.className = 'pt'; delete pt.dataset.busy; }, 640);
-  }, 560);
+    setTimeout(() => { pt.className = 'pt'; delete pt.dataset.busy; }, 420);
+  }, 340);
 }
+/* Skeletons: imágenes, vídeos y embeds en shimmer hasta que carguen */
+(function(){
+  const done = el => { el.classList.remove('sk'); };
+  function img(i){
+    if (i.complete || i.dataset.skd) return; i.dataset.skd = '1'; i.classList.add('sk');
+    i.addEventListener('load', () => done(i)); i.addEventListener('error', () => done(i));
+  }
+  function frame(f){
+    if (f.dataset.skd) return; f.dataset.skd = '1';
+    const box = f.closest('.vbox') || f.parentElement; box.classList.add('sk');
+    f.addEventListener('load', () => done(box));
+    setTimeout(() => done(box), 8000);
+  }
+  function scan(r){ (r.querySelectorAll ? r : document).querySelectorAll('main img, .vbox iframe').forEach(n => n.tagName === 'IMG' ? img(n) : frame(n)); }
+  const tw = document.getElementById('tw-embed');
+  if (tw) { tw.classList.add('sk'); const mo = new MutationObserver(() => { if (tw.querySelector('iframe,.twitter-tweet-rendered')) { done(tw); mo.disconnect(); } }); mo.observe(tw, {childList:true, subtree:true}); setTimeout(() => done(tw), 8000); }
+  scan(document);
+  new MutationObserver(m => m.forEach(x => x.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.tagName === 'IMG') img(n); else scan(n); } }))).observe(document.body, {childList:true, subtree:true});
+})();
 window.addEventListener('popstate', () => lmcGo(route));
 
 /* Enlaces internos sin recargar la página ni usar # */
