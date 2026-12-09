@@ -1370,17 +1370,6 @@ img{max-width:100%}.legal-doc{line-height:1.75}
 .lb .pv:hover,.lb .nx:hover{transform:translateY(-50%) scale(1.1)}
 .lb .x:hover{transform:rotate(90deg) scale(1.08)}
 /* ===== Transición entre secciones ===== */
-.pt{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;pointer-events:none;visibility:hidden;background:radial-gradient(circle at 50% 50%,rgba(224,33,47,.18),transparent 55%),var(--bg);opacity:0}
-.pt img{width:clamp(84px,16vw,140px);height:auto;aspect-ratio:1;object-fit:contain;will-change:transform,opacity;filter:drop-shadow(0 0 28px rgba(224,33,47,.55))}
-.pt.cover,.pt.reveal{visibility:visible;pointer-events:auto}
-.pt.cover{animation:ptBgIn .16s ease-out forwards}
-.pt.cover img{animation:ptZoomIn .34s cubic-bezier(.2,.8,.2,1) forwards}
-.pt.reveal{opacity:1;animation:ptBgOut .3s .1s ease-in forwards}
-.pt.reveal img{animation:ptZoomOut .36s cubic-bezier(.5,0,.8,.3) forwards}
-@keyframes ptBgIn{to{opacity:1}}
-@keyframes ptBgOut{to{opacity:0}}
-@keyframes ptZoomIn{from{transform:scale(.2) rotate(-200deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
-@keyframes ptZoomOut{from{transform:scale(1) rotate(0);opacity:1}to{transform:scale(2.6) rotate(300deg);opacity:0}}
 /* Skeleton screens */
 .sk{position:relative;background:linear-gradient(100deg,var(--panel) 30%,var(--line) 50%,var(--panel) 70%)!important;background-size:250% 100%;animation:skm 1.3s linear infinite;color:transparent!important}
 img.sk{min-height:32px;border-color:transparent}
@@ -1395,6 +1384,18 @@ img.sk{min-height:32px;border-color:transparent}
 .vt-note i{color:var(--ok);font-size:1.1rem;flex:none}
 .vt-link{color:var(--red-soft);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .vt-link:hover{color:var(--text)}
+/* Skeleton al entrar a una sección + texto animado */
+.page.active{animation:pageIn .2s ease-out both}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+.page.skl :is(h1,h2,h3,h4,p,li,.btn,.lead,.chip,figcaption,dt,dd),.page.skl :is(h1,h2,h3,h4,p,li,.btn,.lead,.chip,figcaption,dt,dd) *{color:transparent!important;text-shadow:none!important}
+.page.skl :is(h1,h2,h3,h4,p,li,.btn,.lead,.chip,figcaption,dt,dd){background:linear-gradient(100deg,var(--panel) 30%,var(--line) 50%,var(--panel) 70%)!important;background-size:250% 100%;animation:skm 1s linear infinite;border-color:transparent!important;border-radius:8px;box-shadow:none!important}
+.page.skl :is(h1,h2,h3,h4,p,li,.btn,.lead,.chip,figcaption,dt,dd) *{background:none!important;border-color:transparent!important;box-shadow:none!important}
+.page.skl img{background:linear-gradient(100deg,var(--panel) 30%,var(--line) 50%,var(--panel) 70%)!important;background-size:250% 100%;animation:skm 1s linear infinite;object-fit:none!important;object-position:-99999px 0!important;border-color:transparent!important}
+.page.skl .vbox{background:linear-gradient(100deg,var(--panel) 30%,var(--line) 50%,var(--panel) 70%)!important;background-size:250% 100%;animation:skm 1s linear infinite}
+.page.skl .vbox iframe{visibility:hidden}
+.txt-in{animation:txtIn .5s var(--ease) both;animation-delay:var(--d,0ms)}
+@keyframes txtIn{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.page.skl *{animation:none!important}.txt-in{animation:none}}
 </style>
 </head>
 <body>
@@ -2139,7 +2140,7 @@ img.sk{min-height:32px;border-color:transparent}
 
 <button class="totop" id="totop" type="button" aria-label="Volver arriba"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
 <div class="sp" id="sp" aria-hidden="true"><i></i></div>
-<div class="pt" id="pt" aria-hidden="true"><img src="assets/avatars/lmcstudios.png" alt="" width="140" height="140"></div>
+
 <nav class="pager" id="pager" aria-label="Cambiar de sección">
   <a class="pg" id="pg-prev" href="/" hidden><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span></span></a>
   <a class="pg" id="pg-next" href="/servicios"><span></span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
@@ -2747,17 +2748,27 @@ function route(){
   firstLoad = false; prevId = id;
   setMenu(false);
 }
-/* Transición entre secciones: el logo del estudio entra con zoom girando, cambia la página y sale girando */
-function lmcGo(fn){
-  const pt = document.getElementById('pt');
-  if (!pt || pt.dataset.busy || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { fn(); return; }
-  pt.dataset.busy = '1'; pt.className = 'pt cover';
-  setTimeout(() => {
-    fn();
-    pt.className = 'pt reveal';
-    setTimeout(() => { pt.className = 'pt'; delete pt.dataset.busy; }, 420);
-  }, 340);
+/* Sección: skeleton breve y luego el texto entra escalonado */
+let sklT;
+function lmcTxt(p){
+  const vh = innerHeight * 1.1; let n = 0;
+  p.querySelectorAll('h1,h2,h3,h4,p,li,.btn,.lead,.chip').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh || !r.height) return;
+    el.style.setProperty('--d', Math.min(n++ * 35, 420) + 'ms');
+    el.classList.add('txt-in');
+    el.addEventListener('animationend', () => { el.classList.remove('txt-in'); el.style.removeProperty('--d'); }, {once:true});
+  });
 }
+function lmcGo(fn){
+  fn();
+  const p = document.querySelector('.page.active');
+  if (!p || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  clearTimeout(sklT); document.querySelectorAll('.page.skl').forEach(x => x.classList.remove('skl'));
+  p.classList.add('skl');
+  sklT = setTimeout(() => { p.classList.remove('skl'); lmcTxt(p); }, 300);
+}
+window.addEventListener('load', () => { const p = document.querySelector('.page.active'); if (p && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) lmcTxt(p); });
 /* Skeletons: imágenes, vídeos y embeds en shimmer hasta que carguen */
 (function(){
   const done = el => { el.classList.remove('sk'); };
