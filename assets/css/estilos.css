@@ -1226,3 +1226,17 @@ img.sk{min-height:32px;border-color:transparent}
 .btn.off::before,.dl-card.soon .btn::before{display:none}
 .link.pill{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,color .25s,background .25s}
 .link.pill:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-3px)}
+
+/* ===== Capa minimalista compartida LMC (2026) ===== */
+:root{--red:#E01E2B;--red-soft:#ff4a56;--redd:#8E1019;--bg:#000;--sunk:#070707;--panel:#0d0d0e;--line:#1f1f21;--bg-rgb:0,0,0;--panel-rgb:13,13,14}
+body{letter-spacing:-.003em}
+.hero-bg{animation:none;filter:grayscale(.35) brightness(.7)}
+.hero-logo img{max-width:min(560px,100%);height:auto}
+:root[data-theme=light] .hero-logo img{content:url(../logo-lmc-studios-claro.png)}
+.brand img{transition:none}.brand:hover img{transform:none}
+.btn{border-radius:10px}
+.btn:hover{transform:none}
+.btn.primary:hover{background:var(--redd);border-color:var(--redd);box-shadow:none}
+.nav{backdrop-filter:blur(10px)}
+.js .reveal{transform:none;transition:opacity .6s var(--ease);transition-delay:0s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
