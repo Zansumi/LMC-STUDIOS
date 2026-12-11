@@ -506,7 +506,7 @@
 <div class="page" data-page="aviso-legal" tabindex="-1">
   <section><div class="wrap legal-doc">
     <h2>Aviso legal y condiciones de uso</h2>
-    <p class="upd">Última actualización: 8 de diciembre de 2026</p>
+    <p class="upd">Última actualización: 10 de diciembre de 2026</p>
     <p>Este documento regula el acceso y el uso del sitio web <b>lmcstudios.art</b> (en adelante, el «Sitio»). Al navegar por el Sitio aceptas lo que aquí se indica. Si no estás de acuerdo, te pedimos que no lo utilices.</p>
 
     <h3>1. Identificación del titular</h3>
@@ -542,6 +542,8 @@
     <h3>6. Contenido de terceros y de colaboradores</h3>
     <p>En la sección de proyectos aparecen nombres, avatares, capturas, clips y publicaciones de creadores de contenido y participantes de nuestros eventos. Se muestran en el contexto de los proyectos en los que han participado. Si eres titular de algún contenido o apareces en él y deseas que lo retiremos o lo corrijamos, escríbenos a <a href="mailto:LMC-Studios-business@hotmail.com">LMC-Studios-business@hotmail.com</a> y lo atenderemos con la mayor brevedad posible.</p>
 
+    <p><b>Opiniones de usuarios.</b> Cualquier visitante puede enviar una opinión sobre LMC Studios ™. Antes de publicarse, cada opinión pasa por un filtro automático y por una revisión manual del equipo en un canal privado de Discord. No publicamos insultos, lenguaje discriminatorio, amenazas, enlaces, publicidad, spam ni datos personales de terceros, y podemos rechazar o retirar cualquier opinión que incumpla estas reglas. Quien envía una opinión es responsable de su contenido, declara que es sincera y autoriza que, si se aprueba, se muestre públicamente en el Sitio junto con el nombre o apodo que indicó. El tratamiento de estos datos se explica en el <a href="/privacidad/">Aviso de privacidad</a>.</p>
+
     <h3>7. Enlaces de afiliado y alianzas</h3>
     <p>LMC Studios ™ es partner oficial de <b>Minemu Hosting</b>. El código de descuento <code>LMC</code> ofrece un 10% de descuento en los planes de hosting de Minemu Hosting. Si compras con ese código, LMC Studios ™ recibe una comisión, sin ningún coste adicional para ti. Esta relación comercial no influye en el precio que pagas. Las condiciones de compra, precios, descuentos y garantías del servicio de hosting las establece exclusivamente Minemu Hosting.</p>
 
@@ -573,7 +575,7 @@
 <div class="page" data-page="privacidad" tabindex="-1">
   <section><div class="wrap legal-doc">
     <h2>Aviso de privacidad</h2>
-    <p class="upd">Última actualización: 8 de diciembre de 2026</p>
+    <p class="upd">Última actualización: 10 de diciembre de 2026</p>
     <p>En LMC Studios ™ nos tomamos en serio tu privacidad. Este aviso explica quién trata tus datos personales, cuáles, para qué, con quién los compartimos y cómo puedes ejercer tus derechos. Se elabora conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) de México y, para las personas ubicadas en la Unión Europea y el Espacio Económico Europeo, conforme al Reglamento General de Protección de Datos (RGPD).</p>
 
     <h3>1. Identidad y datos de contacto del responsable</h3>
@@ -587,7 +589,14 @@
     <p><b>a) Datos que tú nos facilitas.</b> Cuando usas el formulario de contacto: nombre, correo electrónico, asunto y el contenido de tu mensaje (que puede incluir datos sobre tu proyecto, fechas o número de participantes). Si nos escribes por Discord u otras redes, tratamos los datos que esa plataforma nos muestre (nombre de usuario, mensajes).</p>
     <p><b>Cómo funciona el formulario.</b> Al pulsar «Enviar mensaje», tu nombre, correo, asunto y mensaje se envían a la vez por dos vías: (1) a FormSubmit, que los reenvía a nuestro correo, y (2) a un servicio nuestro en Cloudflare Workers, que los publica en un canal privado de Discord del equipo. Basta con que una de las dos funcione para que recibamos tu mensaje, por lo que tus datos pueden quedar copiados en ambos sitios. El formulario incluye un campo oculto antispam (<i>honeypot</i>) que las personas no ven; los robots que lo rellenan son descartados. El botón «Copiar mensaje» solo copia el texto a tu portapapeles: no envía nada. Los botones de «copiar usuario de Discord» y el del código promocional tampoco envían datos.</p>
     <p><b>Formulario de inscripción a eventos.</b> Si llenas el formulario de inscripción de un evento, los datos que escribes (nombre en Minecraft y en Discord, edad, tipo de cuenta, edición, experiencia, disponibilidad y tus respuestas) se envían a Web3Forms, que los reenvía a nuestro correo. Los usamos solo para gestionar tu participación y avisarte por Discord.</p>
-    <p><b>Formulario de opiniones.</b> Si envías una opinión, tu nombre o apodo y el texto se envían a FormSubmit y a nuestro servicio de Cloudflare Workers (igual que el formulario de contacto) para que el equipo la revise. Solo publicamos las que cumplen nuestras reglas, con el nombre que escribas, y puedes pedirnos que la retiremos escribiendo a nuestro correo de contacto.</p>
+<p><b>Formulario de opiniones.</b> Para enviar una opinión solo te pedimos un nombre o apodo y el texto; no pedimos correo ni cuenta. Así se procesa:</p>
+    <ul>
+      <li>Antes de enviarla, tu navegador revisa el texto con un filtro automático de insultos. Si lo detecta, la opinión no sale de tu dispositivo.</li>
+      <li>Al pulsar «Enviar opinión», el nombre y el texto se mandan a nuestro servicio en <b>Cloudflare Workers</b>, que los publica en un canal privado del servidor de <b>Discord</b> del equipo. Si ese servicio falla, se envían como respaldo a <b>FormSubmit</b>, que los reenvía a nuestro correo.</li>
+      <li>El equipo revisa cada opinión a mano para evitar insultos, enlaces, spam o datos personales de otras personas. Las que cumplen las reglas se publican en el Sitio con el nombre que escribiste; las demás se descartan.</li>
+      <li>Como cualquier petición web, Cloudflare, Discord y FormSubmit pueden ver tu dirección IP y los datos de tu navegador. Nosotros no los guardamos ni los usamos para identificarte.</li>
+      <li>Conservamos el mensaje de revisión solo mientras hace falta para moderar y llevar registro de lo publicado. Puedes pedirnos en cualquier momento que retiremos tu opinión del Sitio y que borremos el mensaje de revisión, escribiendo a nuestro correo de privacidad.</li>
+    </ul>
     <p><b>b) Datos técnicos que se generan al visitar el Sitio.</b> Dirección IP, tipo de navegador y dispositivo, y fecha y hora de acceso. Estos datos los procesan los proveedores que alojan o sirven el Sitio, o que reciben tu mensaje (ver el apartado 5): GitHub Pages, Google Fonts, Font Awesome (cdnjs/Cloudflare), YouTube, y FormSubmit y Cloudflare cuando envías el formulario. Todos ellos pueden ver tu IP y datos del navegador por el simple hecho de que tu navegador les pida un archivo. Nosotros no usamos esos datos para identificarte ni para elaborar perfiles, y no tenemos analítica propia.</p>
     <p><b>c) Almacenamiento local del navegador.</b> Guardamos únicamente tu elección sobre cookies de terceros y tu preferencia de modo claro u oscuro, en el almacenamiento local del navegador; la elección de cookies, además, en una cookie propia técnica llamada <code>lmc-consent</code> de 12 meses (ver la <a href="/cookies">política de cookies</a>).</p>
     <p>No te pedimos ni tratamos datos personales sensibles. Te rogamos que no los incluyas en tus mensajes.</p>
@@ -664,7 +673,7 @@
 <div class="page" data-page="cookies" tabindex="-1">
   <section><div class="wrap legal-doc">
     <h2>Política de cookies</h2>
-    <p class="upd">Última actualización: 8 de diciembre de 2026</p>
+    <p class="upd">Última actualización: 10 de diciembre de 2026</p>
     <p>Esta política explica qué cookies y tecnologías similares pueden usarse en <b>lmcstudios.art</b>, para qué sirven y cómo puedes controlarlas.</p>
 
     <h3>1. Qué son las cookies</h3>
