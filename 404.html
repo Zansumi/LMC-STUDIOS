@@ -3,9 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>LMC Studios ™</title>
-<script>
-  // Redirige cualquier ruta (/servicios, /proyecto/xxx...) a index.html conservando la ruta en ?/
-  var pathSegmentsToKeep = 0;
+<script>  var pathSegmentsToKeep = 0;
   var l = window.location;
   l.replace(
     l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
@@ -13,10 +11,8 @@
     l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
     (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
     l.hash
-  );
-</script>
-<style id="lmc-polish2">
-html{-webkit-font-smoothing:antialiased}
+  );</script>
+<style id="lmc-polish2">html{-webkit-font-smoothing:antialiased}
 ::selection{background:var(--a2,#ff9f1c);color:#000}
 :focus-visible{outline:2px solid var(--a2,#ff9f1c);outline-offset:3px;border-radius:6px}
 .ico-kick{fill:currentColor}
@@ -27,13 +23,11 @@ html{-webkit-font-smoothing:antialiased}
 .sec-head{position:relative;padding-bottom:14px}
 .sec-head::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--a2,#ff9f1c),var(--a3,#2ec4b6))}
 img{max-width:100%}.legal-doc{line-height:1.75}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
 </head>
-<body><!-- xmas:start -->
+<body>
 <div id="xm-tree" aria-hidden="true"><svg viewBox="0 0 120 170" aria-hidden="true"><defs><radialGradient id="xmts"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="14" r="14" fill="url(#xmts)"/><polygon points="60,4 64,14 75,14 66,20 70,31 60,24 50,31 54,20 45,14 56,14" fill="#ffd54a"/><polygon points="60,22 92,78 28,78" fill="#1f8a4c"/><polygon points="60,48 100,112 20,112" fill="#25a05a"/><polygon points="60,80 108,148 12,148" fill="#2dbb6a"/><rect x="53" y="148" width="14" height="20" rx="2" fill="#7a4a22"/><circle cx="52" cy="62" r="3.2" fill="#ff4040"/><circle cx="68" cy="70" r="3" fill="#ffd54a"/><circle cx="44" cy="96" r="3.4" fill="#4aa8ff"/><circle cx="72" cy="98" r="3.2" fill="#ff4040"/><circle cx="60" cy="86" r="2.8" fill="#ff7ad9"/><circle cx="36" cy="132" r="3.6" fill="#ffd54a"/><circle cx="62" cy="126" r="3.4" fill="#ff4040"/><circle cx="86" cy="134" r="3.6" fill="#4aa8ff"/><circle cx="50" cy="142" r="2.8" fill="#ff7ad9"/><circle cx="78" cy="118" r="2.8" fill="#ffd54a"/><path d="M34 72Q60 82 84 70M26 106Q60 120 94 104M20 140Q60 156 100 138" fill="none" stroke="#ffe9a8" stroke-width="1.4" stroke-dasharray="2 5" stroke-linecap="round"/></svg></div>
-<style id="xm-css">
-#xm-lights{position:fixed;left:0;top:0;width:100%;height:26px;pointer-events:none;z-index:45;overflow:hidden}
+<style id="xm-css">#xm-lights{position:fixed;left:0;top:0;width:100%;height:26px;pointer-events:none;z-index:45;overflow:hidden}
 #xm-lights svg{display:block}
 .xm-wire{fill:none;stroke:#6a6a6a;stroke-width:1.2;opacity:.8}
 .xm-g{animation:xmTw 2.4s ease-in-out infinite}
@@ -48,10 +42,8 @@ img{max-width:100%}.legal-doc{line-height:1.75}
 #xm-toggle:focus-visible{outline:2px solid #ffc93d;outline-offset:3px}
 #xm-toggle[aria-pressed="false"]{opacity:.6}
 @media (prefers-reduced-motion:reduce){.xm-g{animation:none}}
-@media print{#xm-tree,#xm-lights,#xm-snow,#xm-toggle{display:none!important}}
-</style>
-<script id="xm-js">
-(function(){
+@media print{#xm-tree,#xm-lights,#xm-snow,#xm-toggle{display:none!important}}</style>
+<script id="xm-js">(function(){
 if(window.__xm)return;window.__xm=1;
 var KEY='xm-off',off=false;
 try{off=localStorage.getItem(KEY)==='1'}catch(e){}
@@ -115,8 +107,7 @@ document.addEventListener('visibilitychange',function(){document.hidden?stop():s
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){buildLights();place();if(raf)size()},150)});
 addEventListener('load',place);
 buildLights();place();apply();
-})();
-</script>
-<!-- xmas:end -->
+})();</script>
+
 </body>
 </html>

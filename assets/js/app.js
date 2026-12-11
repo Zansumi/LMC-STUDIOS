@@ -1,0 +1,731 @@
+const CONSENT = {
+  _mem:null,
+  get(){
+    if (this._mem) return this._mem;
+    try { const v = localStorage.getItem('lmc-consent'); if (v) return v; } catch(e) {}
+    const m = document.cookie.match(/(?:^|; )lmc-consent=([^;]+)/); return m ? m[1] : null;
+  },
+  set(v){
+    this._mem = v;
+    try { localStorage.setItem('lmc-consent', v); } catch(e) {}
+    try { document.cookie = 'lmc-consent=' + v + '; max-age=31536000; path=/; SameSite=Lax'; } catch(e) {}
+    document.dispatchEvent(new Event('lmc-consent'));
+  }
+};
+
+const ADS = {
+  client: 'ca-pub-7069809214987293',
+  slot: '',
+  pages: ['inicio','servicios','estudio','proyectos']
+};
+let adsPage = 'inicio', adsPushed = false;
+function adsRoute(id){
+  if (id) adsPage = id;
+  const box = document.getElementById('ad-strip'); if (!box) return;
+  const ok = CONSENT.get() === 'all' && ADS.pages.includes(adsPage);
+  if (CONSENT.get() === 'all' && !document.getElementById('adsjs')) {
+    const t = document.createElement('script'); t.id = 'adsjs'; t.async = true; t.crossOrigin = 'anonymous';
+    t.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS.client;
+    t.onerror = () => { t.remove(); box.hidden = true; };
+    document.head.appendChild(t);
+  }
+  if (!ADS.slot) { box.hidden = true; return; }
+  box.hidden = !ok;
+  if (ok && !adsPushed) {
+    adsPushed = true;
+    box.innerHTML = '<small>Publicidad</small><ins class="adsbygoogle" data-ad-client="' + ADS.client + '" data-ad-slot="' + ADS.slot + '" data-ad-format="horizontal" data-full-width-responsive="true"></ins>';
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) { box.hidden = true; }
+  }
+}
+function loadTwitter(cb){
+  if (CONSENT.get() !== 'all') return false;
+  const sc = document.getElementById('twjs');
+  if (window.twttr && twttr.widgets) cb();
+  else if (!sc) { const t = document.createElement('script'); t.id = 'twjs'; t.async = true; t.src = 'https://platform.twitter.com/widgets.js'; t.onload = cb; t.onerror = () => { t.remove(); }; document.head.appendChild(t); }
+  else sc.addEventListener('load', cb, {once:true});
+  return true;
+}
+function twitchEmbed(clip, title){
+  if (CONSENT.get() === 'all') return `<iframe src="https://clips.twitch.tv/embed?clip=${encodeURIComponent(clip)}&parent=${encodeURIComponent(location.hostname || 'localhost')}&autoplay=false" title="${title}" loading="lazy" allowfullscreen></iframe>`;
+  return `<div class="consent-ph" data-clip="${encodeURIComponent(clip)}" data-title="${title}"><p>Este clip de Twitch está bloqueado hasta que aceptes el contenido de terceros.</p><button type="button" class="btn" data-consent="all">Aceptar y ver</button><a href="https://clips.twitch.tv/${encodeURIComponent(clip)}" target="_blank" rel="noopener">Abrir en Twitch</a></div>`;
+}
+(function(){
+  const bar = document.getElementById('lmc-consent-bar');
+  const show = () => bar.classList.add('show'), hide = () => bar.classList.remove('show');
+  if (!CONSENT.get()) show();
+  adsRoute();
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-consent]');
+    if (b) { CONSENT.set(b.dataset.consent); hide(); return; }
+    if (e.target.closest('#lmc-consent-config')) show();
+  });
+  document.addEventListener('lmc-consent', () => {
+    adsRoute();
+    if (CONSENT.get() === 'all') {
+      loadTwitter(() => window.twttr && twttr.widgets && twttr.widgets.load());
+      document.querySelectorAll('.consent-ph[data-clip]').forEach(ph => {
+        const f = document.createElement('iframe');
+        f.src = 'https://clips.twitch.tv/embed?clip=' + ph.dataset.clip + '&parent=' + encodeURIComponent(location.hostname || 'localhost') + '&autoplay=false';
+        f.title = ph.dataset.title; f.loading = 'lazy'; f.allowFullscreen = true;
+        ph.replaceWith(f);
+      });
+    }
+  });
+})();
+
+const A = 'assets/avatars/';
+const G = 'assets/projects/';
+const projects = [
+  {name:'Coming soon', slug:'coming-soon', soon:true, cat:'Comida', teaser:'C▒▒▒▒▒ ▒▒▒▒▒', blurImg:'assets/teaser.mp4', img:'lmcstudios.png', date:'2099-12-30', dateLabel:'Próximamente', dateNote:'',
+   desc:'Teaser Trailer', url:'https://x.com/LMCStudi0s/status/2128200867492856058?a=sfADxk_d1XE7Qu65umg&s=20',
+   details:{long:[''], videos:[{src:'assets/teaser.mp4', caption:'Teaser Trailer'}],
+     team:[{name:'LMC Studios ™', role:'Equipo de desarrollo', also:['fhideo2o2l','tutoxtv','narell','yokiu','zfrixz']}, {name:'🍀Makipow', role:'Equipo de desarrollo'}, {name:'Minemu Hosting', role:'Hosting oficial'}]}},
+  {name:'PEDSAFIO', cat:'Eventos', img:'pedaafio2026.png', date:'2026-05-21', dateLabel:'21 may 2026', dateNote:'Inicio', news:true,
+   desc:'Evento extremo fanmade basado en DEDSAFIO 3. ¿Crees poder sobrevivir?',
+   credit:'LMC Studios ™ y Axolotl Studios', url:'https://x.com/LMCStudi0s/status/2057556127861129547', status:'Evento terminado',
+   details:{
+     stats:[{icon:'fa-solid fa-users', value:'~40', label:'Jugadores'},{icon:'fa-solid fa-microchip', value:'Forge 1.20.1', label:'Loader'}],
+     long:['Un servidor fanmade de la serie Dedsafio que recrea sus novedades y cambios de dificultad. ¿Crees poder sobrevivir?',
+       'Idea traída por Axolotl Studios y gestionada promocionalmente por LMC Studios. B4m3, fundador de Axolotl Studios, y LMC Studios lideraron un desarrollo que recreó DEDSAFIO 3 de la forma más fiel posible, con animaciones de muerte, avisos y eventos custom.'],
+     points:["Lanzamiento el 21 de mayo de 2026, con un pico de 25 jugadores durante la primera jornada.", "Los cupos se completaron y el evento alcanzó aproximadamente 40 participantes.", "Desarrollado sobre Forge 1.20.1 con mods y datapacks de dominio público, e incorporó animaciones de muerte, avisos y eventos personalizados fieles a DEDSAFIO 3.", "Se detectó una acumulación irregular de tótems por parte de un equipo; se decidió no intervenir para preservar la dinámica competitiva.", "Al día siguiente Axolotl Studios cesó su actividad sin previo aviso y los derechos del nombre pasaron a LMC Studios ™. Con la salida del estudio desarrollador, el evento concluyó."],
+     gallery:[{src:'assets/avatars/pedaafio2026.png', caption:'Logo oficial, diseñado por Zansumi'},{src:'assets/HI8lNSAWMAAVFLP.jpg', caption:'Cuando se llenaron los cupos'}],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · diseño del logo y promoción"}, {"name": "B4m3", "role": "Desarrollo · fundador de Axolotl Studios"}, {"name": "Axolotl Studios", "role": "Idea original"}]}},
+
+  {name:'Destruye el Nexus', cat:'Eventos', img:'destruyeelnexus.png', date:'2026-07-12', dateLabel:'12 jul 2026', dateNote:'Finalización',
+   desc:'Volvemos a la 1.8 para conquistar el Nexus del equipo rival.',
+   credit:'LMC Studios ™', url:'https://x.com/Andreuspf/status/2073634084044120107', status:'Evento terminado',
+   details:{
+     stats:[{icon:'fa-solid fa-users', value:'10', label:'Pico de jugadores'},{icon:'fa-solid fa-microchip', value:'Paper 1.8', label:'Loader'}],
+     long:['El 12 de julio inauguramos el estudio con Destruye el Nexus. Volvimos al pasado, a la 1.8, para intentar conquistar el Nexus del equipo rival.',
+       'Fue nuestro primer evento oficial como estudio independiente: una modalidad poco vista en eventos que trajo el aire de nostalgia de la 1.8.'],
+     points:["Inauguración del estudio como productora independiente el 12 de julio de 2026, con su primer evento oficial.", "Modalidad Nexus en versión 1.8 (Paper), con plugin desarrollado por un colaborador externo.", "Evento recreativo, sin premios, con un pico de 10 jugadores.", "Producción y promoción a cargo de LMC Studios ™, con hosting oficial de Minemu Hosting."],
+     gallery:[{src:'assets/nexo.png', caption:'Archivos de pruebas'}],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · producción y promoción"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
+
+  {name:'LMC Battles', cat:'Eventos', img:'buildbate.png', date:'2026-08-01', dateLabel:'1 ago 2026', dateNote:'Anunciado',
+   desc:'Batalla de construcción, nuestro 2.º evento oficial. En espera de relanzamiento.',
+   credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Terminado · en espera de relanzamiento',
+   details:{
+     stats:[{icon:'fa-solid fa-microchip', value:'Fabric 1.21.1', label:'Loader'}],
+     long:['Una batalla de construcción como segundo evento oficial del estudio, anunciada para el 1 de agosto. Por razones de gestión no llegó a realizarse y hoy solo queda como proyecto mencionado.',
+       'Todo el desarrollo está hecho (mapa build y plugin pagado a un externo) y el setup quedó guardado, en espera de ser retrabajado para su lanzamiento próximamente.'],
+     points:["Anunciado para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado sobre Fabric 1.21.1: mapa de construcción y plugin de la modalidad.", "Por razones de gestión el evento no llegó a realizarse; el setup se conserva para su relanzamiento."],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · setup"}]}},
+
+  {name:'ZanFirxz', cat:'Servidores y networks', img:'zanfrixz.png', date:'2024-04-20', dateLabel:'20 abr 2024', dateNote:'Apertura',
+   desc:'Network con skywars, bedwars, survival, pvp y más. Hecha bajo Team LMC.',
+   credit:'zFrixz y LMC Studios ™', url:'https://www.tiktok.com/@zanfrix_network', status:'Servidor terminado',
+   details:{
+     stats:[{icon:'fa-solid fa-users', value:'20', label:'Jugadores simultáneos (aprox.)'},{icon:'fa-solid fa-microchip', value:'Paper 1.20.4', label:'Loader'}],
+     long:['Un servidor de minijuegos (skywars, bedwars, survival, pvp y más) hecho fuera del estudio, pero considerado parte de él porque se creó bajo Team LMC Studios, antes de separarse de Team LMC en 2024.',
+       'Idea de zFrixz y LMC Studios, motivados por explorar la creación de servidores y eventos. Tras una experiencia poco satisfactoria en otras networks, levantaron la propia sobre el equipo local de LMC Studios.'],
+     points:["Apertura el 20 de abril de 2024 como network de minijuegos bajo Team LMC, antecedente directo del estudio.", "Plugins y sistemas personalizados desarrollados por LMC Studios; promoción en TikTok y mediante streamers invitados.", "Alcanzó cerca de 20 jugadores simultáneos, resultado acorde a lo esperado.", "La experiencia consolidó la decisión de crear nuevos proyectos y dio origen a LMC Studios ™.", "El cierre se realizó junto a la comunidad y quedó registrado en un clip."],
+     twitch:{clip:'PiercingLightHawkSeemsGood-RIo9-XtNTc6wm2Er', caption:'Clip del cierre del server, por zansumi en Twitch'},
+     gallery:[{src:'assets/zanfirxz.png', caption:'El server abierto'}],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · plugins"}, {"name": "zFrixz", "role": "Desarrollo y promoción desde las cuentas oficiales"}, {"name": "hola_qease201", "role": "Builder"}, {"name": "ULIMAN276", "role": "Builder"}]}},
+
+  {name:'SumixCraft', cat:'Servidores y networks', img:'sm.png', date:'2025-11-15', dateLabel:'nov 2025 (aprox.)', dateNote:'Lanzamiento',
+   desc:'Network ambiciosa con tienda web, hosting externo y 10 jugadores activos.',
+   credit:'zFrixz', url:'https://www.tiktok.com/@sumixcraft', status:'Servidor terminado',
+   details:{
+     stats:[{icon:'fa-solid fa-users', value:'10', label:'Pico de jugadores activos'},{icon:'fa-solid fa-microchip', value:'Paper 1.21.1', label:'Loader'}],
+     long:['Una network que tomó un rumbo raro: se consolidó como uno de los primeros proyectos de Team LMC Studios, incluso antes de OshanZumi, con un presupuesto más grande y hosting externo (no mencionado por exclusividad).',
+       'Producido exclusivamente por zFrixz, fue uno de sus primeros trabajos incluidos al estudio por petición suya, con ayuda de un dev, ProgamerYT.'],
+     points:["Lanzamiento aproximado en noviembre de 2025, con un mes de actividad.", "Proyecto de gran alcance: tienda web, hosting externo y plugins públicos (warps, tpa, scoreboard).", "Producido por zFrixz con apoyo de ProgamerYT, quien asumió la dirección técnica tras un contratiempo del equipo.", "Cerró por falta de financiamiento para hosting, mapas y configuración; el setup quedó reservado para futuros lanzamientos."],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · dirección y soporte técnico"}, {"name": "ProgamerYT", "role": "Desarrollo y administración"}, {"name": "zFrixz", "role": "Producción, financiación y configuración"}]}},
+
+  {name:'Skyblock de los Panas', cat:'Servidores y networks', img:'image-removebg-preview_4.png', date:'2026-04-13', dateLabel:'13 abr 2026', dateNote:'Evento privado',
+   desc:'Servidor privado para amigos y para grabar el primer video oficial de Team LMC.',
+   credit:'LMC Studios ™', url:'https://www.youtube.com/watch?v=ehaIvwu6S5o', status:'Evento privado terminado',
+   details:{
+     stats:[{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'},{icon:'fa-regular fa-clock', value:'1 día', label:'Activo'}],
+     long:['Evento producido totalmente por LMC Studios: un servidor para amigos y para grabar un video de Team LMC. Fue muy chill y se hizo para grabar el primer video oficial con todos los miembros, en su canal de YouTube y en el de Team LMC.',
+       'Hosteado por Minemu Hosting y activo un día con los miembros del team.'],
+     points:["Evento privado realizado el 13 de abril de 2026, hosteado por Minemu Hosting.", "Texture pack personalizado, banners, voicechat y plugin propio, junto a plugins públicos.", "Concebido para grabar el primer video oficial de Team LMC con todos sus miembros, publicado en YouTube.", "Participaron Spritii y otros integrantes del team.", "El setup queda disponible para su venta o uso en futuros eventos."],
+     gallery:[{src:'assets/sky.png', caption:'Pruebas del desarrollo'},{src:'assets/sky.jpg', caption:'Banners y desarrollo'},{src:'assets/sky2.png', caption:'Pruebas del desarrollo'}],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · plugin, banners y producción"}, {"name": "Spritii", "role": "Participante"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
+
+  {name:'OshanZumi', cat:'Survival y hardcore', img:'oshanzumi.png', date:'2025-12-15', dateLabel:'dic 2025 (aprox.)', dateNote:'Apertura',
+   desc:'Nuestro primer evento con mods y plugins: 3 vidas y un mundo enorme.',
+   credit:'Oshawott0M y LMC Studios ™', url:'https://www.twitch.tv/videos/2673904387', status:'Evento terminado',
+   details:{
+     stats:[{icon:'fa-solid fa-users', value:'10', label:'Jugadores activos'},{icon:'fa-regular fa-clock', value:'2 semanas', label:'De actividad'},{icon:'fa-solid fa-microchip', value:'Mohist 1.20.1', label:'Loader'}],
+     long:['Evento producido bajo el nombre de Team LMC Studios (hoy LMC Studios) y uno de los primeros proyectos independientes de LMC Studios: un trabajo arduo de un mes creando escenarios únicos para eventos, música custom y más. Funcionó 24/7 con eventos y actividades, 3 vidas y un mundo amplio con datapacks de dungeons y mazmorras.',
+       'Gestionado promocionalmente por el estudio a través de X. Según sus comentarios, los jugadores vivieron una experiencia única y de mucho gusto.'],
+     points:["Apertura prevista para diciembre de 2025, aprovechando la disponibilidad de la comunidad en vacaciones.", "Dos semanas de actividad continua con 10 jugadores activos.", "Primer evento del estudio con mods y plugins públicos; aportó una experiencia técnica decisiva.", "Hosting financiado por los desarrolladores; logo y piezas promocionales diseñados por LMC Studios.", "Trailer anunciado en X y desarrollo de escenarios documentado en la galería."],
+     videos:[{src:'assets/oshansumi.mp4', caption:'El lobby'},{src:'assets/ssstwitter.com_1792110105564.mp4', caption:'Trailer anunciado en X'}],
+     gallery:[{src:'assets/sohjamzumi.png', caption:'Desarrollo de escenarios'},{src:'assets/Proyecto_nuevo.png', caption:'Promocional'},{src:'assets/oshanzumi.png', caption:'Promocional'}],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · logo y promocionales"}, {"name": "Oshawott0M", "role": "Desarrollo"}]}},
+
+  {name:'Hardcore Of Elite', cat:'Survival y hardcore', img:'logo2he.png', date:'2026-01-20', dateLabel:'20 ene 2026', dateNote:'Finalización',
+   desc:'Hardcore semi vanilla con mobs e ítems custom, hecho en una semana.',
+   credit:'Alicia_usu', url:'https://www.tiktok.com/@alicia_usu/video/7598013922939112716', status:'Evento terminado',
+   details:{
+     stats:[{icon:'fa-solid fa-users', value:'20', label:'Pico de jugadores'},{icon:'fa-solid fa-trophy', value:'Santi', label:'Ganador · 5 USD'}],
+     long:['Idea traída por Alicia_USU (Manuytgm): un proyecto hardcore semi vanilla con mobs e ítems custom, hecho con plugins por el equipo de desarrolladores del estudio. Un formato al que el estudio volvía y que resultó una experiencia única en su ámbito.',
+       'Alicia gestionó la promoción por TikTok con un gran resultado, y el servidor se completó en tiempo récord: una semana.'],
+     points:["Finalizó el 20 de enero de 2026, como última colaboración con su creadora.", "Desarrollado solo con plugins públicos, como ItemsAdder, con eventos constantes: invasiones zombie, PvE, guerras de clanes y sistema de tickets.", "Resultó ganador Santi, último jugador en pie, con un premio de 5 USD aportado por la creadora.", "El servicio se ofreció gratis como promoción; el setup y la programación se conservan para futuros eventos o venta."],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · plugins y logo"}, {"name": "zFrixz", "role": "Desarrollo"}, {"name": "ProgamerYT", "role": "Desarrollo"}, {"name": "Alicia_USU", "role": "Ideas creativas y promoción (Manuytgm)"}, {"name": "Santi", "role": "Ganador del evento"}]}},
+
+  {name:'EXODO SMP', cat:'Survival y hardcore', img:'a (1).png', date:'2026-03-15', dateLabel:'mar 2026', dateNote:'Finalización',
+   desc:'SMP hardcore con pvp, cambios de dificultad y streamers.',
+   credit:'LMC Studios ™', url:'https://x.com/Andreuspf/status/2033276977755377756', status:'Evento terminado',
+   details:{
+     stats:[{icon:'fa-solid fa-users', value:'20', label:'Pico de jugadores'},{icon:'fa-solid fa-microchip', value:'Forge 1.21.1', label:'Loader'},{icon:'fa-regular fa-clock', value:'3 días', label:'De duración'}],
+     long:['Evento SMP hardcore con pvp, eventos, cambios de dificultad y cosas custom, producido y promocionado por LMC Studios junto a varios streamers que se enfrentaban entre sí.',
+       'Con el respaldo de Minemu Hosting para el servidor. LMC Studios ayudó en el diseño de logotipos y la organización.'],
+     points:["Desarrollado en Forge 1.21.1 con mods públicos y elementos personalizados.", "Picos de 20 jugadores durante 3 días; finalizó en marzo de 2026.", "LMC Studios colaboró con el diseño de logotipos y la organización; servidor respaldado por Minemu Hosting."],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · producción, desarrollo y logotipos"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
+
+  {name:'LMC Project', cat:'Survival y hardcore', img:'logo.png', date:'2026-04-27', dateLabel:'27 abr 2026', dateNote:'Apertura', news:true,
+   desc:'Survival custom con crossplay Java y Bedrock, misiones y minijuegos.',
+   credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2049005507633979520', status:'Evento terminado',
+   details:{
+     stats:[{icon:'fa-solid fa-users', value:'20', label:'Pico de jugadores'},{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'}],
+     long:['Un survival custom que abrió sus puertas el 27 de abril, producido y promocionado por LMC Studios para divertir a las comunidades de los streamers invitados. Uno de los proyectos más ambiciosos del estudio.',
+       'Con presupuesto de LMC Studios y zFrixz, y hosting pagado por ellos.'],
+     points:["Apertura el 27 de abril de 2026 con crossplay entre Java y Bedrock y sistema de rangos.", "Modalidades adicionales (TNT Tag, Luz Verde Luz Roja), sistema de misiones e imágenes en tabulador y scoreboard.", "Picos de hasta 20 jugadores; presupuesto y hosting financiados por el propio equipo.", "Programación con apoyo de zFrixz; el avance queda documentado en la galería."],
+     gallery:[{src:'assets/lmcpr.png', caption:'Pruebas del desarrollo'},{src:'assets/image.png', caption:'Pruebas del desarrollo'}],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · plugins y setup"}, {"name": "zFrixz", "role": "Programación"}]}},
+
+  {name:'Team LMCraft Roleplay', cat:'Roleplay y experiencias', img:'TEAM LMC NEW - 2026.png', date:'2026-03-30', dateLabel:'30 mar 2026', dateNote:'Finalización',
+   desc:'Serie de roleplay con mods, estadio gigante y mini ciudad. Inconclusa.',
+   credit:'LMC Studios ™', url:'https://x.com/team__lmc/status/2038030653686501456', status:'Serie terminada',
+   details:{
+     stats:[{icon:'fa-solid fa-users', value:'~5', label:'Jugadores'},{icon:'fa-solid fa-microchip', value:'Mohist 1.20.1', label:'Loader'}],
+     long:['TeamLMCraft, una serie de roleplay con mods y cosas interesantes presentada por LMC Studios y zFrixz. Quedó inconclusa por falta de actividad y compromiso de los participantes; se desarrolló con rapidez reutilizando mods y el setup de OshanZumi.',
+       'No logró avanzar mucho y se decidió cerrar y seguir guardando el setup.'],
+     points:["Mapa con estadio de eventos y una mini ciudad con vehículos y locales funcionales.", "Reutilizó el setup y los mods de OshanZumi (Mohist 1.20.1), con unos 5 jugadores.", "Cerrada el 30 de marzo de 2026 por falta de actividad; el setup se conserva."],
+     links:[{label:'Ver preview en X', url:'https://x.com/team__lmc/status/2038030653686501456/video/1', icon:'fa-brands fa-x-twitter'}],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · presentación, mapa y setup"}, {"name": "zFrixz", "role": "Presentación y coordinación"}, {"name": "Oshawott0M", "role": "Setup base (OshanZumi)"}]}},
+
+  {name:'DeadLands SMP', cat:'Roleplay y experiencias', img:'COMISION_ANDREUS_WASA.png', date:'2026-05-17', dateLabel:'17 may 2026', dateNote:'Finalización', news:true,
+   desc:'SMP de lore y roleplay dirigido por TheandreusPR, con mes y medio de duración y cine comunitario incluido.',
+   credit:'TheandreusPR (dirección e idea original) y LMC Studios ™', url:'https://x.com/DeadLandsSMP/status/2055123133535867182', status:'Evento terminado',
+   details:{
+     stats:[{icon:'fa-solid fa-users', value:'20', label:'Pico de jugadores'},{icon:'fa-regular fa-clock', value:'1.5 meses', label:'De duración'},{icon:'fa-solid fa-microchip', value:'Mohist 1.21.1', label:'Loader'}],
+     long:['Dirigido y con idea original de TheandreusPR, este evento fue hecho por LMC Studios como iniciativa de nuevos proyectos en el estudio, de los primeros en concretarse y con una duración de mes y medio. Lore, roleplay y una experiencia inmersiva con mods gratuitos, producida por LMC Studios.',
+       'Con aportaciones de Santiagovlog, que ayudó a LMC Studios a convertirlo en un servidor muy entretenido: cumpleaños, series en un cine comunitario y más. Marcó un antes y un después en el estudio.'],
+     points:["Idea original y dirección de TheandreusPR, con aportes de Juliokingdom, ElMarcoPlays y LMC Studios; concluyó el 17 de mayo de 2026 tras mes y medio de actividad.", "Migrado de Mohist 1.20.1 a 1.21.1 con apoyo de Santiagovlog; modpack optimizado por Raulcasual_07.", "El costo del host contó con el respaldo económico de Emcant.", "Picos de 20 jugadores simultáneos, con hosting de Minemu Hosting y promoción desde @DeadLandsSMP en X.", "Fue uno de los proyectos más grandes del estudio hasta ser superado por ZOULCRAFT."],
+     links:[{label:'Cine comunitario', url:'https://x.com/LMCStudi0s/status/2056803443797360729/video/1', icon:'fa-brands fa-x-twitter'},{label:'Créditos finales', url:'https://x.com/LMCStudi0s/status/2056226683246563512/video/1', icon:'fa-brands fa-x-twitter'}],
+     team:[{"name": "TheandreusPR", "role": "Director e idea original"}, {"name": "LMC Studios ™", "role": "Equipo de desarrollo · producción, dirección y migración"}, {"name": "Juliokingdom", "role": "Idea original"}, {"name": "ElMarcoPlays", "role": "Idea original"}, {"name": "Santiagovlog", "role": "Apoyo en desarrollo y dinámicas"}, {"name": "Raulcasual_07", "role": "Optimización del modpack"}, {"name": "Emcant", "role": "Apoyo económico"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
+
+  {name:'ZOULCRAFT', cat:'Eventos', img:'zoulcraft.gif', date:'2026-10-09', dateLabel:'9 oct 2026', dateNote:'Finalización', news:true, status:'Evento terminado',
+   desc:'Evento de supervivencia en el que 60 participantes compiten por sobrevivir a una invasión zombie.',
+   credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2105026597166125064',
+   details:{
+     stats:[{icon:'fa-solid fa-users', value:'60', label:'Participantes'},{icon:'fa-solid fa-trophy', value:'hola_qease201', label:'Ganador · 5 USD'}],
+     long:['Evento de supervivencia en el que 60 participantes compiten por sobrevivir a una invasión zombie. Producido por LMC Studios ™. Nos brindó una gran exposición como estudio.',
+       'Uno de los mayores eventos de LMC Studios como estudio independiente, desarrollado completamente por su equipo, con libertad creativa y una recreación inspirada en Hardcore Z 2 del creador de contenido Farfadox.'],
+     points:["Plugins propios: libro de revivición y sistema de muertes personalizado.", "Desarrollo completado en 10 horas gracias a una planificación ajustada.", "De 140 formularios recibidos se seleccionaron 60 participantes; el servidor superó los 80 jugadores.", "Banners, flyers y anuncios en directo de cada tanda de participantes, a cargo de LMC Studios.", "Finalizó el 9 de octubre: hola_qease201 resistió hasta el final, sin equipo, y ganó 5 USD. Hosting oficial de Minemu Hosting."],
+     videos:[{src:'assets/zoulcraftprsentacion.mp4', caption:'Presentación del evento'}],
+     gallery:[{src:'assets/zoulcraft.png', caption:'Jugadores en el evento'},{src:'assets/estas invitado2.png', caption:'Invitación personalizada'},{src:'assets/zoulcraft2renders.png', caption:'Logo oficial del evento'}],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · plugins y promocionales"}, {"name": "Farfadox", "role": "Inspiración (Hardcore Z 2)"}, {"name": "hola_qease201", "role": "Ganador del evento"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
+
+];
+projects.sort((a,b) => b.date.localeCompare(a.date));
+
+const slugify = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+projects.forEach(p => p.slug = p.slug || slugify(p.name));
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const teaserHTML = (p, cls) => p.teaser ? `<span class="teaser-name${cls ? ' ' + cls : ''}" role="img" aria-label="Nombre del evento, oculto en parte">${[...p.teaser].map(c => c === ' ' ? '<span class="sp" aria-hidden="true"></span>' : `<span class="${c === '▒' ? 'off' : 'on'}" aria-hidden="true">${esc(c)}</span>`).join('')}</span>` : '';
+
+function isVid(s){return /\.(mp4|webm|mov)(\?|#|$)/i.test(s)}
+function bgUrl(s){return isVid(s) ? 'none' : `url('${s}')`}
+function mediaTag(s, alt, lazy){return isVid(s)
+  ? `<video src="${s}" autoplay muted loop playsinline preload="${lazy ? 'metadata' : 'auto'}" aria-label="${esc(alt)}"></video>`
+  : `<img src="${s}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ''}>`}
+const grid = document.getElementById('grid');
+projects.forEach(p => {
+  const el = document.createElement('article');
+  el.className = 'card' + (p.censored ? ' censored' : '') + (p.soon ? ' soon-card' : '');
+  el.dataset.cat = p.cat; el.dataset.date = p.date;
+  el.innerHTML =
+    `<div class="media${p.blurImg ? ' blur' : ''}" style="--bg:${bgUrl(encodeURI(p.blurImg || A + p.img))}">${mediaTag(encodeURI(p.blurImg || A + p.img), 'Imagen de ' + p.name, true)}</div>
+     <div class="body">
+       ${p.status ? `<span class="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ${esc(p.status)}</span>` : ''}
+       <span class="cat">${esc(p.cat)} <span class="date">· ${esc(p.dateLabel)}</span></span>
+       <h3>${esc(p.name)}</h3>${teaserHTML(p, 'sm')}
+       <p>${esc(p.desc)}</p>
+       ${p.credit ? `<span class="credit">${esc(p.credit)}</span>` : ''}
+       <a class="more" href="/proyecto/${p.slug}" aria-label="Ver detalles: ${esc(p.name)}">Ver detalles<i class="fa-solid fa-arrow-right"></i></a>
+     </div>`;
+  grid.appendChild(el);
+});
+
+(function(){
+  const box = document.getElementById('evt-box'), tabs = document.getElementById('evt-tabs'), stage = document.getElementById('evt-stage');
+  if (!box) return;
+  const list = projects.filter(p => p.cat === 'Eventos' && !p.news && !p.censored && !p.soon);
+  if (!list.length) { box.hidden = true; return; }
+  tabs.innerHTML = list.map((p, i) =>
+    `<button type="button" class="evt-tab" role="tab" id="evt-t${i}" data-i="${i}" aria-selected="false" aria-controls="evt-stage" tabindex="-1">${p.censored ? 'Próximamente' : esc(p.name)}</button>`).join('');
+  const tabEls = [...tabs.children];
+  function panel(p){
+    const img = encodeURI(A + p.img);
+    return `<div class="evt-media${p.censored ? ' secret' : ''}" style="--bg:url('${img}')"><img src="${img}" alt="${p.censored ? 'Próximo evento (secreto)' : 'Imagen de ' + esc(p.name)}"></div>
+      <div class="evt-info">
+        <span class="cat">${p.censored ? 'Muy pronto' : esc(p.cat) + ' · ' + esc(p.dateLabel)}</span>
+        <h3>${p.censored ? 'Un nuevo evento se acerca' : esc(p.name)}</h3>
+        <p>${esc(p.desc)}</p>
+        <a class="evt-go" href="/proyecto/${p.slug}">${p.censored ? 'Ver adelanto' : 'Ver evento'}<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>`;
+  }
+  let cur = -1;
+  function show(i){
+    cur = i;
+    tabEls.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+    stage.setAttribute('aria-labelledby', 'evt-t' + i);
+    stage.innerHTML = panel(list[i]);
+    const t = tabEls[i], r = tabs.getBoundingClientRect(), q = t.getBoundingClientRect();
+    tabs.scrollLeft += (q.left - r.left) - (r.width - q.width) / 2;
+  }
+  const stop = () => box.classList.add('manual');
+  tabs.addEventListener('click', e => { const b = e.target.closest('.evt-tab'); if (b) { stop(); show(+b.dataset.i); } });
+  tabs.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault(); stop();
+    const n = (cur + (e.key === 'ArrowRight' ? 1 : -1) + list.length) % list.length;
+    show(n); tabEls[n].focus();
+  });
+  tabs.addEventListener('animationend', e => { if (e.animationName === 'evtbar') show((cur + 1) % list.length); });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) stop();
+  show(0);
+})();
+
+const sortBtn = document.getElementById('sort');
+let newestFirst = true;
+sortBtn.addEventListener('click', () => {
+  newestFirst = !newestFirst;
+  sortBtn.querySelector('span').textContent = newestFirst ? 'Más recientes primero' : 'Más antiguos primero';
+  sortBtn.querySelector('i').className = newestFirst ? 'fa-solid fa-arrow-down-wide-short' : 'fa-solid fa-arrow-up-wide-short';
+  [...grid.children].sort((a, b) => (newestFirst ? -1 : 1) * a.dataset.date.localeCompare(b.dataset.date)).forEach(c => grid.appendChild(c));
+});
+
+const DISCORD_ANUNCIO = {
+  fecha: '',
+  titulo: 'Actualización de nuestra página web | LMC Studios ™',
+  texto: 'Hemos renovado nuestra página web con un diseño más minimalista, profesional y agradable para el público, buscando ofrecer una mejor experiencia y presentar nuestros proyectos de una forma más clara.\n\nNos gustaría conocer su opinión. Si tienen sugerencias o comentarios, pueden compartirlos mediante un ticket en nuestro Discord.\n\nAgradecemos su apoyo y feedback para seguir mejorando.',
+  link: 'https://lmcstudios.art/',
+  firma: 'LMC Studios ™ — Creando experiencias',
+  img: '',
+  url: 'https://discord.gg/jCFjYJ5Eye'
+};
+(function(){
+  const d = DISCORD_ANUNCIO, root = document.getElementById('news');
+  const tweetSlide = `<div class="nv-slide nv-tweet">
+    <div class="nv-tw-head"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><div><h3>Noticias del estudio <span class="tag-new" data-until="2026-12-10">Nuevo</span></h3><span>Lo más reciente de @Makipow03</span></div></div>
+    <div class="nv-tw-body" id="tw-embed"><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none" data-lang="es"><a href="https://twitter.com/Makipow03/status/2128589281954304319">Ver el último tuit del estudio</a></blockquote></div>
+    <a class="nv-tw-foot" href="https://x.com/Makipow03/status/2128589281954304319" target="_blank" rel="noopener">Ver en X<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>`;
+  const bfSlide = `<div class="nv-slide nv-tweet nv-bf"><div class="bf-post"><div class="bf-ph"><img src="assets/avatars/lmcstudios.png" alt="" onerror="this.style.visibility='hidden'"><div><b>LMC Studios ™<i class="fa-solid fa-circle-check" aria-hidden="true"></i></b><span class="h">@LMCStudi0s · Noticias del estudio</span></div><span class="tag-new">Finalizado</span></div><p class="bf-pt"><b>🔥 Black Friday en LMC Studios · Finalizado.</b> La campaña del 99% de descuento terminó el 3 de diciembre. Gracias por el apoyo y la paciencia.</p></div></div>`;
+  const videoSlide = `<a class="nv-slide nv-video" href="https://x.com/LMCStudi0s/status/2128200867492856058?a=sfADxk_d1XE7Qu65umg&s=20" target="_blank" rel="noopener" aria-label="Ver el Teaser Trailer en X"><video muted loop autoplay playsinline preload="metadata" src="assets/teaser.mp4"></video><span class="nv-vt"><span class="nv-badge"><i></i><b>Teaser Trailer</b></span></span></a>`;
+  const slide = s => s.bf ? bfSlide : s.video ? videoSlide : s.tweet ? tweetSlide : `<a class="nv-slide${s.img ? '' : ' tease'}" href="${esc(s.href)}"${s.ext ? ' target="_blank" rel="noopener"' : ''}>
+    <div class="nv-img${s.logo ? ' nv-logo' : ''}"${s.img ? ` style="--bg:url('${encodeURI(s.img)}')"` : ''}>${s.img ? `<img src="${encodeURI(s.img)}" alt="" loading="lazy">` : ''}</div>
+    <div class="nv-txt"><span class="nv-badge"><i></i><b>${esc(s.badge)}</b></span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><span class="nv-more">Ver detalles</span></div></a>`;
+
+  const list = [
+    {bf:true},
+    {video:true},
+    {tweet:true},
+    {badge:'Próximamente', title:'LMC Launcher', desc:'Launcher de uso exclusivo para eventos. Muy pronto.', href:'/launcher', img:A + 'lmcstudios.png', logo:true},
+    ...projects.filter(p => p.news).slice(0, 4).map(p => ({badge:p.status || p.cat, title:p.name, desc:p.desc, href:'/proyecto/' + p.slug, img:A + p.img})),
+  ];
+  root.innerHTML = `<div class="nv" role="region" aria-roledescription="carrusel" aria-label="Novedades">
+    <div class="nv-stage">${list.map(slide).join('')}
+      <button class="nv-arrow pv" type="button" aria-label="Anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <button class="nv-arrow nx" type="button" aria-label="Siguiente"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      <div class="nv-bar" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="nv-dots">${list.map((_, k) => `<button type="button" data-k="${k}" aria-label="Ir a la novedad ${k + 1}"></button>`).join('')}</div>
+  </div>`;
+  const nv = root.querySelector('.nv'), els = [...root.querySelectorAll('.nv-slide')], dots = [...root.querySelectorAll('.nv-dots button')], bar = root.querySelector('.nv-bar i');
+  const n = els.length, DUR = 10000; let cur = 0, t = 0, hold = false, vhold = false;
+  function show(k){
+    cur = (k + n) % n; t = 0;
+    els.forEach((el, i) => { const on = i === cur; el.classList.toggle('on', on); el.tabIndex = on ? 0 : -1; el.setAttribute('aria-hidden', !on); });
+    els.forEach((el, i) => { if (i !== cur) { const v = el.querySelector('video'); if (v) v.pause(); } });
+    dots.forEach((b, i) => b.setAttribute('aria-current', i === cur));
+    bar.style.transition = 'none'; bar.style.transform = 'scaleX(0)'; void bar.offsetWidth; bar.style.transition = '';
+  }
+  setInterval(() => {
+    if (hold || vhold || document.hidden || !nv.offsetParent) return;
+    t += 100; bar.style.transform = `scaleX(${Math.min(t / DUR, 1)})`;
+    if (t >= DUR) show(cur + 1);
+  }, 100);
+  root.querySelector('.pv').addEventListener('click', () => show(cur - 1));
+  root.querySelector('.nx').addEventListener('click', () => show(cur + 1));
+  dots.forEach(b => b.addEventListener('click', () => show(+b.dataset.k)));
+  nv.addEventListener('mouseenter', () => hold = true); nv.addEventListener('mouseleave', () => hold = false);
+  nv.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold = true; }); nv.addEventListener('focusout', () => hold = false);
+  show(0);
+})();
+
+document.querySelectorAll('[data-count]').forEach(el => el.textContent = projects.filter(p => !p.censored && !p.soon).length);
+
+(function(){
+  const box = document.getElementById('tw-embed'); if (!box) return;
+  const go = () => window.twttr && twttr.widgets && twttr.widgets.load(box);
+  const start = () => { loadTwitter(go); };
+  'requestIdleCallback' in window ? requestIdleCallback(start, {timeout:2500}) : setTimeout(start, 800);
+})();
+
+const PEOPLE = {
+  'zansumi':{src:A+'zansumi.png', url:'https://zansumi.github.io/'},
+  'theandreuspr':{src:A+'andreus.png'},
+  'lmc studios ™':{src:A+'lmcstudios.png', logo:1, url:'/'},
+  'team lmc ™':{src:A+'sas.png', logo:1, url:'https://team-lmc-oficial.github.io/'},
+  'santiagovlog':{src:'assets/santiagovlog.gif', url:'https://santiivlog.netlify.app/'},
+  'zfrixz':{src:'assets/zfrixz.jpg', try:['assets/avatars/zfrixz.png'], label:'zFrixz', url:'https://www.youtube.com/channel/UCXgx_X4FqE1tAkxXnnhTfLw'},
+  'fhideo2o2l':{src:'assets/fideo.png', try:['assets/avatars/fideo.png','assets/fhideo2o2l.png'], label:'fhideo2o2l', url:'https://solo.to/fhideo2o2l'},
+  'tutoxtv':{src:'assets/tutox.png', try:['assets/avatars/tutox.png'], label:'ᴛᴜᴛᴏxᴛᴠ'},
+  'narell':{src:A+'narel.png', try:['assets/narel.png','assets/avatars/narell.png'], label:'Narell', url:'https://www.twitch.tv/narellyt'},
+  'yokiu':{src:A+'yoki.png', try:['assets/yoki.png','assets/avatars/yokiu.png'], label:'Yokiu'},
+  'makipow':{src:'assets/7TVSJAlh_400x400.jpg', url:'https://x.com/Makipow03'},
+  'oshawott0m':{src:'assets/osha.png', url:'https://www.youtube.com/channel/UC4huuB0xXvwjcyXt_ZSNj-g'},
+  'raulcasual_07':{src:'assets/raul.png', url:'https://x.com/Raulcasual7'},
+  'juliokingdom':{src:'assets/julio.png', url:'https://www.twitch.tv/juliokingdom21'},
+  'elmarcoplays':{src:'assets/elmarcoplays.png', url:'https://www.twitch.tv/elmarcoplays'},
+  'emcant':{src:'assets/emcant.png', url:'https://www.twitch.tv/emcant'},
+  'farfadox':{src:'assets/farfa.png', url:'https://www.youtube.com/watch?v=_CzWhEbVUaw&t=2863s'},
+  'hola_qease201':{src:'assets/hks.png'},
+  'minemu hosting':{src:'assets/color%20degradado.png', logo:1, wide:1, url:'https://www.minemu.net/'}
+};
+
+const xurl = u => u.replace(/\/video\/\d+.*$/, '').replace('x.com', 'twitter.com');
+function xvHTML(list){
+  return `<figure class="xv" data-list="${esc(JSON.stringify(list.map(l => ({u:l.url, c:l.label || l.caption || ''}))))}">
+    <div class="xv-head"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><b>Vídeos en X</b></div>
+    ${list.length > 1 ? `<div class="xv-tabs">${list.map((l,k) => `<button type="button" class="xv-tab" data-i="${k}" aria-pressed="${k===0}">${esc(l.label || l.caption || 'Video ' + (k+1))}</button>`).join('')}</div>` : ''}
+    <div class="xv-stage"></div>
+    <a class="xv-open" target="_blank" rel="noopener"></a></figure>`;
+}
+function xvShow(fig, i){
+  const it = JSON.parse(fig.dataset.list)[i], st = fig.querySelector('.xv-stage');
+  fig.querySelectorAll('.xv-tab').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+  st.innerHTML = `<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><a href="${esc(xurl(it.u))}">Ver video en X</a></blockquote>`;
+  const o = fig.querySelector('.xv-open'); o.href = it.u; o.innerHTML = 'Abrir en X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>';
+  loadTwitter(() => window.twttr && twttr.widgets && twttr.widgets.load(st));
+}
+const srcLabel = u => /x\.com|twitter/.test(u) ? ['Ver publicación en X','fa-brands fa-x-twitter']
+  : /tiktok/.test(u) ? ['Ver en TikTok','fa-brands fa-tiktok']
+  : /youtube|youtu\.be/.test(u) ? ['Ver en YouTube','fa-brands fa-youtube']
+  : /twitch/.test(u) ? ['Ver en Twitch','fa-brands fa-twitch']
+  : ['Ver publicación','fa-solid fa-arrow-up-right-from-square'];
+const fsrc = s => /^https?:|^assets\//.test(s) ? s : 'assets/' + s;
+let shots = [];
+
+function lmcCard(m){
+  const who = [['zansumi','zansumi.png','Zansumi'],['theandreuspr','andreus.png','TheandreusPR'],
+    ...(m.also || []).map(k => [k, PEOPLE[k].src, PEOPLE[k].label, (PEOPLE[k].try || []).join(',')])];
+  const wsrc = w => /^assets\//.test(w[1]) ? w[1] : A + w[1];
+  return `<div class="crew-m lmc"><img class="av logo" src="${A}lmcstudios.png" alt=""><div><h3>${esc(m.name)}</h3>${m.role ? `<p>${esc(m.role)}</p>` : ''}</div><div class="who-list">${who.map(w => { const u = PEOPLE[w[0]].url, t = u ? 'a' : 'div'; return `<${t} class="who"${u ? ` href="${esc(u)}" target="_blank" rel="noopener"` : ''}><img src="${wsrc(w)}" alt="" loading="lazy"${w[3] ? ` data-try="${w[3]}" onerror="var n=(this.dataset.try||'').split(',').filter(Boolean);if(n.length){this.src=n.shift();this.dataset.try=n.join(',')}else{this.style.visibility='hidden'}"` : ''}><b>${w[2]}</b>${u ? '<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>' : ''}</${t}>`; }).join('')}</div></div>`;
+}
+function renderProject(p){
+  const d = p.details || {};
+  document.getElementById('proj').className = p.censored ? 'censored' : '';
+  const img = encodeURI(p.blurImg || A + p.img);
+  const stats = [
+    {icon:'fa-regular fa-calendar', value:p.dateLabel, label:p.dateNote || ''},
+    {icon:'fa-solid fa-layer-group', value:p.cat, label:'Categoría'},
+    ...(p.credit ? [{icon:'fa-solid fa-people-group', value:p.credit, label:'Producción'}] : []),
+    ...(p.status ? [{icon:'fa-solid fa-circle-check', value:p.status, label:''}] : []),
+    ...(d.stats || [])
+  ];
+  const paras = (d.long && d.long.length ? d.long : [p.desc]).filter(Boolean);
+  const team = d.team && d.team.length ? d.team
+    : (p.credit ? p.credit.split(/\s+y\s+/).map(n => ({name:n.trim()})) : []);
+  const [lbl, ico] = srcLabel(p.url || '');
+  shots = (d.gallery || []).map(g => typeof g === 'string' ? {src:g} : g)
+    .map(g => ({src: /^https?:|^assets\//.test(g.src) ? g.src : G + g.src, caption: g.caption || ''}));
+  const xl = [...(d.links || []).filter(l => /\/video\/\d+/.test(l.url)), ...(d.xvideos || [])];
+  const cap = c => c ? `<figcaption>${esc(c)}</figcaption>` : '';
+  const box = inner => `<div class="gi-box">${inner}</div>`;
+  const clips = [
+    ...(d.videos || []).map(v => typeof v === 'string' ? {src:v} : v).map(v => ({inner:`<video controls preload="metadata" playsinline src="${encodeURI(fsrc(v.src))}"></video>`, c:v.caption})),
+    ...(d.twitch ? [{inner:twitchEmbed(d.twitch.clip, 'Clip de ' + esc(p.name)), c:d.twitch.caption}] : []),
+    ...(d.video ? [{inner:`<iframe src="https://www.youtube-nocookie.com/embed/${esc(d.video)}" title="Video de ${esc(p.name)}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}] : [])
+  ];
+  const clipFig = (it, cls) => `<figure class="${cls}">${box(it.inner)}${cap(it.c)}</figure>`;
+  const shotFig = (g, i, cls) => `<figure class="${cls}"><button class="shot gi-box" type="button" data-i="${i}" aria-label="Ampliar imagen ${i+1}" style="--bg:url('${encodeURI(g.src)}')"><img src="${encodeURI(g.src)}" alt="${esc(g.caption || 'Captura de ' + p.name)}" loading="lazy"></button>${cap(g.caption)}</figure>`;
+  const items = [...(xl.length ? [xvHTML(xl)] : []), ...clips.map(c => clipFig(c, 'gi')), ...shots.map((g, i) => shotFig(g, i, 'gi'))];
+  const two = items.length > 1;
+  const L = two ? items.filter((_, i) => i % 2 === 0) : [], R = two ? items.filter((_, i) => i % 2) : items.slice();
+  if (p.soon) { L.length = 0; R.length = 0; }
+  const cls = p.soon ? 'pm-1' : two ? 'pm-3' : items.length ? 'pm-2' : 'pm-1';
+  const extra = (d.links || []).filter(l => !/\/video\/\d+/.test(l.url)).map(l => `<a class="btn ghost" href="${esc(l.url)}" target="_blank" rel="noopener"><i class="${l.icon || 'fa-solid fa-link'}" aria-hidden="true"></i>${esc(l.label)}</a>`).join('');
+
+  document.getElementById('proj').innerHTML =
+  `<div class="proj-hero${p.soon && !p.blurImg ? ' no-ico' : ''}" style="--bgimg:${bgUrl(img)}">${p.soon && !p.blurImg ? '' : `<div class="ph-img${p.blurImg ? ' blur' : ''}">${mediaTag(img, 'Imagen de ' + p.name, false)}</div>`}<div class="ph-txt"><span class="cat">${esc(p.cat)}</span><h1>${esc(p.name)}</h1>${teaserHTML(p)}</div></div>
+   <div class="proj-wrap">
+     <a class="back" href="/proyectos"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Todos los proyectos</a>
+     ${p.censored ? '<div class="cens-banner"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i>Información censurada · ???</div>' : ''}
+     <div class="stats">${stats.map(x => `<div class="stat"><i class="${x.icon}" aria-hidden="true"></i><span>${x.label ? `<b class="st-l"><span>${esc(x.label)}</span>:</b> <span class="st-v">${esc(x.value)}</span>` : `<b>${esc(x.value)}</b>`}</span></div>`).join('')}</div>
+     <div class="proj-main ${cls}${p.soon ? ' soon' : ''}">
+       ${L.length ? `<div class="pm-side">${L.join('')}</div>` : ''}
+       <div class="proj-text">
+         ${p.soon ? items.join('') : ''}<div class="proj-desc">${paras.map(t => `<p>${esc(t)}</p>`).join('')}</div>
+         ${d.points && d.points.length ? `<h2 class="dev-h">Historia de desarrollo</h2><ol class="tl">${d.points.map((t,k) => `<li class="tl-i"><div class="tl-c"><span class="tl-n">Etapa ${String(k+1).padStart(2,'0')}</span><p>${esc(t)}</p></div></li>`).join('')}</ol>` : ''}
+         <div class="proj-actions">
+           ${p.censored ? '<span class="btn ghost off"><i class="fa-solid fa-lock" aria-hidden="true"></i>???</span>' : !p.url ? '' : `<a class="btn primary" href="${esc(p.url)}" target="_blank" rel="noopener"><i class="${ico}" aria-hidden="true"></i>${lbl}</a>`}
+           ${extra}
+           <a class="btn ghost" href="/contacto">Quiero algo así</a>
+         </div>
+       </div>
+       ${R.length ? `<div class="pm-side">${R.join('')}</div>` : ''}
+     </div>
+     ${d.tools && d.tools.length ? `<div class="proj-sec"><h2>Herramientas y mods</h2><div class="tools">${d.tools.map(t => `<div class="tool"><i class="${t.icon || 'fa-solid fa-puzzle-piece'}" aria-hidden="true"></i><div><h3>${esc(t.name)}</h3>${t.note ? `<p>${esc(t.note)}</p>` : ''}</div></div>`).join('')}</div></div>` : ''}
+     ${team.length ? `<div class="proj-sec"><h2>Equipo</h2><div class="crew">${team.map(m => {
+        if (m.name === 'LMC Studios ™') return lmcCard(m);
+        const f = PEOPLE[m.name.toLowerCase()] || PEOPLE[m.name.toLowerCase().replace(/[^a-z0-9_]/g, '')] || {}, tag = f.url ? 'a' : 'div', ext = /^https?:/.test(f.url || '');
+        return `<${tag} class="crew-m${f.url ? ' lnk' : ''}"${f.url ? ` href="${esc(f.url)}"${ext ? ' target="_blank" rel="noopener"' : ''}` : ''}>${f.src ? `<img class="av${f.logo ? ' logo' : ''}${f.wide ? ' wide' : ''}" src="${esc(f.src)}" alt="" loading="lazy">` : `<span class="av" aria-hidden="true">${esc((m.name.match(/[A-Za-z0-9\u00C0-\u024F]/) || ['?'])[0]).toUpperCase()}</span>`}<div><h3>${esc(m.name)}</h3>${m.role ? `<p>${esc(m.role)}</p>` : ''}${f.tag ? `<p class="crew-tag"><i class="fab fa-discord" aria-hidden="true"></i> ${esc(f.tag)}</p>` : ''}</div>${f.url ? '<i class="fa-solid fa-arrow-up-right-from-square go" aria-hidden="true"></i>' : ''}</${tag}>`;
+      }).join('')}</div></div>` : ''}
+   </div>`;
+}
+
+document.getElementById('proj').addEventListener('click', e => { const b = e.target.closest('.xv-tab'); if (b) xvShow(b.closest('.xv'), +b.dataset.i); });
+document.getElementById('proj').addEventListener('loadedmetadata', e => { const v = e.target; if (v.tagName === 'VIDEO' && v.videoWidth) { const b = v.closest('.gi-box'); if (b && b.closest('.proj-main.soon')) b.style.aspectRatio = v.videoWidth + '/' + v.videoHeight; } }, true);
+document.getElementById('proj').addEventListener('error', e => { const im = e.target; if (im.classList && im.classList.contains('av')) { const sp = document.createElement('span'); sp.className = 'av'; sp.textContent = ((im.closest('.crew-m').querySelector('h3').textContent.match(/[A-Za-z0-9\u00C0-\u024F]/) || ['?'])[0]).toUpperCase(); im.replaceWith(sp); } }, true);
+
+const lb = document.getElementById('lb'); let lbI = 0;
+function lbShow(i){
+  lbI = (i + shots.length) % shots.length;
+  document.getElementById('lb-img').src = encodeURI(shots[lbI].src);
+  document.getElementById('lb-cap').textContent = shots[lbI].caption;
+  const multi = shots.length > 1;
+  document.getElementById('lb-pv').hidden = document.getElementById('lb-nx').hidden = !multi;
+  lb.classList.add('open');
+}
+const lbClose = () => lb.classList.remove('open');
+document.getElementById('proj').addEventListener('click', e => { const b = e.target.closest('.shot'); if (b) lbShow(+b.dataset.i); });
+document.getElementById('lb-x').addEventListener('click', lbClose);
+document.getElementById('lb-pv').addEventListener('click', () => lbShow(lbI - 1));
+document.getElementById('lb-nx').addEventListener('click', () => lbShow(lbI + 1));
+lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') lbClose();
+  if (e.key === 'ArrowLeft') lbShow(lbI - 1);
+  if (e.key === 'ArrowRight') lbShow(lbI + 1);
+});
+
+const chips = document.querySelectorAll('.chip');
+chips.forEach(chip => chip.addEventListener('click', () => {
+  chips.forEach(c => c.setAttribute('aria-pressed', c === chip));
+  const f = chip.dataset.f;
+  let k = 0;
+  grid.querySelectorAll('.card').forEach(card => {
+    const show = f === 'all' || card.dataset.cat === f;
+    card.hidden = !show;
+    card.classList.remove('pop');
+    if (show) { void card.offsetWidth; card.style.setProperty('--k', k++); card.classList.add('pop'); }
+  });
+}));
+
+const pages = [...document.querySelectorAll('.page')];
+const titles = {inicio:'', servicios:'Servicios', proyectos:'Proyectos', launcher:'Launcher', estudio:'Equipo', partners:'Partners', contacto:'Contacto', 'aviso-legal':'Aviso legal', privacidad:'Aviso de privacidad', cookies:'Política de cookies', proyecto:''};
+const ORDER = ['inicio','servicios','proyectos','launcher','estudio','partners','contacto'];
+const base = 'LMC Studios ™ | Estudio creativo de eventos y experiencias de Minecraft';
+let firstLoad = true, prevId = '', savedY = 0;
+const pgPrev = document.getElementById('pg-prev'), pgNext = document.getElementById('pg-next');
+
+function updatePager(id){
+  const i = ORDER.indexOf(id === 'proyecto' ? 'proyectos' : id);
+  const set = (a, target) => {
+    a.hidden = !target;
+    if (!target) return;
+    const name = target === 'inicio' ? 'Inicio' : titles[target];
+    a.setAttribute('href', target === 'inicio' ? '/' : '/' + target);
+    a.querySelector('span').textContent = name;
+    a.setAttribute('aria-label', 'Ir a ' + name);
+    a.title = name;
+  };
+  set(pgPrev, ORDER[i - 1]);
+  set(pgNext, ORDER[i + 1]);
+}
+
+function route(){
+  const [rawId, arg] = (location.pathname.replace(/^\/+|\/+$/g, '') || 'inicio').split('/');
+  let id = rawId, proj = null;
+  if (!(id in titles)) id = 'inicio';
+  if (id === 'proyecto') {
+    proj = projects.find(p => p.slug === arg);
+    if (!proj) { history.replaceState(null, '', '/proyectos'); route(); return; }
+    renderProject(proj); document.querySelectorAll('#proj .xv').forEach(f => xvShow(f, 0));
+  }
+  if (id === 'proyecto' && prevId === 'proyectos') savedY = window.scrollY;
+  lbClose();
+  pages.forEach(p => p.classList.toggle('active', p.dataset.page === id));
+  const navId = id === 'proyecto' ? 'proyectos' : id;
+  document.querySelectorAll('[data-link]').forEach(a =>
+    a.dataset.link === navId ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.title = proj ? proj.name + ' | LMC Studios ™' : id === 'inicio' ? base : titles[id] + ' | LMC Studios ™';
+  updatePager(id);
+  adsRoute(id);
+  const back = id === 'proyectos' && prevId === 'proyecto';
+  window.scrollTo({top: back ? savedY : 0, behavior:'instant'});
+  if (location.hash) { const ht = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (ht) ht.scrollIntoView({behavior:'instant', block:'center'}); }
+  if (!firstLoad) document.querySelector('.page.active').focus({preventScroll:true});
+  firstLoad = false; prevId = id;
+  setMenu(false);
+}
+
+let sklT;
+function lmcTxt(p){
+  const vh = innerHeight * 1.1; let n = 0;
+  p.querySelectorAll('h1,h2,h3,h4,p,li,.btn,.lead,.chip').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh || !r.height) return;
+    el.style.setProperty('--d', Math.min(n++ * 35, 420) + 'ms');
+    el.classList.add('txt-in');
+    el.addEventListener('animationend', () => { el.classList.remove('txt-in'); el.style.removeProperty('--d'); }, {once:true});
+  });
+}
+function lmcGo(fn){
+  fn();
+  const p = document.querySelector('.page.active');
+  if (!p || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  clearTimeout(sklT); document.querySelectorAll('.page.skl').forEach(x => x.classList.remove('skl'));
+  p.classList.add('skl');
+  sklT = setTimeout(() => { p.classList.remove('skl'); lmcTxt(p); }, 300);
+}
+window.addEventListener('load', () => { const p = document.querySelector('.page.active'); if (p && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) lmcTxt(p); });
+
+(function(){
+  const done = el => { el.classList.remove('sk'); };
+  function img(i){
+    if (i.complete || i.dataset.skd) return; i.dataset.skd = '1'; i.classList.add('sk');
+    i.addEventListener('load', () => done(i)); i.addEventListener('error', () => done(i));
+  }
+  function frame(f){
+    if (f.dataset.skd) return; f.dataset.skd = '1';
+    const box = f.closest('.vbox') || f.parentElement; box.classList.add('sk');
+    f.addEventListener('load', () => done(box));
+    setTimeout(() => done(box), 8000);
+  }
+  function scan(r){ (r.querySelectorAll ? r : document).querySelectorAll('main img, .vbox iframe').forEach(n => n.tagName === 'IMG' ? img(n) : frame(n)); }
+  const tw = document.getElementById('tw-embed');
+  if (tw) { tw.classList.add('sk'); const mo = new MutationObserver(() => { if (tw.querySelector('iframe,.twitter-tweet-rendered')) { done(tw); mo.disconnect(); } }); mo.observe(tw, {childList:true, subtree:true}); setTimeout(() => done(tw), 8000); }
+  scan(document);
+  new MutationObserver(m => m.forEach(x => x.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.tagName === 'IMG') img(n); else scan(n); } }))).observe(document.body, {childList:true, subtree:true});
+})();
+window.addEventListener('popstate', () => lmcGo(route));
+
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="/"]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (a.target && a.target !== '_self') return;
+  const href = a.getAttribute('href');
+  if (href.startsWith('//')) return;
+  e.preventDefault();
+  if (href === location.pathname.replace(/(.)\/+$/, '$1')) { window.scrollTo({top:0, behavior:'smooth'}); return; }
+  history.pushState(null, '', href);
+  lmcGo(route);
+});
+
+const nav = document.getElementById('nav'), burger = document.getElementById('burger');
+function setMenu(open){
+  nav.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+}
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target;
+    el.classList.add('in');
+    io.unobserve(el);
+    el.addEventListener('transitionend', e => {
+      if (e.propertyName === 'opacity') el.classList.remove('reveal');
+    }, {once:true});
+  });
+}, {threshold:.12, rootMargin:'0px 0px -40px 0px'}) : null;
+
+if (io) {
+  document.querySelectorAll('.sec-head,.svc,.step,.member,.division,.logo-card,.studio .txt,.studio figure,.story-side,.story .txt,.note,.contact-sec .contact>*,.filters,.card,.sv,.svc-video,.hist-tl li,.dl-card,.beta-note,.facts,.mini-tl,.tw-card,.partner-hero,.p-feat,.promo').forEach(el => {
+    el.style.setProperty('--i', Math.min([...el.parentElement.children].indexOf(el) % 6, 5));
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+}
+
+document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const t = document.getElementById(a.dataset.jump);
+  if (t) t.scrollIntoView({behavior:'smooth', block:'start'});
+}));
+
+const CONTACT = {
+  email: 'LMC-Studios-business@hotmail.com',
+  endpoint: 'https://formsubmit.co/ajax/LMC-Studios-business@hotmail.com',
+
+  discord: 'https://crimson-credit-c1f7.lmc-studios-business.workers.dev'
+};
+(function(){
+
+  const f = document.getElementById('cform'), st = document.getElementById('cform-status');
+  const build = () => { const d = new FormData(f); return { subject: d.get('asunto'), body: `Nombre: ${d.get('nombre')}\nCorreo: ${d.get('correo')}\nPresupuesto: ${d.get('presupuesto')}\nContacto: ${d.get('plataforma')} ${d.get('usuario')}\n\n${d.get('mensaje')}` }; };
+  const mail = f.correo;
+  mail.addEventListener('input', () => mail.setCustomValidity(''));
+  mail.addEventListener('invalid', () => mail.setCustomValidity(document.documentElement.lang === 'en' ? (mail.validity.valueMissing ? 'Enter your email so we can reply.' : 'Enter a valid email, for example name@email.com.') : (mail.validity.valueMissing ? 'Escribe tu correo para poder responderte.' : 'Escribe un correo válido, por ejemplo nombre@correo.com.')));
+  const valid = () => f.checkValidity() || (f.reportValidity(), false);
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); if (!valid()) return;
+    const { subject } = build();
+    st.textContent = 'Enviando…';
+    const fd = new FormData(f);
+    const post = (url, opts, ms) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), ms); return fetch(url, { ...opts, signal: c.signal }).finally(() => clearTimeout(t)); };
+    const viaMail = async () => {
+      try {
+        const data = JSON.stringify({
+          Nombre: fd.get('nombre'), Correo: fd.get('correo'), Asunto: fd.get('asunto'), Presupuesto: fd.get('presupuesto'), 'Contacto (Discord/X)': fd.get('plataforma') + ' ' + fd.get('usuario'), Mensaje: fd.get('mensaje'),
+          _honey: fd.get('_honey') || '',
+          _subject: 'LMC Studios ™ · ' + subject, _replyto: fd.get('correo'), _template: 'table', _captcha: 'false'
+        });
+        const r = await post(CONTACT.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: data }, 30000);
+        const j = await r.json().catch(() => ({}));
+        const msg = String(j.message || '').toLowerCase();
+
+        if (/activat|activa/.test(msg)) {
+          console.warn('FormSubmit necesita activación: abre el correo de activación en ' + CONTACT.email + ' (revisa spam) y pulsa «Activate Form».', j);
+          return false;
+        }
+        if (r.ok && j.success !== 'false' && j.success !== false) return true;
+        console.warn('FormSubmit:', r.status, j);
+      } catch (err) { console.warn(err && err.name === 'AbortError' ? 'FormSubmit tardó más de 30 s (puede que el correo llegue igual, revisa tu bandeja).' : 'FormSubmit:', err); }
+      return false;
+    };
+    const viaDiscord = async () => {
+      if (!CONTACT.discord) return false;
+      try {
+        const r = await post(CONTACT.discord, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre: fd.get('nombre'), correo: fd.get('correo'), asunto: fd.get('asunto'), mensaje: fd.get('mensaje') + '\n\nPresupuesto: ' + fd.get('presupuesto') + '\nContacto: ' + fd.get('plataforma') + ' ' + fd.get('usuario') + ' (seguimiento por ticket de Discord)', presupuesto: fd.get('presupuesto'), plataforma: fd.get('plataforma'), usuario: fd.get('usuario'), _honey: fd.get('_honey') }) }, 10000);
+        if (r.ok) return true;
+        console.warn('Discord:', r.status);
+      } catch (err) { console.warn('Discord:', err); }
+      return false;
+    };
+
+    const ok = await new Promise(res => {
+      let left = 2, done = false;
+      [viaMail(), viaDiscord()].forEach((pr, i) => pr.then(v => {
+        console.info((i ? 'Discord' : 'Correo') + ':', v ? 'enviado' : 'falló');
+        if (v && !done) { done = true; res(true); }
+        if (--left === 0 && !done) res(false);
+      }));
+    });
+    if (ok) { f.reset(); st.textContent = '¡Mensaje enviado! Te responderemos pronto.'; return; }
+    st.textContent = 'No pudimos enviar tu mensaje en este momento. Usa «Copiar mensaje» y mándalo a nuestro correo.';
+  });
+  document.getElementById('copy-msg').addEventListener('click', () => {
+    if (!valid()) return;
+    const { subject, body } = build(), txt = `Para: ${CONTACT.email}\nAsunto: ${subject}\n\n${body}`;
+    if (!navigator.clipboard) { st.textContent = 'Tu navegador no permite copiar.'; return; }
+    navigator.clipboard.writeText(txt).then(() => st.textContent = 'Mensaje copiado.', () => st.textContent = 'No se pudo copiar.');
+  });
+})();
+
+route();

@@ -1,10 +1,3 @@
-#!/usr/bin/env python3
-"""Genera las imagenes de vista previa (Discord, X, WhatsApp...) de cada seccion de lmcstudios.art.
-Usa el logo de LMC Studios de assets/avatars/banerlmcst.png, el nombre de la seccion en grande,
-la direccion debajo y un detalle en rojo. Medida 1200x630. Salida: assets/og/<seccion>.png
-Los nombres se editan en NAMES (abajo). Las paginas de proyecto siguen usando la imagen de cada proyecto.
-Uso (desde la carpeta del sitio): python3 tools/make_og.py   y luego   python3 generar_previews.py
-Necesita Pillow:  pip install pillow"""
 import pathlib
 import pathlib
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -42,7 +35,7 @@ def fit(d, text, maxw, start, minsize, tracking, weight=800, here=None):
 root = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'lmcstudios.art'
 TAGLINE = 'EVENTOS Y EXPERIENCIAS DE MINECRAFT'
-NAMES = {  # carpeta -> texto que sale en la imagen
+NAMES = {
     'inicio': None,
     'servicios': 'SERVICIOS', 'proyectos': 'PROYECTOS', 'launcher': 'LAUNCHER', 'estudio': 'EQUIPO',
     'partners': 'PARTNERS', 'contacto': 'CONTACTO', 'aviso-legal': 'AVISO LEGAL',
@@ -52,8 +45,8 @@ GREY = (139, 144, 150)
 
 src = Image.open(root / 'assets' / 'avatars' / 'banerlmcst.png').convert('RGB')
 sx = src.width / 1456
-logo = src.crop((round(135 * sx), round(340 * sx), round(1330 * sx), round(540 * sx)))   # "LMC [gato] STUDIOS"
-ImageDraw.Draw(logo).rectangle((round(850 * sx) - round(135 * sx), 0, round(985 * sx) - round(135 * sx), round(357 * sx) - round(340 * sx)), fill=(0, 0, 0))   # quita la punta del logo de partner
+logo = src.crop((round(135 * sx), round(340 * sx), round(1330 * sx), round(540 * sx)))
+ImageDraw.Draw(logo).rectangle((round(850 * sx) - round(135 * sx), 0, round(985 * sx) - round(135 * sx), round(357 * sx) - round(340 * sx)), fill=(0, 0, 0))
 
 def logo_w(w):
     return logo.resize((w, round(logo.height * w / logo.width)), Image.LANCZOS)
