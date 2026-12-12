@@ -104,14 +104,14 @@ const projects = [
 
   {name:'LMC Battles', cat:'Eventos', img:'buildbate.png', flyer:'buildbate2.png', date:'2026-12-18', dateLabel:'18 dic 2026', dateNote:'Lanzamiento',
    desc:'Batalla de construcción, nuestro 2.º evento oficial. Sale el 18 de diciembre: llena el formulario y participa.',
-   credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Próximo evento · 18 de diciembre',
+   credit:'LMC Studios ™ y relamlol', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Próximo evento · 18 de diciembre',
    details:{
-     stats:[{icon:'fa-solid fa-microchip', value:'Fabric 1.21.1', label:'Loader'}],
+     stats:[{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'}],
      long:['LMC Battles, nuestra batalla de construcción y segundo evento oficial del estudio, sale el 18 de diciembre de 2026.','Para participar llena el formulario de inscripción en lmcstudios.art/inscripcion.'],
      points:["Anunciado originalmente para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado: mapa de construcción y plugin de la modalidad.", "Relanzamiento confirmado para el 18 de diciembre de 2026, con inscripciones abiertas en el formulario."],
      links:[{label:'Inscribirme', url:'/inscripcion/', icon:'fa-solid fa-pen-to-square'}],
      gallery:[{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial · 18 de diciembre'}],
-     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · setup"}]}},
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · setup"}, {"name": "relamlol", "role": "Visuales"}]}},
 
   {name:'ZanFirxz', cat:'Servidores y networks', img:'zanfrixz.png', date:'2024-04-20', dateLabel:'20 abr 2024', dateNote:'Apertura',
    desc:'Network con skywars, bedwars, survival, pvp y más. Hecha bajo Team LMC.',
@@ -591,7 +591,8 @@ function lmcGo(fn){
   p.classList.add('skl');
   sklT = setTimeout(() => { p.classList.remove('skl'); lmcTxt(p); }, 300);
 }
-window.addEventListener('load', () => { const p = document.querySelector('.page.active'); if (p && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) lmcTxt(p); });
+/* (Quitado) Antes se re-animaba el texto en el evento 'load': la página ya mostraba el texto y, al terminar de cargar
+   los recursos (~2 s), desaparecía y reaparecía (parpadeo). La carga inicial ya tiene sus propias animaciones de entrada. */
 
 (function(){
   const done = el => { el.classList.remove('sk'); };
@@ -619,6 +620,10 @@ document.addEventListener('click', e => {
   if (a.target && a.target !== '_self') return;
   const href = a.getAttribute('href');
   if (href.startsWith('//')) return;
+  /* Solo las secciones de esta página se manejan aquí; el resto (/inscripcion, /terminos-black-friday...)
+     son páginas independientes y el navegador debe cargarlas normalmente. */
+  const seg = href.replace(/^\/+/, '').split(/[/?#]/)[0];
+  if (seg && !(seg in titles)) return;
   e.preventDefault();
   if (href === location.pathname.replace(/(.)\/+$/, '$1')) { window.scrollTo({top:0, behavior:'smooth'}); return; }
   history.pushState(null, '', href);

@@ -10,7 +10,7 @@ var app=m[0].getApps().length?m[0].getApp():m[0].initializeApp(C),o={au:m[1],fs:
 return new Promise(function(ok){var first=true;
 m[1].onAuthStateChanged(o.auth,function(u){
 document.dispatchEvent(new CustomEvent('lmcauth',{detail:u}));
-if(u&&u.emailVerified&&dlg&&dlg.open&&wait){var w=wait;wait=null;dlg.close();w.res(o)}
+if(u&&u.emailVerified&&dlg&&dlg.open){if(wait){var w=wait;wait=null;dlg.close();w.res(o)}else dlg.close()}
 if(first){first=false;ok(o)}})})});
 return P}
 function isAdmin(o){var u=o.auth.currentUser;return !!(u&&u.emailVerified&&(C.admins||[]).map(function(x){return String(x).toLowerCase()}).indexOf((u.email||'').toLowerCase())>-1)}
@@ -18,7 +18,8 @@ function msg(m,ok){var e=dlg.querySelector('[data-m]');if(e){e.textContent=m;e.c
 function draw(o){
 var u=o.auth.currentUser,b=dlg.querySelector('.fbd-b');
 if(u&&!u.emailVerified){b.innerHTML='<h3>Confirma tu correo</h3><p>Te enviamos un enlace de verificación a <b>'+esc(u.email||'')+'</b>. Ábrelo y pulsa «Ya lo confirmé».</p><div class="fbd-r"><button class="btn primary" data-a="ver" type="button">Ya lo confirmé</button><button class="btn ghost" data-a="re" type="button">Reenviar correo</button><button class="btn ghost" data-a="out" type="button">Salir</button></div><p class="fbd-m" data-m></p>';return}
-b.innerHTML='<h3>Inicia sesión</h3><p>Para enviar necesitas una cuenta. Entra con Google o con tu correo.</p><button class="btn primary" data-a="g" type="button"><i class="fab fa-google"></i>Continuar con Google</button><p class="fbd-or"><span>o con correo</span></p><form class="fbd-f" data-f novalidate>'+(mode==='up'?'<input name="n" maxlength="30" placeholder="Tu nombre o alias" autocomplete="nickname">':'')+'<input name="e" type="email" placeholder="Correo" autocomplete="email"><input name="p" type="password" placeholder="Contraseña (mínimo 6)" autocomplete="'+(mode==='up'?'new-password':'current-password')+'"><button class="btn ghost" type="submit">'+(mode==='up'?'Crear cuenta':'Entrar')+'</button></form><p class="fbd-sw"><button type="button" class="fbd-l" data-a="sw">'+(mode==='up'?'Ya tengo cuenta':'Crear una cuenta')+'</button>'+(mode==='in'?' · <button type="button" class="fbd-l" data-a="rs">Olvidé mi contraseña</button>':'')+'</p><p class="fbd-m" data-m></p>'}
+if(u&&u.emailVerified){b.innerHTML='<h3>Sesión iniciada</h3><p>Entraste como <b>'+esc(u.displayName||u.email||'')+'</b>.</p><div class="fbd-r"><button class="btn ghost" data-a="out" type="button">Salir</button></div>';return}
+b.innerHTML=(mode==='up'?'<h3>Crea tu cuenta</h3><p>Regístrate con Google o con tu correo.</p>':'<h3>Inicia sesión</h3><p>Entra con Google o con tu correo.</p>')+'<button class="btn primary" data-a="g" type="button"><i class="fab fa-google"></i>Continuar con Google</button><p class="fbd-or"><span>o con correo</span></p><form class="fbd-f" data-f novalidate>'+(mode==='up'?'<input name="n" maxlength="30" placeholder="Tu nombre o alias" autocomplete="nickname">':'')+'<input name="e" type="email" placeholder="Correo" autocomplete="email"><input name="p" type="password" placeholder="Contraseña (mínimo 6)" autocomplete="'+(mode==='up'?'new-password':'current-password')+'"><button class="btn ghost" type="submit">'+(mode==='up'?'Crear cuenta':'Entrar')+'</button></form><p class="fbd-sw"><button type="button" class="fbd-l" data-a="sw">'+(mode==='up'?'Ya tengo cuenta':'Crear una cuenta')+'</button>'+(mode==='in'?' · <button type="button" class="fbd-l" data-a="rs">Olvidé mi contraseña</button>':'')+'</p><p class="fbd-m" data-m></p>'}
 function build(o){
 if(dlg)return;
 dlg=document.createElement('dialog');dlg.className='fbd';dlg.setAttribute('aria-label','Iniciar sesión');
@@ -38,11 +39,66 @@ dlg.addEventListener('submit',function(e){if(!e.target.matches('[data-f]'))retur
 var f=e.target,au=o.au,em=f.e.value.trim(),pw=f.p.value,nm=f.n?f.n.value.trim():'';
 if(!em||!pw){msg('Escribe tu correo y tu contraseña.');return}
 if(mode==='up'){if(nm.length<2){msg('Escribe un nombre o alias (mínimo 2 caracteres).');return}
-au.createUserWithEmailAndPassword(o.auth,em,pw).then(function(c){return au.updateProfile(c.user,{displayName:nm}).then(function(){return au.sendEmailVerification(c.user)}).then(function(){draw(o)})}).catch(function(x){msg(err(x))})}
+au.createUserWithEmailAndPassword(o.auth,em,pw).then(function(c){return au.updateProfile(c.user,{displayName:nm}).then(function(){document.dispatchEvent(new CustomEvent('lmcauth',{detail:c.user}));return au.sendEmailVerification(c.user)}).then(function(){draw(o)})}).catch(function(x){msg(err(x))})}
 else au.signInWithEmailAndPassword(o.auth,em,pw).then(function(){draw(o)}).catch(function(x){msg(err(x))})})}
 function need(){return load().then(function(o){var u=o.auth.currentUser;if(u&&u.emailVerified)return o;
 return new Promise(function(res,rej){build(o);wait={res:res,rej:rej};draw(o);dlg.showModal()})})}
 document.addEventListener('lmcauth',function(e){var u=e.detail;document.querySelectorAll('[data-fbwho]').forEach(function(el){el.innerHTML=u?'Sesión: <b>'+esc(u.displayName||u.email||'')+'</b> · <button type="button" class="fbd-l" data-fbout>Salir</button>':'Se te pedirá iniciar sesión al enviar.'})});
 document.addEventListener('click',function(e){if(e.target.closest('[data-fbout]'))load().then(function(o){o.au.signOut(o.auth)})});
-window.LMCFB={load:load,need:need,isAdmin:isAdmin};
+function open(m){return load().then(function(o){mode=m==='up'?'up':'in';build(o);draw(o);if(!dlg.open)dlg.showModal();return o})}
+
+/* ===== Botones de cuenta en la barra superior ===== */
+(function(){
+var HK='lmc-acc-hint',box=null,user;
+var T={es:{i:'Iniciar sesión',u:'Registrarse',e:'Entrar',o:'Salir',v:'Confirmar correo',a:'Cuenta'},en:{i:'Log in',u:'Sign up',e:'Log in',o:'Log out',v:'Confirm email',a:'Account'}};
+function lg(){return(document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es'}
+function hint(v){try{if(v===undefined)return localStorage.getItem(HK);if(v)localStorage.setItem(HK,v);else localStorage.removeItem(HK)}catch(e){}return null}
+function nm(u){return String(u.displayName||(u.email||'').split('@')[0]||'Usuario').trim()}
+function css(){if(document.getElementById('lmc-acc-css'))return;var s=document.createElement('style');s.id='lmc-acc-css';
+s.textContent='.lmc-acc{position:relative;display:flex;align-items:center;gap:6px;flex:none}'
++'.lmc-acc-b{font:inherit;font-size:.85rem;font-weight:600;line-height:1;padding:8px 13px;min-height:38px;border-radius:10px;border:1px solid var(--line,#2b2b2b);background:transparent;color:var(--text,var(--w,#fff));cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s,color .2s}'
++'.lmc-acc-b:hover{border-color:var(--red,#e01e2b)}'
++'.lmc-acc-b.p{background:var(--red,#e01e2b);border-color:var(--red,#e01e2b);color:#fff}'
++'.lmc-acc-b.p:hover{background:var(--redd,#8e1019);border-color:var(--redd,#8e1019)}'
++'.lmc-acc-b.e{display:none;align-items:center;justify-content:center;gap:7px}.lmc-acc-b.e svg{width:16px;height:16px;flex:none}'
++'.lmc-acc-u{display:flex;align-items:center;gap:9px;max-width:200px;min-height:38px;padding:3px 12px 3px 3px;border:1px solid var(--line,#2b2b2b);border-radius:999px;background:transparent;color:var(--text,var(--w,#fff));font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:border-color .2s}'
++'.lmc-acc-u:hover,.lmc-acc.open .lmc-acc-u{border-color:var(--red,#e01e2b)}'
++'.lmc-acc-av{width:30px;height:30px;border-radius:50%;background:var(--red,#e01e2b);color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700;flex:none;text-transform:uppercase}'
++'.lmc-acc-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px}'
++'.lmc-acc-m{display:none;position:absolute;right:0;top:calc(100% + 10px);min-width:200px;padding:6px;background:var(--panel,var(--k3,#0d0d0e));border:1px solid var(--line,#2b2b2b);border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.8);z-index:90}'
++'.lmc-acc.open .lmc-acc-m{display:block}'
++'.lmc-acc-em{padding:8px 12px 10px;font-size:.8rem;color:var(--muted,var(--mut,#999));word-break:break-all;border-bottom:1px solid var(--line,#2b2b2b);margin-bottom:4px}'
++'.lmc-acc-m button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--text,var(--w,#fff));font:inherit;font-size:.92rem;cursor:pointer}'
++'.lmc-acc-m button:hover{background:rgba(224,30,43,.16)}'
++'@media(max-width:860px){.lmc-acc{margin-left:auto}.lmc-acc+.theme-btn{margin-left:0}}'
++'@media(max-width:600px){.lmc-acc-b.i,.lmc-acc-b.u{display:none}.lmc-acc-b.e{display:inline-flex;padding:8px 12px}.lmc-acc-nm{display:none}.lmc-acc-u{padding:3px;min-height:0}.lmc-acc-m{right:-48px}}'
++'@media(max-width:480px){.lmc-acc-b.e{width:38px;padding:0}.lmc-acc-b.e .tx{display:none}}';
+document.head.appendChild(s)}
+function render(){if(!box)return;var t=T[lg()],name=user?nm(user):(user===undefined?hint():null),h;
+if(name){var ver=!user||user.emailVerified;
+h='<button class="lmc-acc-u" type="button" data-acc="menu" aria-haspopup="true" aria-expanded="'+box.classList.contains('open')+'" aria-label="'+t.a+': '+esc(name)+'"><span class="lmc-acc-av" aria-hidden="true">'+esc(name.charAt(0))+'</span><span class="lmc-acc-nm">'+esc(name)+'</span></button>'
++'<div class="lmc-acc-m" role="menu">'+(user&&user.email?'<div class="lmc-acc-em">'+esc(user.email)+'</div>':'')
++(ver?'':'<button type="button" role="menuitem" data-acc="ver">'+t.v+'</button>')
++'<button type="button" role="menuitem" data-fbout>'+t.o+'</button></div>'}
+else h='<button class="lmc-acc-b i" type="button" data-acc="in">'+t.i+'</button><button class="lmc-acc-b u p" type="button" data-acc="up">'+t.u+'</button><button class="lmc-acc-b e p" type="button" data-acc="in" aria-label="'+t.i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="tx">'+t.e+'</span></button>';
+box.innerHTML=h}
+function init(){if(box||document.querySelector('[data-lmcacc]'))return;
+var host=document.querySelector('.nav-end'),th=document.getElementById('themeBtn');
+if(!host&&!(th&&th.parentNode))return;
+css();box=document.createElement('div');box.className='lmc-acc';box.setAttribute('data-lmcacc','');
+if(host)host.insertBefore(box,host.firstChild);else th.parentNode.insertBefore(box,th);
+box.addEventListener('click',function(e){var b=e.target.closest('[data-acc]');if(!b)return;var a=b.dataset.acc;
+if(a==='menu'){box.classList.toggle('open');b.setAttribute('aria-expanded',box.classList.contains('open'));return}
+box.classList.remove('open');
+if(a==='in'||a==='up')open(a).catch(function(){});
+else if(a==='ver')open('in').catch(function(){})});
+document.addEventListener('click',function(e){if(!box.contains(e.target)&&box.classList.contains('open')){box.classList.remove('open');render()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open')){box.classList.remove('open');render()}});
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+render();
+(window.requestIdleCallback||function(f){setTimeout(f,50)})(function(){load().catch(function(){})})}
+document.addEventListener('lmcauth',function(e){user=e.detail||null;hint(user?nm(user):null);if(box){box.classList.remove('open');render()}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+
+window.LMCFB={load:load,need:need,open:open,isAdmin:isAdmin};
 })();

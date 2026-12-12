@@ -16,17 +16,19 @@ say('Procesando imágenes…');
 Promise.all(fl.map(shrink)).then(function(r){imgs=imgs.concat(r).slice(0,3);draw();say('')}).catch(function(){say('No se pudo leer una de las imágenes.',true)})});
 f.addEventListener('submit',async function(e){e.preventDefault();
 var n=f.n.value.trim().replace(/\s+/g,' '),c=f.c.value.trim(),ex=ta.value.trim(),l=f.l.value.trim();
+var roles=Array.prototype.map.call(f.querySelectorAll('input[name=rol]:checked'),function(x){return x.value});
+if(!roles.length)return say('Elige al menos un rol: Builder, Dev, Renderista o Editor.',true);
 if(n.length<2)return say('Escribe tu nombre o alias.',true);
 if(c.length<3)return say('Escribe tu Discord o correo de contacto.',true);
 if(ex.length<40)return say('Cuéntanos tu experiencia (mínimo 40 caracteres).',true);
 if(l&&!/^https?:\/\/\S+$/i.test(l))return say('El enlace debe empezar con http:// o https://',true);
 if(!imgs.length&&!l)return say('Agrega al menos una imagen de tus trabajos o un enlace a tu portafolio.',true);
-if(!document.getElementById('bd-ok').checked)return say('Debes aceptar el contrato para aplicar.',true);
+if(!document.getElementById('bd-ok').checked)return say('Debes aceptar el contrato para postularte.',true);
 if(!window.LMCFB)return say('El inicio de sesión no está disponible ahora. Inténtalo más tarde.',true);
 var b=f.querySelector('button[type=submit]');b.disabled=true;say('');
 try{var o=await window.LMCFB.need(),u=o.auth.currentUser,fs=o.fs;say('Enviando…');
-await fs.setDoc(fs.doc(o.db,'lmc_builders',u.uid),{uid:u.uid,email:u.email||'',n:n,con:c,exp:ex,link:l,imgs:imgs,ver:'lmcstudioscontrato.pdf',t:fs.serverTimestamp()});
-f.reset();imgs=[];draw();cn.textContent='0/800';say('¡Aplicación enviada! El equipo la revisará y te contactará.')}
-catch(x){say(x&&x.message==='cancel'?'Inicia sesión para enviar tu aplicación.':'No se pudo enviar. Revisa tu sesión e inténtalo de nuevo.',true)}
+await fs.setDoc(fs.doc(o.db,'lmc_builders',u.uid),{uid:u.uid,email:u.email||'',roles:roles,n:n,con:c,exp:ex,link:l,imgs:imgs,ver:'lmcstudioscontrato.pdf',t:fs.serverTimestamp()});
+f.reset();imgs=[];draw();cn.textContent='0/800';say('¡Postulación enviada! El equipo la revisará y te contactará.')}
+catch(x){say(x&&x.message==='cancel'?'Inicia sesión para enviar tu postulación.':'No se pudo enviar. Revisa tu sesión e inténtalo de nuevo.',true)}
 b.disabled=false})
 })();
