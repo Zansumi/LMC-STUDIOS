@@ -1,0 +1,84 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Cambia el correo por el tuyo (debe ser el mismo que pongas en "admins" en index.html)
+    function esAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['zanjay444@gmail.com'];
+    }
+
+    match /opiniones/{uid} {
+      // Publico: solo opiniones aprobadas. Cada persona ve la suya. El admin ve todas.
+      allow read: if resource.data.ok == true
+                  || (request.auth != null && resource.data.uid == request.auth.uid)
+                  || esAdmin();
+
+      // Una opinión por persona (el id del documento es su uid), con correo verificado,
+      // sin aprobar, de 20 a 400 caracteres y calificación de 1 a 5.
+      allow create: if request.auth != null
+                    && request.auth.token.email_verified == true
+                    && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','n','txt','r','t','ok'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.ok == false
+                    && request.resource.data.n is string
+                    && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 30
+                    && request.resource.data.txt is string
+                    && request.resource.data.txt.size() >= 20 && request.resource.data.txt.size() <= 400
+                    && request.resource.data.r is int
+                    && request.resource.data.r >= 1 && request.resource.data.r <= 5
+                    && request.resource.data.t == request.time;
+
+      allow update: if esAdmin();                                   // aprobar
+      allow delete: if esAdmin() || (request.auth != null && uid == request.auth.uid);
+    }
+
+    function verificado() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    // Team LMC: solicitudes de ingreso (una por persona; solo tú las lees en la consola/admin)
+    match /solicitudes/{uid} {
+      allow read: if esAdmin();
+      allow create, update: if verificado() && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','email','alias','nom','con','why','sig','ver','t'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.alias is string && request.resource.data.alias.size() >= 1 && request.resource.data.alias.size() <= 60
+                    && request.resource.data.nom is string && request.resource.data.nom.size() <= 90
+                    && request.resource.data.con is string && request.resource.data.con.size() >= 1 && request.resource.data.con.size() <= 120
+                    && request.resource.data.why is string && request.resource.data.why.size() >= 30 && request.resource.data.why.size() <= 600
+                    && request.resource.data.sig is string && request.resource.data.sig.size() < 200000
+                    && request.resource.data.t == request.time;
+      allow delete: if esAdmin();
+    }
+
+    // LMC Studios: opiniones (se publican al instante, con sesión iniciada)
+    match /lmc_opiniones/{uid} {
+      allow read: if true;
+      allow create, update: if verificado() && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','n','txt','t'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.n is string && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 30
+                    && request.resource.data.txt is string && request.resource.data.txt.size() >= 20 && request.resource.data.txt.size() <= 400
+                    && request.resource.data.t == request.time;
+      allow delete: if esAdmin() || (verificado() && uid == request.auth.uid);
+    }
+
+    // LMC Studios: aplicaciones Builder Dev (imágenes comprimidas dentro del documento)
+    match /lmc_builders/{uid} {
+      allow read: if esAdmin();
+      allow create, update: if verificado() && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','email','n','con','exp','link','imgs','ver','t'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.n is string && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 40
+                    && request.resource.data.con is string && request.resource.data.con.size() >= 3 && request.resource.data.con.size() <= 100
+                    && request.resource.data.exp is string && request.resource.data.exp.size() >= 40 && request.resource.data.exp.size() <= 800
+                    && request.resource.data.link is string && request.resource.data.link.size() <= 200
+                    && request.resource.data.imgs is list && request.resource.data.imgs.size() <= 3
+                    && request.resource.data.t == request.time;
+      allow delete: if esAdmin();
+    }
+  }
+}

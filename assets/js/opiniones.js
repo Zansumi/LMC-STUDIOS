@@ -69,46 +69,68 @@ function avatar(o){
   im.src = o.img[0]; w.appendChild(im); return w;
 }
 
-OPINIONES.filter(o => !lmcBad(o.name) && !lmcBad(o.text)).forEach(o => {
+function card(o){
   const fig = document.createElement('figure'); fig.className = 'rev';
   const bq = document.createElement('blockquote'), p = document.createElement('p'); p.textContent = o.text; bq.appendChild(p);
   const cap = document.createElement('figcaption'), b = document.createElement('b'); b.textContent = o.name;
   cap.appendChild(avatar(o)); cap.appendChild(b);
-  fig.appendChild(bq); fig.appendChild(cap); grid.appendChild(fig);
-});
+  fig.appendChild(bq); fig.appendChild(cap); return fig;
+}
+OPINIONES.filter(o => !lmcBad(o.name) && !lmcBad(o.text)).forEach(o => grid.appendChild(card(o)));
 
-const C = (typeof CONTACT !== 'undefined') ? CONTACT : { endpoint: 'https://formsubmit.co/ajax/LMC-Studios-business@hotmail.com', discord: 'https://crimson-credit-c1f7.lmc-studios-business.workers.dev' };
+/* Opiniones nuevas: Firebase (se publican al iniciar sesión y enviar) */
+let live = null, fbo = null;
+function renderLive(){
+  grid.querySelectorAll('.rev.live').forEach(n => n.remove());
+  if (!live || !fbo) return;
+  const first = grid.firstChild, u = fbo.auth.currentUser, adm = window.LMCFB.isAdmin(fbo);
+  live.docs.forEach(d => {
+    const x = d.data();
+    if (!x.n || !x.txt || lmcBad(x.n) || lmcBad(x.txt)) return;
+    const fig = card({ name: x.n, text: x.txt, img: [] }); fig.classList.add('live');
+    if (u && (u.uid === x.uid || adm)) {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'rv-del'; bt.textContent = 'Eliminar';
+      bt.onclick = () => { if (confirm('¿Eliminar esta opinión?')) fbo.fs.deleteDoc(d.ref); };
+      fig.appendChild(bt);
+    }
+    grid.insertBefore(fig, first);
+  });
+}
+function listen(){
+  window.LMCFB.load().then(o => {
+    fbo = o; const fs = o.fs;
+    fs.onSnapshot(fs.query(fs.collection(o.db, 'lmc_opiniones'), fs.orderBy('t', 'desc'), fs.limit(60)), sn => { live = sn; renderLive(); }, () => {});
+    document.addEventListener('lmcauth', renderLive);
+  }).catch(() => {});
+}
+if (window.LMCFB) {
+  if ('IntersectionObserver' in window) new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { ob.disconnect(); listen(); } }, { rootMargin: '500px' }).observe(grid);
+  else listen();
+}
+
 const open = document.getElementById('rv-open'), box = document.getElementById('rv-form-box'), f = document.getElementById('rv-form'),
       st = document.getElementById('rv-status'), cnt = document.getElementById('rv-count'), ta = f.mensaje;
 const say = (t, err) => { st.textContent = t; st.classList.toggle('err', !!err); };
 open.addEventListener('click', () => { const show = box.hidden; box.hidden = !show; open.setAttribute('aria-expanded', String(show)); if (show) { say(''); f.nombre.focus(); } });
 document.getElementById('rv-cancel').addEventListener('click', () => { box.hidden = true; open.setAttribute('aria-expanded','false'); open.focus(); });
 ta.addEventListener('input', () => { cnt.textContent = ta.value.length + '/400'; });
-const post = (url, opts, ms) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); return fetch(url, { ...opts, signal: c.signal }).finally(() => clearTimeout(t)); };
 f.addEventListener('submit', async e => {
   e.preventDefault();
-  if (f._honey.value) { f.reset(); return; }
   const name = f.nombre.value.trim().replace(/\s+/g,' '), text = ta.value.trim().replace(/\s+/g,' ');
   if (name.length < 2 || name.length > 30) return say('Escribe tu nombre o apodo (de 2 a 30 caracteres).', true);
   if (text.length < 20 || text.length > 400) return say('Tu opinión debe tener entre 20 y 400 caracteres.', true);
   if (/(https?:\/\/|www\.|discord\.gg|\b[a-z0-9-]+\.(com|net|org|gg|xyz|io|me|ly|tv)\b)/i.test(name + ' ' + text)) return say('No incluyas enlaces en tu opinión.', true);
   if (lmcBad(name) || lmcBad(text)) return say('Tu opinión incluye lenguaje ofensivo y no se puede enviar. Escríbela de nuevo sin insultos.', true);
-  try { if (Date.now() - Number(localStorage.getItem('lmc-rv-t') || 0) < 300000) return say('Ya enviaste una opinión hace poco. Espera unos minutos para enviar otra.', true); } catch (_) {}
-  say('Enviando…');
-  const line = '{name:' + JSON.stringify(name) + ', img:[], text:' + JSON.stringify(text) + '},';
-  const viaMail = async () => { try {
-    const r = await post(C.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ Nombre: name, Opinión: text, 'Línea para publicar (OPINIONES)': line, _honey: '', _subject: 'LMC Studios ™ · Nueva opinión para moderar', _template: 'table', _captcha: 'false' }) }, 30000);
-    const j = await r.json().catch(() => ({})); return r.ok && j.success !== 'false' && j.success !== false && !/activat|activa/i.test(String(j.message || ''));
-  } catch (_) { return false; } };
-  const viaDiscord = async () => { if (!C.discord) return false; try {
-    const r = await post(C.discord, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nombre: name, correo: 'opiniones@lmcstudios.art', asunto: 'Nueva opinión para moderar', mensaje: text + '\n\nPara publicarla, agrega esta línea a OPINIONES:\n' + line, presupuesto: '-', plataforma: 'Web', usuario: '-', _honey: '' }) }, 10000);
-    return r.ok;
-  } catch (_) { return false; } };
-  const ok = await new Promise(res => { let left = 2, done = false;
-    [viaMail(), viaDiscord()].forEach(pr => pr.then(v => { if (v && !done) { done = true; res(true); } if (--left === 0 && !done) res(false); })); });
-  if (ok) { try { localStorage.setItem('lmc-rv-t', String(Date.now())); } catch (_) {} f.reset(); cnt.textContent = '0/400'; say('¡Gracias! Tu opinión llegó al equipo. La revisaremos y, si cumple las reglas, la publicaremos.'); }
-  else say('No pudimos enviar tu opinión en este momento. Inténtalo de nuevo más tarde.', true);
+  if (!window.LMCFB) return say('El inicio de sesión no está disponible ahora. Inténtalo más tarde.', true);
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true; say('');
+  try {
+    const o = await window.LMCFB.need(), u = o.auth.currentUser, fs = o.fs;
+    say('Publicando…');
+    await fs.setDoc(fs.doc(o.db, 'lmc_opiniones', u.uid), { uid: u.uid, n: name, txt: text, t: fs.serverTimestamp() });
+    f.reset(); cnt.textContent = '0/400'; say('¡Gracias! Tu opinión ya está publicada.');
+  } catch (x) {
+    say(x && x.message === 'cancel' ? 'Inicia sesión para publicar tu opinión.' : 'No pudimos publicar tu opinión. Revisa tu sesión e inténtalo de nuevo.', true);
+  }
+  btn.disabled = false;
 });
 })();

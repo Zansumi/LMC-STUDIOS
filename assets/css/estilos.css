@@ -1240,3 +1240,44 @@ body{letter-spacing:-.003em}
 .nav{backdrop-filter:blur(10px)}
 .js .reveal{transform:none;transition:opacity .6s var(--ease);transition-delay:0s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Builder Dev, login y opiniones en vivo ===== */
+.bd-sec{padding:clamp(64px,9vw,120px) 0;position:relative;overflow:hidden}
+.bd-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.bd-info h2{font-family:var(--display);font-size:clamp(2rem,4.6vw,3.4rem);font-weight:700;line-height:1.05;margin:0 0 16px}
+.bd-info p{color:var(--muted);max-width:52ch;margin-bottom:24px}
+.bd-btns{display:flex;flex-wrap:wrap;gap:12px}
+.bd-logo{display:block;width:min(240px,55%);height:auto;margin-top:40px;filter:drop-shadow(0 12px 40px rgba(224,33,47,.35))}
+.bd-form{margin:0;padding:clamp(18px,3vw,32px);background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.bd-form .fld textarea{padding-right:16px}
+.bd-up{display:grid;gap:12px}
+.bd-file{cursor:pointer;justify-self:start;font-family:var(--body);font-size:1rem}
+.bd-prev{display:flex;flex-wrap:wrap;gap:10px}
+.bd-prev button{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:none;cursor:pointer;width:96px;height:72px}
+.bd-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.bd-ck{display:flex;gap:12px;align-items:flex-start;color:var(--text2)}
+.bd-ck input{margin-top:5px;accent-color:var(--red)}
+.cform-status.err{color:var(--red-soft)}
+.rev-sec{position:relative;overflow:hidden}
+.rev-sec::before{content:'';position:absolute;right:-40px;top:40px;width:clamp(180px,26vw,380px);aspect-ratio:1;background:url(../LMCStudios_gato_solo_original_transparente.png) center/contain no-repeat;opacity:.06;pointer-events:none}
+.rev-sec .wrap{position:relative}
+.rev .rv-del{margin-top:10px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:.82rem;cursor:pointer}
+.rev .rv-del:hover{border-color:var(--red);color:var(--text)}
+.fbd,.fbd *{box-sizing:border-box}
+.fbd{border:1px solid var(--line2);border-top:3px solid var(--red);border-radius:20px;background:var(--panel);color:var(--text);padding:28px;width:min(92vw,420px);max-height:92vh;overflow:auto;margin:auto}
+.fbd::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+.fbd h3{font-family:var(--display);font-size:1.6rem;margin-bottom:8px}.fbd p{color:var(--muted);margin-bottom:14px}
+.fbd .btn{width:100%;justify-content:center;cursor:pointer;font-family:var(--body);font-size:1rem}
+.fbd .btn.ghost{background:none;color:var(--text)}
+.fbd-x{position:absolute;right:14px;top:8px;background:none;border:0;color:var(--text);font-size:1.8rem;cursor:pointer;line-height:1}
+.fbd-f{display:grid;gap:10px}
+.fbd-f input{width:100%;padding:14px 16px;background:var(--sunk);border:1px solid var(--line);border-radius:12px;color:var(--text);font:400 1rem var(--body)}
+.fbd-f input:focus{outline:0;border-color:var(--red)}
+.fbd-or{text-align:center;margin:14px 0 10px;font-size:.85rem}
+.fbd-r{display:grid;gap:10px}
+.fbd-sw{margin-top:12px;font-size:.9rem;text-align:center}
+.fbd-l{background:none;border:0;color:var(--red-soft);text-decoration:underline;cursor:pointer;font:inherit}
+.fbd-m{min-height:1.3em;font-size:.9rem;color:var(--red-soft);margin:10px 0 0}.fbd-m.ok{color:var(--ok)}
+.hint .fbd-l,[data-fbwho] .fbd-l{font-size:inherit}
+@media(max-width:860px){.bd-wrap{grid-template-columns:1fr}.bd-logo{display:none}}
+@media(max-width:560px){.bd-form .fld input,.bd-form .fld textarea,.fbd-f input{font-size:16px}.bd-file{width:100%;justify-content:center}.fbd{padding:22px 18px}}

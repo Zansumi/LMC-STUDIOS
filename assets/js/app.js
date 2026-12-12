@@ -102,14 +102,15 @@ const projects = [
      gallery:[{src:'assets/nexo.png', caption:'Archivos de pruebas'}],
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · producción y promoción"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
 
-  {name:'LMC Battles', cat:'Eventos', img:'buildbate.png', date:'2026-08-01', dateLabel:'1 ago 2026', dateNote:'Anunciado',
-   desc:'Batalla de construcción, nuestro 2.º evento oficial. En espera de relanzamiento.',
-   credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Terminado · en espera de relanzamiento',
+  {name:'LMC Battles', cat:'Eventos', img:'buildbate.png', flyer:'buildbate2.png', date:'2026-12-18', dateLabel:'18 dic 2026', dateNote:'Lanzamiento',
+   desc:'Batalla de construcción, nuestro 2.º evento oficial. Sale el 18 de diciembre: llena el formulario y participa.',
+   credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Próximo evento · 18 de diciembre',
    details:{
      stats:[{icon:'fa-solid fa-microchip', value:'Fabric 1.21.1', label:'Loader'}],
-     long:['Una batalla de construcción como segundo evento oficial del estudio, anunciada para el 1 de agosto. Por razones de gestión no llegó a realizarse y hoy solo queda como proyecto mencionado.',
-       'Todo el desarrollo está hecho (mapa build y plugin pagado a un externo) y el setup quedó guardado, en espera de ser retrabajado para su lanzamiento próximamente.'],
-     points:["Anunciado para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado sobre Fabric 1.21.1: mapa de construcción y plugin de la modalidad.", "Por razones de gestión el evento no llegó a realizarse; el setup se conserva para su relanzamiento."],
+     long:['LMC Battles, nuestra batalla de construcción y segundo evento oficial del estudio, sale el 18 de diciembre de 2026.','Para participar llena el formulario de inscripción en lmcstudios.art/inscripcion.'],
+     points:["Anunciado originalmente para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado: mapa de construcción y plugin de la modalidad.", "Relanzamiento confirmado para el 18 de diciembre de 2026, con inscripciones abiertas en el formulario."],
+     links:[{label:'Inscribirme', url:'/inscripcion/', icon:'fa-solid fa-pen-to-square'}],
+     gallery:[{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial · 18 de diciembre'}],
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · setup"}]}},
 
   {name:'ZanFirxz', cat:'Servidores y networks', img:'zanfrixz.png', date:'2024-04-20', dateLabel:'20 abr 2024', dateNote:'Apertura',
@@ -325,6 +326,7 @@ const DISCORD_ANUNCIO = {
     <div class="nv-txt"><span class="nv-badge"><i></i><b>${esc(s.badge)}</b></span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><span class="nv-more">Ver detalles</span></div></a>`;
 
   const list = [
+    ...projects.filter(p => p.slug === 'lmc-battles').map(p => ({badge:'Próximo evento · 18 dic', title:p.name, desc:'Batalla de construcción. Llena el formulario de inscripción y participa.', href:'/proyecto/' + p.slug, img:A + p.flyer, logo:true})),
     {bf:true},
     {video:true},
     {tweet:true},
@@ -374,7 +376,7 @@ const PEOPLE = {
   'zansumi':{src:A+'zansumi.png', url:'https://zansumi.github.io/'},
   'theandreuspr':{src:A+'andreus.png'},
   'lmc studios ™':{src:A+'lmcstudios.png', logo:1, url:'/'},
-  'team lmc ™':{src:A+'sas.png', logo:1, url:'https://team-lmc-oficial.github.io/'},
+  'team lmc ™':{src:A+'sas.png', logo:1, url:'https://team-lmc.github.io/'},
   'santiagovlog':{src:'assets/santiagovlog.gif', url:'https://santiivlog.netlify.app/'},
   'zfrixz':{src:'assets/zfrixz.jpg', try:['assets/avatars/zfrixz.png'], label:'zFrixz', url:'https://www.youtube.com/channel/UCXgx_X4FqE1tAkxXnnhTfLw'},
   'fhideo2o2l':{src:'assets/fideo.png', try:['assets/avatars/fideo.png','assets/fhideo2o2l.png'], label:'fhideo2o2l', url:'https://solo.to/fhideo2o2l'},

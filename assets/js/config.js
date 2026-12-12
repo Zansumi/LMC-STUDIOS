@@ -1,0 +1,1 @@
+window.LMC_FIREBASE={apiKey:"AIzaSyD0dU5N5CcXB4yTwj97-lxQpESfF6hLmW4",authDomain:"teamlmc.firebaseapp.com",projectId:"teamlmc",appId:"1:512536436439:web:e64367948deba5da2e9a92",admins:["zanjay444@gmail.com"]};
