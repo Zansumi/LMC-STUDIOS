@@ -92,7 +92,10 @@ def main():
         write(slug, set_meta(src, title=name + SUFFIX, desc=desc, url=f"{SITE}/{slug}",
                              image=img_url(image or f"assets/og/{slug}.png"), alt=f"{name} · LMC Studios ™", dims=(1200, 630)))
 
-    for p in parse_projects(src):
+    # Los proyectos viven en assets/js/app.js (antes estaban en index.html): se leen de donde estén.
+    app_js = root / "assets" / "js" / "app.js"
+    projects = parse_projects(src) or (parse_projects(app_js.read_text(encoding="utf-8")) if app_js.exists() else [])
+    for p in projects:
         if p["censored"] or not p["img"] or p["img"].startswith(".."):
             image, title, desc = img_url(IMG_DEFAULT), "Próximamente" + SUFFIX, "Algo nuevo viene de LMC Studios ™. ¿Estás preparado?"
         else:

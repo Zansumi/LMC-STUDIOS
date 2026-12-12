@@ -43,7 +43,9 @@
 <script id="adsjs" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7069809214987293" crossorigin="anonymous"></script>
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/avatares.js?v=1"></script>
-<link rel="stylesheet" href="assets/css/estilos.css?v=1">
+<link rel="stylesheet" href="assets/css/estilos.css?v=2">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es LMC Studios ™?", "acceptedAnswer": {"@type": "Answer", "text": "Somos un estudio creativo que diseña, desarrolla, produce y promociona eventos, servidores y experiencias de Minecraft para comunidades y creadores de contenido. Nacimos el 6 de noviembre de 2025 como Team LMC Studios y somos independientes de Team LMC desde julio de 2026."}}, {"@type": "Question", "name": "¿Qué servicios ofrecen?", "acceptedAnswer": {"@type": "Answer", "text": "Producción de eventos, desarrollo de servidores (configuración, plugins y modalidades personalizadas), diseño creativo (identidad visual, branding y promoción) y experiencias a medida como survival, roleplay, minijuegos y competiciones."}}, {"@type": "Question", "name": "¿Cómo puedo pedir un evento o proyecto?", "acceptedAnswer": {"@type": "Answer", "text": "Escríbenos desde la página de Contacto con tu idea, el servicio que necesitas, la fecha estimada y el número de participantes. Revisamos tu propuesta, confirmamos que podemos llevarla a cabo y el seguimiento se hace con un ticket en nuestro Discord."}}, {"@type": "Question", "name": "¿Cuánto cuesta un evento?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de cada proyecto: el precio de un evento nuevo varía según sus especificaciones. Con tu idea armamos un presupuesto a medida para el desarrollo. El hosting va por separado y no está incluido en ese presupuesto."}}, {"@type": "Question", "name": "¿Cuánto tarda en estar listo un evento?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del alcance: mecánicas, mapa, plugins y diseño. Trabajamos en cinco etapas (aprobación, concepto, desarrollo, pruebas y producción) y, con tu propuesta en mano, podemos darte una idea más clara de los tiempos."}}, {"@type": "Question", "name": "¿Con qué hosting trabajan?", "acceptedAnswer": {"@type": "Answer", "text": "Solo con Minemu Hosting, nuestro partner oficial desde junio de 2026. El estudio ofrece un precio exclusivo para producir con ellos. Si el evento supera los 10 días, el hosting lo cubre el cliente. Además, con el código LMC tienes 10% de descuento en cualquier plan."}}, {"@type": "Question", "name": "¿Cómo participo en un evento?", "acceptedAnswer": {"@type": "Answer", "text": "Síguenos en nuestras redes y únete a nuestro Discord: ahí anunciamos cada evento y abrimos las inscripciones. Cada anuncio indica los pasos a seguir y, en algunos casos, pedimos seguir ciertas cuentas en X para tener más posibilidades de entrar."}}, {"@type": "Question", "name": "¿Qué es el LMC Launcher?", "acceptedAnswer": {"@type": "Answer", "text": "Es un launcher de uso exclusivo para nuestros eventos y está afiliado a Microsoft (nuestra solicitud fue aceptada). Está en beta, en espera de ser lanzado; síguenos en redes para enterarte cuando salga. Cuando esté disponible, descárgalo solo desde nuestros canales oficiales y, si tienes dudas, analiza el archivo launcher.exe gratis en VirusTotal."}}, {"@type": "Question", "name": "¿Puedo unirme al equipo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, estamos abiertos a nuevos talentos y colaboraciones. Escríbenos desde Contacto y cuéntanos qué haces (mods, builds, diseño, marketing, etc.); si tienes portafolio, compártelo."}}, {"@type": "Question", "name": "¿Están afiliados a Mojang o a Microsoft?", "acceptedAnswer": {"@type": "Answer", "text": "El LMC Launcher sí está afiliado a Microsoft: nuestra solicitud fue aceptada por correo. Minecraft es una marca de Mojang AB y Microsoft, y el resto de LMC Studios ™ (el estudio, sus eventos y servidores) no está afiliado, aprobado ni patrocinado por ellos."}}]}</script>
 
 </head>
 <body>
@@ -79,7 +81,7 @@
     <div class="hero-bg" role="img" aria-label="Escena del evento ZOULCRAFT producido por LMC Studios"></div>
     <div class="wrap">
       <div class="hero-copy">
-        <h1 class="hero-logo"><img src="assets/logo-lmc-studios.png" alt="LMC Studios ™ · Minecraft Events Studio" width="1921" height="354"></h1>
+        <h1 class="hero-logo"><img src="assets/logo-lmc-studios.png" alt="LMC Studios ™ · Minecraft Events Studio" width="1400" height="600"></h1>
         <p>Diseñamos, desarrollamos y producimos eventos y proyectos de Minecraft para comunidades y creadores de contenido.</p>
         <div class="socials" aria-label="Redes sociales de LMC Studios">
           <a href="https://x.com/LMCStudi0s" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter"></i></a>
@@ -93,6 +95,7 @@
         <div class="actions">
           <a class="btn primary" href="/proyectos">Explorar proyectos</a>
           <a class="btn ghost" href="/contacto">Hablemos de tu idea</a>
+          <a class="btn ghost" href="/inscripcion/"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Inscríbete a un evento</a>
         </div>
       </div>
       <div class="hero-news" id="novedades">
@@ -124,7 +127,35 @@
     </div>
   </section>
 
-  <section class="rev-sec" id="opiniones" aria-labelledby="rev-h">
+    <section class="bd-sec" id="builders" aria-labelledby="bd-h">
+    <div class="wrap bd-wrap">
+      <div class="bd-info">
+        <span class="eyebrow">Postulaciones abiertas</span>
+        <h2 id="bd-h">Forma parte del estudio</h2>
+        <p>Tenemos espacios abiertos para <b>Builders</b>, <b>Devs</b>, <b>Renderistas</b> y <b>Editores</b>. Lee el contrato, elige tu rol, cuéntanos tu experiencia y muéstranos en qué has trabajado.</p>
+        <div class="bd-btns"><a class="btn primary" href="assets/lmcstudioscontrato.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Ver contrato</a><a class="btn ghost" href="assets/lmcstudioscontrato.pdf" download="Contrato-LMCStudios.pdf"><i class="fa-solid fa-download" aria-hidden="true"></i>Descargar PDF</a></div>
+        <img class="bd-logo" src="assets/LMCStudios_gato_solo_original_transparente.png" alt="" width="260" height="260" loading="lazy">
+      </div>
+      <form class="cform bd-form" id="bd-form" novalidate>
+        <fieldset class="bd-roles"><legend>¿A qué rol aplicas? <b>*</b></legend><label class="bd-chip"><input type="checkbox" name="rol" value="Builder"><span>Builder</span></label><label class="bd-chip"><input type="checkbox" name="rol" value="Dev"><span>Dev</span></label><label class="bd-chip"><input type="checkbox" name="rol" value="Renderista"><span>Renderista</span></label><label class="bd-chip"><input type="checkbox" name="rol" value="Editor"><span>Editor</span></label></fieldset>
+        <label class="fld"><input name="n" maxlength="40" autocomplete="nickname" placeholder="Tu nombre o alias *" aria-label="Tu nombre o alias"><i class="fa-regular fa-user" aria-hidden="true"></i></label>
+        <label class="fld"><input name="c" maxlength="100" autocomplete="off" placeholder="Tu Discord o correo de contacto *" aria-label="Tu Discord o correo de contacto"><i class="fa-regular fa-comment" aria-hidden="true"></i></label>
+        <div class="fld area"><label for="bd-exp">Tu experiencia <b>*</b></label><textarea id="bd-exp" name="e" rows="6" maxlength="800" placeholder="Cuéntanos qué sabes hacer, cuánto tiempo llevas y en qué proyectos has trabajado (mínimo 40 caracteres)."></textarea></div>
+        <p class="hint"><span id="bd-count">0/800</span></p>
+        <label class="fld"><input name="l" type="url" maxlength="200" autocomplete="off" placeholder="Enlace a tu portafolio o redes (opcional)" aria-label="Enlace a tu portafolio"><i class="fa-solid fa-link" aria-hidden="true"></i></label>
+        <div class="bd-up">
+          <label class="btn ghost bd-file"><input type="file" id="bd-img" accept="image/*" multiple hidden><i class="fa-regular fa-image" aria-hidden="true"></i>Adjuntar imágenes de tus trabajos (máx. 3)</label>
+          <div class="bd-prev" id="bd-prev"></div>
+        </div>
+        <label class="bd-ck"><input type="checkbox" id="bd-ok"><span>He leído y acepto el contrato de LMC Studios ™ (PDF).</span></label>
+        <p class="hint" data-fbwho>Se te pedirá iniciar sesión al enviar.</p>
+        <div class="row"><button class="btn primary" type="submit">Enviar postulación</button></div>
+        <p class="cform-status" id="bd-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+<section class="rev-sec" id="opiniones" aria-labelledby="rev-h">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">Opiniones</span>
@@ -138,11 +169,10 @@
         <form class="cform" id="rv-form" novalidate>
           <label class="fld"><input name="nombre" maxlength="30" autocomplete="nickname" placeholder="Tu nombre o apodo *" aria-label="Tu nombre o apodo"><i class="fa-regular fa-user" aria-hidden="true"></i></label>
           <div class="fld area"><label for="rv-msg">Tu opinión <b>*</b></label><textarea id="rv-msg" name="mensaje" rows="5" maxlength="400" placeholder="Escribe tu opinión sobre LMC Studios ™ (mínimo 20 caracteres)."></textarea></div>
-          <p class="hint"><span id="rv-count">0/400</span></p>
-          <p class="hint">Revisamos cada opinión antes de publicarla. No se publican insultos, enlaces ni spam.</p>
-          <p class="consent-note">Al enviarla aceptas que, si la aprobamos, publiquemos tu nombre y tu opinión en esta página, según el <a href="/privacidad">aviso de privacidad</a>.</p>
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
-          <div class="row"><button class="btn primary" type="submit">Enviar opinión</button><button class="btn ghost" type="button" id="rv-cancel">Cancelar</button></div>
+          <p class="hint"><span id="rv-count">0/400</span> · Se publica al instante al enviarla. No se permiten insultos, enlaces ni spam.</p>
+          <p class="hint" data-fbwho>Se te pedirá iniciar sesión al enviar.</p>
+          <p class="consent-note">Al enviarla aceptas que publiquemos tu nombre y tu opinión en esta página, según el <a href="/privacidad">aviso de privacidad</a>. Puedes borrarla cuando quieras.</p>
+          <div class="row"><button class="btn primary" type="submit">Publicar opinión</button><button class="btn ghost" type="button" id="rv-cancel">Cancelar</button></div>
           <p class="cform-status" id="rv-status" role="status"></p>
         </form>
       </div>
@@ -538,7 +568,7 @@
     <h3>6. Contenido de terceros y de colaboradores</h3>
     <p>En la sección de proyectos aparecen nombres, avatares, capturas, clips y publicaciones de creadores de contenido y participantes de nuestros eventos. Se muestran en el contexto de los proyectos en los que han participado. Si eres titular de algún contenido o apareces en él y deseas que lo retiremos o lo corrijamos, escríbenos a <a href="mailto:LMC-Studios-business@hotmail.com">LMC-Studios-business@hotmail.com</a> y lo atenderemos con la mayor brevedad posible.</p>
 
-    <p><b>Opiniones de usuarios.</b> Cualquier visitante puede enviar una opinión sobre LMC Studios ™. Antes de publicarse, cada opinión pasa por un filtro automático y por una revisión manual del equipo en un canal privado de Discord. No publicamos insultos, lenguaje discriminatorio, amenazas, enlaces, publicidad, spam ni datos personales de terceros, y podemos rechazar o retirar cualquier opinión que incumpla estas reglas. Quien envía una opinión es responsable de su contenido, declara que es sincera y autoriza que, si se aprueba, se muestre públicamente en el Sitio junto con el nombre o apodo que indicó. El tratamiento de estos datos se explica en el <a href="/privacidad/">Aviso de privacidad</a>.</p>
+    <p><b>Opiniones de usuarios.</b> Cualquier persona con sesión iniciada puede publicar una opinión sobre LMC Studios ™ (ver el apartado del formulario de opiniones). Las opiniones se publican al instante con el nombre o apodo que escribas; el equipo puede eliminar las que incumplan las reglas.</p>
 
     <h3>7. Enlaces de afiliado y alianzas</h3>
     <p>LMC Studios ™ es partner oficial de <b>Minemu Hosting</b>. El código de descuento <code>LMC</code> ofrece un 10% de descuento en los planes de hosting de Minemu Hosting. Si compras con ese código, LMC Studios ™ recibe una comisión, sin ningún coste adicional para ti. Esta relación comercial no influye en el precio que pagas. Las condiciones de compra, precios, descuentos y garantías del servicio de hosting las establece exclusivamente Minemu Hosting.</p>
@@ -585,13 +615,12 @@
     <p><b>a) Datos que tú nos facilitas.</b> Cuando usas el formulario de contacto: nombre, correo electrónico, asunto y el contenido de tu mensaje (que puede incluir datos sobre tu proyecto, fechas o número de participantes). Si nos escribes por Discord u otras redes, tratamos los datos que esa plataforma nos muestre (nombre de usuario, mensajes).</p>
     <p><b>Cómo funciona el formulario.</b> Al pulsar «Enviar mensaje», tu nombre, correo, asunto y mensaje se envían a la vez por dos vías: (1) a FormSubmit, que los reenvía a nuestro correo, y (2) a un servicio nuestro en Cloudflare Workers, que los publica en un canal privado de Discord del equipo. Basta con que una de las dos funcione para que recibamos tu mensaje, por lo que tus datos pueden quedar copiados en ambos sitios. El formulario incluye un campo oculto antispam (<i>honeypot</i>) que las personas no ven; los robots que lo rellenan son descartados. El botón «Copiar mensaje» solo copia el texto a tu portapapeles: no envía nada. Los botones de «copiar usuario de Discord» y el del código promocional tampoco envían datos.</p>
     <p><b>Formulario de inscripción a eventos.</b> Si llenas el formulario de inscripción de un evento, los datos que escribes (nombre en Minecraft y en Discord, edad, tipo de cuenta, edición, experiencia, disponibilidad y tus respuestas) se envían a Web3Forms, que los reenvía a nuestro correo. Los usamos solo para gestionar tu participación y avisarte por Discord.</p>
-<p><b>Formulario de opiniones.</b> Para enviar una opinión solo te pedimos un nombre o apodo y el texto; no pedimos correo ni cuenta. Así se procesa:</p>
+<p><b>Formulario de opiniones y postulación al equipo del estudio.</b> Para enviar una opinión o postularte al equipo del estudio (Builder, Dev, Renderista o Editor) debes iniciar sesión con Google o con correo y contraseña (<b>Firebase Authentication</b>, de Google). Así se procesa:</p>
     <ul>
-      <li>Antes de enviarla, tu navegador revisa el texto con un filtro automático de insultos. Si lo detecta, la opinión no sale de tu dispositivo.</li>
-      <li>Al pulsar «Enviar opinión», el nombre y el texto se mandan a nuestro servicio en <b>Cloudflare Workers</b>, que los publica en un canal privado del servidor de <b>Discord</b> del equipo. Si ese servicio falla, se envían como respaldo a <b>FormSubmit</b>, que los reenvía a nuestro correo.</li>
-      <li>El equipo revisa cada opinión a mano para evitar insultos, enlaces, spam o datos personales de otras personas. Las que cumplen las reglas se publican en el Sitio con el nombre que escribiste; las demás se descartan.</li>
-      <li>Como cualquier petición web, Cloudflare, Discord y FormSubmit pueden ver tu dirección IP y los datos de tu navegador. Nosotros no los guardamos ni los usamos para identificarte.</li>
-      <li>Conservamos el mensaje de revisión solo mientras hace falta para moderar y llevar registro de lo publicado. Puedes pedirnos en cualquier momento que retiremos tu opinión del Sitio y que borremos el mensaje de revisión, escribiendo a nuestro correo de privacidad.</li>
+      <li>Antes de enviar una opinión, tu navegador revisa el texto con un filtro automático de insultos. Si lo detecta, la opinión no se envía.</li>
+      <li><b>Opiniones:</b> el nombre o apodo y el texto, junto con el identificador de tu cuenta, se guardan en <b>Cloud Firestore</b> (Google) y se publican al instante en el Sitio con el nombre que escribiste. Puedes borrar tu opinión desde la página con tu sesión, o pedirnos que la retiremos.</li>
+      <li><b>Postulación al equipo:</b> tu nombre o alias, los roles que elijas, contacto, experiencia, enlace opcional, hasta 3 imágenes de tus trabajos y el correo de tu cuenta se guardan en Cloud Firestore y solo los ve el equipo. Los usamos únicamente para evaluar tu aplicación y contactarte; puedes pedirnos que los eliminemos en cualquier momento.</li>
+      <li>Como cualquier petición web, Google puede ver tu dirección IP y los datos de tu navegador. Nosotros no los usamos para identificarte.</li>
     </ul>
     <p><b>b) Datos técnicos que se generan al visitar el Sitio.</b> Dirección IP, tipo de navegador y dispositivo, y fecha y hora de acceso. Estos datos los procesan los proveedores que alojan o sirven el Sitio, o que reciben tu mensaje (ver el apartado 5): GitHub Pages, Google Fonts, Font Awesome (cdnjs/Cloudflare), YouTube, y FormSubmit y Cloudflare cuando envías el formulario. Todos ellos pueden ver tu IP y datos del navegador por el simple hecho de que tu navegador les pida un archivo. Nosotros no usamos esos datos para identificarte ni para elaborar perfiles, y no tenemos analítica propia.</p>
     <p><b>c) Almacenamiento local del navegador.</b> Guardamos únicamente tu elección sobre cookies de terceros y tu preferencia de modo claro u oscuro, en el almacenamiento local del navegador; la elección de cookies, además, en una cookie propia técnica llamada <code>lmc-consent</code> de 12 meses (ver la <a href="/cookies">política de cookies</a>).</p>
@@ -790,9 +819,12 @@
   <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
 </div>
 
-<script src="assets/js/app.js?v=1"></script>
+<script src="assets/js/app.js?v=2"></script>
 <script src="assets/js/promo.js?v=1"></script>
-<script src="assets/js/opiniones.js?v=1"></script>
+<script src="assets/js/config.js?v=1"></script>
+<script src="assets/js/lmcfb.js?v=2"></script>
+<script src="assets/js/opiniones.js?v=2"></script>
+<script src="assets/js/builders.js?v=1"></script>
 <script src="assets/js/etiquetas.js?v=1"></script>
 
 <script src="assets/js/tema.js?v=1"></script>
