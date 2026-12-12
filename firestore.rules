@@ -66,17 +66,18 @@ service cloud.firestore {
       allow delete: if esAdmin() || (verificado() && uid == request.auth.uid);
     }
 
-    // LMC Studios: aplicaciones Builder Dev (imágenes comprimidas dentro del documento)
+    // LMC Studios: postulaciones al equipo (Builder, Dev, Renderista, Editor) (imágenes comprimidas dentro del documento)
     match /lmc_builders/{uid} {
       allow read: if esAdmin();
       allow create, update: if verificado() && uid == request.auth.uid
-                    && request.resource.data.keys().hasOnly(['uid','email','n','con','exp','link','imgs','ver','t'])
+                    && request.resource.data.keys().hasOnly(['uid','email','roles','n','con','exp','link','imgs','ver','t'])
                     && request.resource.data.uid == request.auth.uid
                     && request.resource.data.n is string && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 40
                     && request.resource.data.con is string && request.resource.data.con.size() >= 3 && request.resource.data.con.size() <= 100
                     && request.resource.data.exp is string && request.resource.data.exp.size() >= 40 && request.resource.data.exp.size() <= 800
                     && request.resource.data.link is string && request.resource.data.link.size() <= 200
                     && request.resource.data.imgs is list && request.resource.data.imgs.size() <= 3
+                    && request.resource.data.roles is list && request.resource.data.roles.size() >= 1 && request.resource.data.roles.size() <= 4
                     && request.resource.data.t == request.time;
       allow delete: if esAdmin();
     }
