@@ -137,7 +137,7 @@ const projects = [
      youtube:[{id:'h00YUQah2cA', start:78, caption:'Episodio piloto · Raulcasual_07'},{id:'T_OMaSd1LM8', caption:'Episodio 1 · An7hu'}],
      links:[{label:'Episodio piloto', url:'https://www.youtube.com/watch?v=h00YUQah2cA&t=78s', icon:'fa-brands fa-youtube'},{label:'Episodio 1', url:'https://www.youtube.com/watch?v=T_OMaSd1LM8', icon:'fa-brands fa-youtube'}],
      gallery:[{src:'assets/avatars/sinarmadura-flyer.png', caption:'Flyer oficial · con TheAndreusPR'},{src:'assets/avatars/sinarmadura-logo.png', caption:'Logo de Sin Armadura · LMC Studios ™'}],
-     team:[{"name": "TheAndreusPR", "role": "Creación y conducción de las entrevistas"}, {"name": "LMC Studios ™", "role": "Producción, identidad visual y promoción"}, {"name": "Raulcasual_07", "role": "Entrevistado · Episodio piloto"}, {"name": "An7hu", "role": "Entrevistado · Episodio 1"}]}},
+     team:[{"name": "TheAndreusPR", "role": "Creación y conducción de las entrevistas"}, {"name": "LMC Studios ™", "role": "Producción, identidad visual y promoción"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}, {"name": "Raulcasual_07", "role": "Entrevistado · Episodio piloto"}, {"name": "An7hu", "role": "Entrevistado · Episodio 1"}]}},
 
   {name:'ZanFirxz', cat:'Servidores y networks', img:'zanfrixz.png', date:'2024-04-20', dateLabel:'20 abr 2024', dateNote:'Apertura',
    desc:'Network con skywars, bedwars, survival, pvp y más. Hecha bajo Team LMC.',
