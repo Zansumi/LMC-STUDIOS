@@ -12,9 +12,5 @@ function toast(o){
   t.addEventListener('mouseleave',function(){timer=setTimeout(close,4000)});
   t.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close)});
 }
-document.addEventListener('click',function(e){
-  if(e.target.closest&&e.target.closest('#xm-tree')){
-    toast({id:'egg-toast',cls:'egg',text:'\ud83c\udf73 <b>Es tiempo de cocinar.</b> Algo se est\u00e1 cocinando en el estudio: un nuevo evento a\u00fan sin anunciar. Mantente atento a nuestras redes.',ms:9000});
-  }
-});
+window.lmcToast=toast;
 })();

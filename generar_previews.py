@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 SITE = "https://lmcstudios.art"
-IMG_DEFAULT = "assets/avatars/banerlmcst.png"
+IMG_DEFAULT = "assets/og/banner.png"
 SUFFIX = " | LMC Studios ™"
 HOME_TITLE = "LMC Studios ™ | Estudio creativo de eventos y experiencias de Minecraft"
 
@@ -90,7 +90,7 @@ def main():
 
     for slug, (name, desc, image) in SECTIONS.items():
         write(slug, set_meta(src, title=name + SUFFIX, desc=desc, url=f"{SITE}/{slug}",
-                             image=img_url(image or f"assets/og/{slug}.png"), alt=f"{name} · LMC Studios ™", dims=(1200, 630)))
+                             image=img_url(image or "assets/og/banner.png") + "?v=1", alt=f"{name} · LMC Studios ™", dims=(1200, 630)))
 
     # Los proyectos viven en assets/js/app.js (antes estaban en index.html): se leen de donde estén.
     app_js = root / "assets" / "js" / "app.js"
