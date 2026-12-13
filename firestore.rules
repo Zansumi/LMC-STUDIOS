@@ -81,5 +81,25 @@ service cloud.firestore {
                     && request.resource.data.t == request.time;
       allow delete: if esAdmin();
     }
+
+    // Inscripciones a eventos (LMC Battles, Sin Armadura): una por persona y por evento.
+    // El id del documento es "<uid>_<evento>". Solo el admin las lee.
+    match /inscripciones/{id} {
+      allow read: if esAdmin();
+      allow create: if verificado()
+                    && request.resource.data.keys().hasOnly(['uid','email','ev','evn','nom','dc','resp','r','t'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.ev in ['battles','armadura']
+                    && id == request.auth.uid + '_' + request.resource.data.ev
+                    && request.resource.data.email is string && request.resource.data.email.size() <= 200
+                    && request.resource.data.evn is string && request.resource.data.evn.size() <= 80
+                    && request.resource.data.nom is string && request.resource.data.nom.size() >= 1 && request.resource.data.nom.size() <= 100
+                    && request.resource.data.dc is string && request.resource.data.dc.size() >= 1 && request.resource.data.dc.size() <= 100
+                    && request.resource.data.resp is string && request.resource.data.resp.size() <= 12000
+                    && request.resource.data.r is map
+                    && request.resource.data.t == request.time;
+      allow update: if false;
+      allow delete: if esAdmin();
+    }
   }
 }

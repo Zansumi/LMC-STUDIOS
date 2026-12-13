@@ -244,18 +244,158 @@ input[type=text]:focus,input[type=number]:focus,textarea:focus{transform:transla
 .sec:hover{transform:translateY(-2px);background:#26272a;border-color:var(--red);color:#fff;box-shadow:0 6px 0 #070708}
 .sec:active{transform:translateY(3px);box-shadow:0 1px 0 #070708}
 .btn:disabled{box-shadow:0 1px 0 #8a1018;transform:translateY(3px)}
-body{background:linear-gradient(180deg,#0b0b0c,#121315 60%,#0b0b0c)}</style>
+body{background:linear-gradient(180deg,#0b0b0c,#121315 60%,#0b0b0c)}
+.lks{display:grid;gap:10px}
+.lk{display:flex;gap:10px;align-items:center}
+.lk input{flex:1}
+.lkx{flex:none;width:44px;height:50px;border-radius:12px;border:1px solid var(--line2);background:var(--bg);color:var(--muted);font:500 1.3rem var(--body);cursor:pointer;transition:color .2s,border-color .2s}
+.lkx:hover{color:var(--text);border-color:var(--text)}
+.addlk{justify-self:start;padding:11px 18px;border-radius:12px;border:1px dashed var(--line2);background:transparent;color:var(--text2);font:600 .92rem var(--body);cursor:pointer;transition:border-color .2s,color .2s}
+.addlk:hover{border-color:var(--text);color:var(--text)}
+.addlk[hidden]{display:none}
+.opt .wm{display:flex;flex-direction:column;line-height:1.15}
+.opt .wm b{font:800 1.02rem var(--display);letter-spacing:.16em;text-transform:uppercase}
+.opt .wm small{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+/* ===== Sin Armadura: tema serio / empresarial ===== */
+html.sa{--bg:#000;--bg-rgb:0,0,0;--panel:#0a0a0a;--line:#1f1f1f;--line2:#343434;--text:#f5f5f5;--text2:#cfcfcf;--muted:#9a9a9a;--dim:#6f6f6f;--red:#fff;--pink:#fff;--red-soft:#d6d6d6;--glow:rgba(255,255,255,.07);--grad:#fff}
+html.sa body{background:#000}
+html.sa #bg,html.sa .topbar,html.sa .host{display:none}
+html.sa ::selection{background:#fff;color:#000}
+html.sa .hero:before{display:none}
+html.sa .hero-tag{border-radius:4px;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem}
+html.sa .hero-tag i{animation:none;background:#fff;box-shadow:none;border-radius:0;width:6px;height:6px}
+html.sa .hero small{text-transform:uppercase;letter-spacing:.32em;font-size:.82rem}
+html.sa .hero h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;animation:rise .8s var(--ease) both;text-transform:uppercase;letter-spacing:.16em;font-weight:800;font-size:clamp(2.1rem,6.4vw,4.6rem);line-height:1.1}
+html.sa .hero h1:after{content:"";display:block;width:72px;height:2px;margin:22px auto 0;background:#fff}
+html.sa .hero p{color:var(--muted)}
+html.sa .brand{border-radius:8px;box-shadow:none;animation:none;border-color:var(--line)}
+html.sa .brand:before,html.sa .brand:after{display:none}
+html.sa .brand img{animation:none}
+html.sa .brand:hover{transform:none;border-color:#fff}
+html.sa .nav{background:#000}
+html.sa .panel{background:#0a0a0a;border-radius:8px;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.sa .step h2{font-size:clamp(1.5rem,2.8vw,2.1rem);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+html.sa .st.on b{box-shadow:none;border-color:#fff}
+html.sa .st.dn b{color:#000;background:#fff}
+html.sa .st b{border-radius:4px}
+html.sa input[type=text],html.sa input[type=number],html.sa textarea{background:#000;border-radius:6px}
+html.sa input[type=text]:focus,html.sa input[type=number]:focus,html.sa textarea:focus{border-color:#fff;box-shadow:none;transform:none}
+html.sa .opt{border-radius:6px}
+html.sa .opt:hover{transform:none;border-color:#fff}
+html.sa .opt:has(input:checked){background:#141414;border-color:#fff;box-shadow:none;animation:none}
+html.sa .opt input:checked,html.sa td input:checked{background:#fff;border-color:#fff;animation:none}
+html.sa .opt input:before,html.sa td input:before{background:#000}
+html.sa .scale .opt:has(input:checked){background:#fff;color:#000;border-color:#fff}
+html.sa .opt .rp{background:rgba(255,255,255,.12)}
+html.sa .follow{border-radius:6px;border-left-color:#fff}
+html.sa .fa{border-radius:6px}
+html.sa .fa:hover{transform:none;border-color:#fff}
+html.sa .fa .av{border-radius:8px}
+html.sa .fa .av img{border-radius:7px}
+html.sa .fa .xb{background:#fff;color:#000;border-color:#0a0a0a}
+html.sa .fa .go2{border-radius:4px;color:#fff;text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}
+html.sa .fa:hover .go2,html.sa .fa:focus-visible .go2{background:#fff;color:#000;border-color:#fff}
+html.sa .btn,html.sa .sec{translate:none;border-radius:4px;box-shadow:none;animation:none;letter-spacing:.12em}
+html.sa .btn{background:#fff;border-color:#fff;color:#000}
+html.sa .btn:hover{transform:none;background:#dcdcdc;border-color:#dcdcdc;box-shadow:none;filter:none}
+html.sa .btn:active,html.sa .sec:active{transform:scale(.98);box-shadow:none}
+html.sa .btn:disabled{box-shadow:none;transform:none}
+html.sa .btn.loading:before{border-color:rgba(0,0,0,.3);border-top-color:#000}
+html.sa .btn .rp{background:rgba(0,0,0,.18)}
+html.sa .sec{background:transparent;border-color:var(--line2);color:var(--text2)}
+html.sa .sec:hover{transform:none;background:#111;border-color:#fff;color:#fff;box-shadow:none}
+html.sa .err,html.sa .senderr{color:#ff7a7a}
+html.sa .senderr{border-color:#ff7a7a;background:rgba(255,122,122,.07);border-radius:6px}
+html.sa .q.bad input[type=text],html.sa .q.bad input[type=number],html.sa .q.bad textarea{border-color:#ff7a7a}
+html.sa .addlk,html.sa .lkx{border-radius:6px}
+html.sa .note a{border-color:#fff}
+html.sa footer{background:#000}
+.hero small:empty,.hero p:empty{display:none}
+.step h2.alone{margin-bottom:clamp(26px,4vw,40px)}
+.hlink{display:block;width:fit-content;max-width:100%;margin:0 auto;line-height:0;border-radius:8px;transition:transform .35s var(--ease)}
+.hlink:hover{transform:scale(1.03)}
+.hlink:active{transform:scale(.98)}
+
+.auth{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:14px;padding:22px;margin-top:30px}
+.auth h3{font-size:1.3rem;margin-bottom:4px}
+.auth>p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+.auth input[type=email],.auth input[type=password]{width:100%;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);font:400 1rem var(--body);transition:border-color .25s}
+.auth input[type=email]:focus,.auth input[type=password]:focus{outline:0;border-color:var(--text)}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.ab{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 18px;border-radius:12px;border:1px solid var(--line2);background:var(--bg);color:var(--text);font:600 .92rem var(--body);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.ab:hover{border-color:var(--text)}
+.ab:disabled{opacity:.55;cursor:wait}
+.ab.pri{background:var(--red);border-color:var(--red);color:#fff}
+.ab.g{width:100%}
+.ab svg{width:18px;height:18px;flex:none}
+.auth-sep{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem;margin:16px 0}
+.auth-sep:before,.auth-sep:after{content:"";flex:1;height:1px;background:var(--line)}
+.auth-msg{margin-top:12px;font-size:.92rem;color:var(--muted);min-height:1.2em}
+.auth-msg.bad{color:var(--red-soft)}
+.auth-msg.ok{color:#7ddc9a}
+.auth-in{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.auth-in span b{color:var(--text);overflow-wrap:anywhere}
+.auth-in .acts{display:flex;flex-wrap:wrap;gap:10px}
+.auth-lnk{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:.88rem;margin-top:12px;padding:0}
+.auth-lnk:hover{color:var(--text)}
+.auth [hidden]{display:none!important}
+@media(max-width:600px){.auth-grid{grid-template-columns:1fr}}
+html.sa .auth{border-radius:6px;border-left-color:var(--ac)}
+html.sa .ab,html.sa .auth input[type=email],html.sa .auth input[type=password]{border-radius:4px}
+html.sa .auth input[type=email],html.sa .auth input[type=password]{background:#000}
+html.sa .ab.pri{background:#fff;border-color:#fff;color:#000}
+html.sa .ab:hover{border-color:#fff}
+html.sa .auth-msg.bad{color:#ff7a7a}
+
+.hero h1.has-logo{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;font-size:1rem;line-height:0;letter-spacing:0}
+.opt .wm img.sq{height:58px}
+.opt .wm small{margin-top:4px}
+
+#veil{position:fixed;inset:0;z-index:900;background:#000;opacity:0;pointer-events:none}
+#veil.go{animation:veil .9s cubic-bezier(.4,0,.2,1) both}
+@keyframes veil{0%{opacity:.95}100%{opacity:0}}
+.hero .swap{animation:swapIn .8s var(--ease) both;animation-delay:calc(var(--si,0)*70ms + 120ms)}
+@keyframes swapIn{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.step.evswap{animation:swapIn .6s var(--ease) both}
+.opt .wm img{height:36px;width:auto;max-width:100%;object-fit:contain;transition:transform .4s var(--ease),filter .4s}
+.opt:hover .wm img{transform:scale(1.05)}
+.opt:has(input:checked) .wm img{filter:drop-shadow(0 0 10px rgba(255,61,120,.45))}
+.hlogo{display:block;margin:0 auto;width:auto;height:auto;max-width:min(760px,86vw);max-height:clamp(170px,30vw,300px);animation:logoReveal 1.1s var(--ease) both,logoFloat 6s ease-in-out 1.2s infinite;filter:drop-shadow(0 12px 30px rgba(0,0,0,.4))}
+@keyframes logoReveal{0%{opacity:0;transform:scale(.82) translateY(14px);filter:blur(14px) drop-shadow(0 0 0 transparent)}60%{opacity:1}100%{opacity:1;transform:none;filter:blur(0) drop-shadow(0 12px 30px rgba(0,0,0,.4))}}
+@keyframes logoFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+html.sa .hero h1{letter-spacing:0;font-size:1rem;line-height:0}
+html.sa .hero h1:after{display:none}
+html.sa .hero small{display:none}
+html.sa .hero p{margin-top:24px}
+@media(prefers-reduced-motion:reduce){.hlogo,.swap,#veil.go{animation:none!important}}
+
+.hero-host{display:none}
+html.sa{--ac:#ff3d78}
+html.sa .hero small{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--text2)}
+html.sa .hero small:before,html.sa .hero small:after{content:"";width:clamp(28px,8vw,72px);height:2px;background:var(--ac)}
+html.sa .hero h1:after{background:var(--ac);width:96px}
+html.sa .hero-host{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:26px}
+html.sa .hero-host span{font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+html.sa .hero-host b{font:700 clamp(1.1rem,2.6vw,1.5rem) var(--display);letter-spacing:.04em;color:#fff}
+html.sa .follow{border-left-color:var(--ac)}
+html.sa .st.on b{border-color:var(--ac)}
+html.sa .ln i,html.sa .nav:after{background:var(--ac)}
+html.sa .hero-tag i{background:var(--ac)}
+html.sa .opt .wm small{color:var(--muted)}
+
+</style>
 <noscript><style>html.locked{overflow:auto}html.locked .rise{animation-play-state:running}#gate{display:none}</style></noscript>
 </head>
 <body>
 <div id="bg" aria-hidden="true"></div>
+<div id="veil" aria-hidden="true"></div>
 <div id="gate" role="dialog" aria-modal="true" aria-label="Entrar al formulario">
 <button class="gate-btn" id="gateBtn" type="button">
 <img class="gate-logo" src="/assets/avatars/lmcstudios.png" onerror="this.onerror=null;this.src='https://lmcstudios.art/assets/avatars/lmcstudios.png'" alt="LMC Studios ™" width="200" height="200">
 <span class="gate-title">Haz clic para llenar el <b>formulario</b></span>
 </button>
 </div>
-<div class="topbar">Orgullosos partners de <a class="tb-logo" href="https://www.minemu.net/" target="_blank" rel="noopener"><img src="/assets/color%20degradado.png" onerror="this.onerror=null;this.src='https://lmcstudios.art/assets/color%20degradado.png'" alt="" aria-hidden="true"><span>Minemu Hosting</span></a></div>
+<div class="topbar" id="topbar">Orgullosos partners de <a class="tb-logo" href="https://www.minemu.net/" target="_blank" rel="noopener"><img src="/assets/color%20degradado.png" onerror="this.onerror=null;this.src='https://lmcstudios.art/assets/color%20degradado.png'" alt="" aria-hidden="true"><span>Minemu Hosting</span></a></div>
 
 <header class="nav" id="hd">
 <a class="brand" href="https://lmcstudios.art/" aria-label="LMC Studios ™"><img src="/assets/logo-lmc-studios.png" onerror="this.onerror=null;this.src='/assets/logolmc.png'" alt="LMC Studios ™ · Minecraft Events Studio" width="1921" height="354"></a>
@@ -263,9 +403,10 @@ body{background:linear-gradient(180deg,#0b0b0c,#121315 60%,#0b0b0c)}</style>
 
 <section class="hero">
 <div class="hero-tag rise" style="--i:3"><i aria-hidden="true"></i>Formulario para eventos oficiales de LMC Studios</div>
-<small class="rise" style="--i:4"><b>Eventos</b> de Minecraft</small>
+<small class="rise" style="--i:4"></small>
 <h1 class="rise" style="--i:5">Inscripción</h1>
-<p class="rise" style="--i:6">Elige tu evento, cuéntanos de ti y entra al desafío.</p>
+<p class="rise" style="--i:6"></p>
+<div class="hero-host" aria-label="Presentado por ᴸᴹᶜ | TheAndreusPR"><span>con</span><b>ᴸᴹᶜ | TheAndreusPR</b></div>
 </section>
 
 <main>
@@ -292,7 +433,6 @@ body{background:linear-gradient(180deg,#0b0b0c,#121315 60%,#0b0b0c)}</style>
 </main>
 
 <footer>
-<p>Eventos organizados por <a href="https://x.com/lmcstudi0s" target="_blank" rel="noopener"><b>LMC Studios ™</b></a> · Hosting de <a href="https://www.minemu.net/" target="_blank" rel="noopener"><b>Minemu Hosting</b></a></p>
 <nav><a href="https://lmcstudios.art/">Inicio</a><a href="https://lmcstudios.art/privacidad">Privacidad</a><a href="https://lmcstudios.art/cookies">Cookies</a><a href="https://lmcstudios.art/aviso-legal">Aviso legal</a></nav>
 <small>© 2026 LMC Studios ™. Minecraft es marca de Mojang AB; sin afiliación.</small>
 </footer>
@@ -303,16 +443,19 @@ var WORKER="https://crimson-credit-c1f7.lmc-studios-business.workers.dev";
 var RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var E=["🎄","🎁","⛏️","🧱","🏗️","❄️","⭐","🎅","🔔","🪵","🧊","🦌","🍪","⛄","🕯️","🌲","💎","🏆"];
 (function(){var b=document.getElementById("bg"),N=innerWidth<700?10:18;for(var i=0;i<N;i++){var e=document.createElement("span");e.textContent=E[i%E.length];e.style.cssText="--x:"+(Math.random()*94).toFixed(1)+"%;--y:"+(4+Math.random()*88).toFixed(1)+"%;--s:"+Math.round(26+Math.random()*32)+"px;--o:"+(.18+Math.random()*.16).toFixed(2)+";--d:"+(3+Math.random()*3).toFixed(1)+"s;--dl:-"+(Math.random()*6).toFixed(1)+"s;--r:"+Math.round(Math.random()*40-20)+"deg;--h:-"+Math.round(22+Math.random()*40)+"px";b.appendChild(e)}})();
-function pop(){if(RM)return;var o=document.querySelector(".panel").getBoundingClientRect(),cx=o.left+o.width/2,cy=Math.min(o.top+o.height/2,innerHeight/2);for(var i=0;i<16;i++){var k=document.createElement("span"),a=Math.PI*2*i/16,L=90+Math.random()*120;k.className="pp";k.textContent=E[i%E.length];k.style.cssText="left:"+cx+"px;top:"+cy+"px;--x:"+Math.cos(a)*L+"px;--y:"+(Math.sin(a)*L-40)+"px";document.body.appendChild(k);setTimeout(function(k){k.remove()},1300,k)}}
-var EVS=[{v:"LMC Battles · Build Battle navideño",k:"battles"},{v:"Próximamente · Nuevo evento",k:"coking",soon:1}];
+function pop(){if(RM||document.documentElement.classList.contains("sa"))return;var o=document.querySelector(".panel").getBoundingClientRect(),cx=o.left+o.width/2,cy=Math.min(o.top+o.height/2,innerHeight/2);for(var i=0;i<16;i++){var k=document.createElement("span"),a=Math.PI*2*i/16,L=90+Math.random()*120;k.className="pp";k.textContent=E[i%E.length];k.style.cssText="left:"+cx+"px;top:"+cy+"px;--x:"+Math.cos(a)*L+"px;--y:"+(Math.sin(a)*L-40)+"px";document.body.appendChild(k);setTimeout(function(k){k.remove()},1300,k)}}
+var LINKS={armadura:"/proyecto/siarmadura",battles:"/proyecto/lmc-battles"};
+var LOGOS={armadura:"/assets/sin-armadura-logo.png",battles:"/assets/lmc-battles-logo.png"};
+var OPTLOGO={"Sin Armadura":{k:"armadura",alt:"Sin Armadura"},"LMC Battles · Build Battle navideño":{k:"battles",alt:"LMC Battles",sub:"Build Battle navideño",cls:"sq"}};
+var EVS=[{v:"LMC Battles · Build Battle navideño",k:"battles",p:"Participa en este Build Battle navideño"},{v:"Sin Armadura",k:"armadura",p:"Una conversación honesta sobre tu vida, dentro y fuera de la creación de contenido."},{v:"Próximamente · Nuevo evento",k:"coking",soon:1}];
 var REG={id:"reg",l:"Acepto las reglas del evento y que usen mis datos solo para la inscripción",k:"radio",o:["Sí, acepto"],r:1,p:1};
-var ABOUT={t:"Cuéntanos de ti",s:"Tú",d:"Solo lo básico",q:[
+var ABOUT={t:"Cuéntanos de ti",s:"Tú",d:"",q:[
 {id:"mc",l:"¿Cuál es tu nombre de Minecraft?",k:"text",r:1},
 {id:"dc",l:"¿Cuál es tu usuario de Discord?",k:"text",r:1},
 {id:"edad",l:"¿Cuántos años tienes?",k:"number"},
 {id:"prem",l:"¿Tu cuenta es premium?",k:"radio",o:["Premium","No premium"],r:1},
 {id:"ed",l:"¿Qué edición juegas?",k:"radio",o:["Java","Bedrock","Ambas"],r:1}]};
-var EXPER={t:"Tu experiencia",s:"Experiencia",d:"Queremos conocerte como jugador",q:[
+var EXPER={t:"Tu experiencia",s:"Experiencia",d:"",q:[
 {id:"why",l:"¿Por qué quieres entrar al evento? Responde detalladamente",k:"area",r:1},
 {id:"hrs",l:"¿Cuántas horas tienes en Minecraft?",k:"text",r:1},
 {id:"prev",l:"¿Has participado en otros eventos? Menciónalos",k:"area",r:1},
@@ -320,28 +463,49 @@ var EXPER={t:"Tu experiencia",s:"Experiencia",d:"Queremos conocerte como jugador
 var STR1={id:"estr",l:"¿Eres streamer?",k:"radio",o:["Sí","No"],r:1,h:"tienes más probabilidad de ser invitado si eres streamer"};
 var STR2={id:"str",l:"Deja el enlace de tu red social principal",k:"text",r:1,cond:["estr","Sí"],ph:"Ej: https://kick.com/tuusuario"};
 
+var REG_SA={id:"reg",l:"Acepto que mis datos se usen solo para la selección de entrevistados y que, si soy elegido, la entrevista pueda grabarse y publicarse",k:"radio",o:["Sí, acepto"],r:1,p:1};
+var ABOUT_SA={t:"Quién eres",s:"Tú",d:"",q:[
+{id:"mc",l:"¿Cómo te llamas o cómo te conocen?",k:"text",r:1},
+{id:"dc",l:"¿Cuál es tu usuario de Discord?",k:"text",r:1},
+{id:"edad",l:"¿Cuántos años tienes?",k:"number",r:1},
+{id:"pais",l:"¿De qué país eres?",k:"text",r:1},
+{id:"rol",l:"¿Cuál es tu relación con la creación de contenido?",k:"radio",o:["Creador activo","Creador ocasional","Parte de la comunidad","Otra"],r:1},
+{id:"dedica",l:"¿A qué te dedicas fuera de la creación de contenido?",k:"text",r:1,ph:"Ej: estudio, trabajo, emprendo..."}]};
+var ENTREV_SA={t:"La entrevista",s:"Entrevista",d:"",q:[
+{id:"why",l:"¿Por qué quieres ser entrevistado? Responde detalladamente",k:"area",r:1},
+{id:"hist",l:"Cuéntanos brevemente tu historia: ¿quién eres y cómo llegaste hasta aquí?",k:"area",r:1},
+{id:"tema",l:"¿De qué temas te gustaría hablar?",k:"check",o:["Mi trayectoria en el contenido","Mi vida fuera de internet","Retos y momentos difíciles","Logros y aprendizajes","Proyectos actuales y futuros","Comunidad y amistades","Otro tema"],r:1},
+{id:"lim",l:"¿Hay algún tema que prefieras no tratar?",k:"area"},
+{id:"prev",l:"¿Has sido entrevistado antes?",k:"radio",o:["Sí","No"],r:1},
+{id:"mic",l:"¿Tienes micrófono y buena conexión para una entrevista por Discord?",k:"radio",o:["Sí","No"],r:1},
+{id:"disp",l:"¿Cuál es tu horario disponible: por la mañana, tarde o noche?",k:"check",o:["Mañana","Tarde","Noche"],r:1}]};
+var REDES_SA={t:"Tus redes",s:"Redes",d:"",q:[
+{id:"links",l:"Deja los enlaces de tus redes sociales",k:"links",r:1,h:"agrega todas las que tengas",ph:"Ej: https://youtube.com/@tucanal"},
+REG_SA]};
+
 var EVENTS={
-battles:[ABOUT,EXPER,{t:"Build Battle navideño",s:"Evento",d:"Últimas preguntas y listo",q:[
+armadura:[ABOUT_SA,ENTREV_SA,REDES_SA],
+battles:[ABOUT,EXPER,{t:"Build Battle navideño",s:"Evento",d:"",q:[
 {id:"bb",l:"¿Has jugado Build Battle antes?",k:"radio",o:["Sí, varias veces","Alguna vez","Sería la primera"],r:1},
 {id:"niv",l:"Del 1 al 5, ¿qué nivel de construcción tienes?",k:"scale"},
 {id:"est",l:"¿Qué estilos de construcción te gustan?",k:"check",o:["Orgánico","Medieval","Moderno","Fantasía","Navideño","Terraforming"]},
 {id:"disp",l:"¿Cuál es tu horario de juego: por la mañana, tarde o noche?",k:"check",o:["Mañana","Tarde","Noche"]},
 STR1,STR2,REG]}],
-coking:[ABOUT,EXPER,{t:"Para el día del evento",s:"Evento",d:"Últimas preguntas y listo",q:[
+coking:[ABOUT,EXPER,{t:"Para el día del evento",s:"Evento",d:"",q:[
 {id:"vel",l:"Del 1 al 5, ¿qué tan rápido eres crafteando?",k:"scale"},
 {id:"disp",l:"¿Cuál es tu horario de juego: por la mañana, tarde o noche?",k:"check",o:["Mañana","Tarde","Noche"]},
 STR1,STR2,REG]}]};
-var EVSTEP={t:"Elige tu evento",s:"Evento",d:"¿A cuál te quieres inscribir?",q:[
+var EVSTEP={t:"Elige tu evento",s:"Evento",d:"",q:[
 {id:"ev",l:"Evento",k:"radio",o:EVS.map(function(e){return e.v}),dis:EVS.filter(function(e){return e.soon}).map(function(e){return e.v}),r:1}]};
 var curEv="battles",S=[EVSTEP].concat(EVENTS[curEv]);
 
 var f=document.getElementById("f"),hd=document.getElementById("hd"),stepsEl=document.getElementById("steps"),stp=document.getElementById("stp"),bk=document.getElementById("bk"),nx=document.getElementById("nx"),nxt=document.getElementById("nxt"),hi=document.getElementById("hi"),er=document.getElementById("sendErr");
 var n=0,all=[],panels=[],stEls=[],lnEls=[],cur=0,last=S.length-1;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function opt(type,name,v,dis){var l=el("label","opt"),i=el("input");if(dis){i.disabled=true;l.classList.add("soon")}i.type=type;i.name=name;i.value=v;l.appendChild(i);l.appendChild(el("span",null,v));return l}
+function opt(type,name,v,dis){var l=el("label","opt"),i=el("input");if(dis){i.disabled=true;l.classList.add("soon")}i.type=type;i.name=name;i.value=v;l.appendChild(i);var ol=name==="ev"&&OPTLOGO[v];if(ol){var wm=el("span","wm"),lg=el("img",ol.cls||"");lg.src=LOGOS[ol.k];lg.onerror=function(){this.onerror=null;this.src="https://lmcstudios.art"+LOGOS[ol.k]};lg.alt=ol.alt;wm.appendChild(lg);if(ol.sub)wm.appendChild(el("small",null,ol.sub));l.appendChild(wm)}else l.appendChild(el("span",null,v));return l}
 function build(){stepsEl.innerHTML="";stp.innerHTML="";all=[];panels=[];stEls=[];lnEls=[];n=0;cur=0;last=S.length-1;
 S.forEach(function(s,si){
-var pan=el("div","step"),qs=el("div","qs");pan.appendChild(el("h2",null,s.t));pan.appendChild(el("p","sub",s.d));pan.appendChild(qs);
+var pan=el("div","step"),qs=el("div","qs");var h2=el("h2",null,s.t);pan.appendChild(h2);if(s.d)pan.appendChild(el("p","sub",s.d));else h2.className="alone";pan.appendChild(qs);
 s.q.forEach(function(q,qi){
 q.step=si;all.push(q);n++;q.n=n;
 var d=el("div","q");d.dataset.id=q.id;if(q.cond)d.classList.add("off");d.style.animationDelay=(qi*60)+"ms";
@@ -349,9 +513,13 @@ if(q.k==="area"||q.k==="grid"||(q.k==="check"&&q.o.length>4)||(q.k==="radio"&&q.
 var lab=el("label",null,n+". "+q.l);
 if(q.r)lab.appendChild(el("span","req"," *"));
 if(q.h)lab.appendChild(el("span","hint"," ("+q.h+")"));
-if(["radio","check","scale","grid"].indexOf(q.k)>-1)lab.className="l";else lab.htmlFor="i"+q.id;
+if(["radio","check","scale","grid","links"].indexOf(q.k)>-1)lab.className="l";else lab.htmlFor="i"+q.id;
 d.appendChild(lab);
 if(q.k==="text"||q.k==="number"){var i=el("input");i.type=q.k==="number"?"number":"text";i.id="i"+q.id;i.name=q.id;if(q.ph)i.placeholder=q.ph;if(q.k==="number"){i.min=5;i.max=99;i.inputMode="numeric"}d.appendChild(i)}
+else if(q.k==="links"){var lw=el("div","lks"),rows=el("div","lks"),ab=el("button","addlk","+ Agregar otra red social");ab.type="button";
+var addRow=function(first){var r=el("div","lk"),i=el("input");i.type="text";i.setAttribute("data-lk",q.id);i.placeholder=first?(q.ph||"https://"):"Otro enlace: https://";i.autocomplete="off";i.maxLength=200;i.setAttribute("aria-label",first?"Enlace de red social":"Otro enlace de red social");r.appendChild(i);
+if(!first){var x=el("button","lkx","\u00d7");x.type="button";x.setAttribute("aria-label","Quitar enlace");x.addEventListener("click",function(){r.remove();ab.hidden=false});r.appendChild(x)}rows.appendChild(r);if(rows.children.length>=8)ab.hidden=true;return i};
+addRow(true);ab.addEventListener("click",function(){addRow(false).focus()});lw.appendChild(rows);lw.appendChild(ab);d.appendChild(lw)}
 else if(q.k==="area"){var t=el("textarea");t.id="i"+q.id;t.name=q.id;t.maxLength=500;d.appendChild(t)}
 else if(q.k==="radio"||q.k==="check"){var ow=el("div","opts");q.o.forEach(function(v){ow.appendChild(opt(q.k==="radio"?"radio":"checkbox",q.id,v,q.dis&&q.dis.indexOf(v)>-1))});d.appendChild(ow)}
 else if(q.k==="scale"){var sc=el("div","scale");[1,2,3,4,5].forEach(function(v){sc.appendChild(opt("radio",q.id,String(v)))});d.appendChild(sc)}
@@ -365,6 +533,7 @@ stepsEl.appendChild(pan);panels.push(pan);
 if(si>0){var ln=el("div","ln");ln.appendChild(el("i"));stp.appendChild(ln);lnEls.push(ln)}
 var st=el("div","st"),b=el("b",null,String(si+1));st.appendChild(b);st.appendChild(el("span",null,s.s));stp.appendChild(st);stEls.push(st)})}
 function val(q){
+if(q.k==="links"){return Array.prototype.map.call(f.querySelectorAll('input[data-lk="'+q.id+'"]'),function(x){return x.value.trim()}).filter(Boolean).join("\n")}
 if(q.k==="radio"||q.k==="scale"){var r=f.querySelector('input[name="'+q.id+'"]:checked');return r?r.value:""}
 if(q.k==="check"||q.k==="grid"){return Array.prototype.map.call(f.querySelectorAll('input[name="'+q.id+'"]:checked'),function(x){return x.value}).join(", ")}
 var x=f.elements[q.id];return x&&x.value?x.value.trim():""}
@@ -391,47 +560,93 @@ stp.scrollIntoView({behavior:"smooth",block:"center"})}
 nx.addEventListener("click",function(){if(cur<last)go(1)});
 bk.addEventListener("click",function(){go(-1)});
 f.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"&&(e.target.type==="text"||e.target.type==="number")){e.preventDefault();if(cur<last)go(1)}});
-var fw=el("div","follow");
-fw.appendChild(el("h3",null,"Sigue estas cuentas en X"));
-fw.appendChild(el("p",null,"Para tener más posibilidades de entrar al evento, síguelas antes de enviar tu inscripción."));
-var fg=el("div","fg"),XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
-var ACC=[
-{u:"lmcstudi0s",n:"LMC Studios ™",h:"@lmcstudi0s",img:["/assets/avatars/lmcstudios.png","/assets/lmcstudios.png"],logo:1},
-{u:"MinemuNetwork",n:"Minemu Network",h:"@MinemuNetwork",img:["/assets/color%20degradado.png"],logo:1}
-];
+var XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+var LMC={u:"lmcstudi0s",n:"LMC Studios ™",h:"@lmcstudi0s",img:["/assets/avatars/lmcstudios.png","/assets/lmcstudios.png"],logo:1};
+var MINEMU={u:"MinemuNetwork",n:"Minemu Network",h:"@MinemuNetwork",img:["/assets/color%20degradado.png"],logo:1};
+var ANDREUS={u:"Andreuspf",n:"ᴸᴹᶜ | TheAndreusPR",h:"@Andreuspf",ini:"A",img:["/assets/avatars/andreus.png","https://unavatar.io/x/Andreuspf"]};
+var FOLLOW={battles:{a:[LMC,MINEMU],p:"Síguelas para tener más posibilidades de entrar."},
+armadura:{a:[LMC,ANDREUS],p:"Síguelas para tener más oportunidad de ser entrevistado."},
+coking:{a:[LMC,MINEMU],p:"Síguelas para tener más posibilidades de entrar."}};
 function avatar(a){
 var w=el("span","av"+(a.logo?" logo":"")),im=new Image(),i=0;
 im.alt="";im.width=46;im.height=46;im.decoding="async";
-im.onerror=function(){i++;if(i<a.img.length){im.src=a.img[i]}else{im.remove();w.classList.add("ini");w.insertBefore(el("b",null,a.n.charAt(0)),w.firstChild)}};
+im.onerror=function(){i++;if(i<a.img.length){im.src=a.img[i]}else{im.remove();w.classList.add("ini");w.insertBefore(el("b",null,a.ini||a.n.charAt(0)),w.firstChild)}};
 im.src=a.img[0];w.appendChild(im);
 var xb=el("span","xb");xb.innerHTML=XI;w.appendChild(xb);return w}
-ACC.forEach(function(a){
+function buildFollow(k){
+var cfg=FOLLOW[k]||FOLLOW.battles,fw=el("div","follow");
+fw.appendChild(el("h3",null,"Sigue estas cuentas en X"));
+fw.appendChild(el("p",null,cfg.p));
+var fg=el("div","fg");
+cfg.a.forEach(function(a){
 var l=el("a","fa");l.href="https://x.com/intent/follow?screen_name="+a.u;l.target="_blank";l.rel="noopener";
 l.setAttribute("aria-label","Seguir a "+a.n+" ("+a.h+") en X");
 l.appendChild(avatar(a));
 var tx=el("span","ft");tx.appendChild(el("b",null,a.n));tx.appendChild(el("small",null,a.h));l.appendChild(tx);
 l.appendChild(el("span","go2","Seguir"));fg.appendChild(l)});
-fw.appendChild(fg);
+fw.appendChild(fg);return fw}
 function upd(){all.forEach(function(q){if(!q.cond)return;var d=f.querySelector('.q[data-id="'+q.id+'"]'),on=val({id:q.cond[0],k:"radio"})===q.cond[1];d.classList.toggle("off",!on);if(!on){var x=f.elements[q.id];if(x)x.value=""}})}
 f.addEventListener("change",upd);
-function mount(sel){build();panels[last].insertBefore(fw,panels[last].querySelector(".qs"));if(sel){var r=f.querySelector('input[name="ev"]');Array.prototype.forEach.call(f.querySelectorAll('input[name="ev"]'),function(x){if(x.value===sel)x.checked=true})}render(0)}
+
+var G='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+var authBox=el("div","auth");authBox.id="auth";
+authBox.innerHTML='<h3>Inicia sesión para enviar</h3><p>Necesitas una cuenta con correo verificado.</p>'
++'<div class="auth-out"><button type="button" class="ab g" id="agoogle">'+G+'Continuar con Google</button>'
++'<div class="auth-sep">o con tu correo</div>'
++'<div class="auth-grid"><input type="email" id="aem" form="x-auth" placeholder="Correo electrónico" autocomplete="email" aria-label="Correo electrónico"><input type="password" id="apw" form="x-auth" placeholder="Contraseña (mínimo 6)" autocomplete="current-password" aria-label="Contraseña"></div>'
++'<div class="auth-grid"><button type="button" class="ab pri" id="ain">Iniciar sesión</button><button type="button" class="ab" id="aup">Crear cuenta</button></div>'
++'<button type="button" class="auth-lnk" id="afor">Olvidé mi contraseña</button></div>'
++'<div class="auth-in" hidden><span>Sesión iniciada como <b id="aemail"></b></span><div class="acts"><button type="button" class="ab" id="ares" hidden>Reenviar correo</button><button type="button" class="ab" id="aref" hidden>Ya verifiqué mi correo</button><button type="button" class="ab" id="aout">Cerrar sesión</button></div></div>'
++'<div class="auth-msg" id="amsg" role="status" aria-live="polite"></div>';
+var aq=function(i){return authBox.querySelector("#"+i)},amsg=aq("amsg");
+function say(m,c){amsg.textContent=m||"";amsg.className="auth-msg"+(c?" "+c:"")}
+function AU(){return window.LMCAUTH}
+function aerr(x){var c=x&&x.code||"";var M={"auth/invalid-email":"El correo no es válido.","auth/missing-password":"Escribe tu contraseña.","auth/weak-password":"La contraseña debe tener al menos 6 caracteres.","auth/email-already-in-use":"Ese correo ya tiene cuenta. Usa Iniciar sesión.","auth/invalid-credential":"Correo o contraseña incorrectos.","auth/wrong-password":"Correo o contraseña incorrectos.","auth/user-not-found":"Correo o contraseña incorrectos.","auth/too-many-requests":"Demasiados intentos. Espera un momento e inténtalo de nuevo.","auth/popup-closed-by-user":"Cerraste la ventana de inicio de sesión.","auth/cancelled-popup-request":"","auth/popup-blocked":"Tu navegador bloqueó la ventana emergente. Permítela e inténtalo de nuevo.","auth/network-request-failed":"Sin conexión. Revisa tu internet.","auth/unauthorized-domain":"Este dominio no está autorizado en Firebase."};return M[c]!=null?M[c]:"No se pudo completar. Inténtalo de nuevo."}
+function ready(){var A=AU();if(!A||!A.configured){say("El inicio de sesión aún no está configurado. Avisa al administrador.","bad");return null}if(A.failed){say("No se pudo cargar el servicio de sesión. Recarga la página.","bad");return null}if(!A.ready){say("Cargando el servicio de sesión, inténtalo en un momento.");return null}return A}
+function run(btn,fn){var A=ready();if(!A)return;var all2=authBox.querySelectorAll(".ab");all2.forEach(function(b){b.disabled=true});say("");fn(A).catch(function(x){say(aerr(x),"bad")}).then(function(){all2.forEach(function(b){b.disabled=false})})}
+function renderAuth(){var A=AU(),u=A&&A.user&&A.user(),out=authBox.querySelector(".auth-out"),inn=authBox.querySelector(".auth-in");
+if(u){out.hidden=true;inn.hidden=false;aq("aemail").textContent=u.email||"tu cuenta";var v=u.emailVerified;aq("ares").hidden=v;aq("aref").hidden=v;
+if(v){say("Cuenta verificada. Ya puedes enviar.","ok")}else{say("Te enviamos un correo de verificación. Ábrelo, confirma tu cuenta y pulsa «Ya verifiqué mi correo».")}}
+else{out.hidden=false;inn.hidden=true;if(A&&!A.configured)say("El inicio de sesión aún no está configurado. Avisa al administrador.","bad");else say("")}}
+aq("agoogle").addEventListener("click",function(){run(this,function(A){return A.google()})});
+aq("ain").addEventListener("click",function(){run(this,function(A){return A.signIn(aq("aem").value.trim(),aq("apw").value)})});
+aq("aup").addEventListener("click",function(){run(this,function(A){return A.signUp(aq("aem").value.trim(),aq("apw").value).then(function(){say("Cuenta creada. Revisa tu correo para verificarla.","ok")})})});
+aq("afor").addEventListener("click",function(){var m=aq("aem").value.trim();if(!m){say("Escribe tu correo arriba y vuelve a pulsar.","bad");return}run(this,function(A){return A.reset(m).then(function(){say("Te enviamos un correo para restablecer tu contraseña.","ok")})})});
+aq("ares").addEventListener("click",function(){run(this,function(A){return A.resend().then(function(){say("Correo reenviado. Revisa también tu carpeta de spam.","ok")})})});
+aq("aref").addEventListener("click",function(){run(this,function(A){return A.refresh().then(function(){var u=A.user();if(!(u&&u.emailVerified))say("Aún no aparece verificado. Confirma el correo y vuelve a intentarlo.","bad")})})});
+aq("aout").addEventListener("click",function(){run(this,function(A){return A.out()})});
+authBox.addEventListener("keydown",function(e){if(e.key==="Enter"&&(e.target.id==="aem"||e.target.id==="apw")){e.preventDefault();aq("ain").click()}});
+document.addEventListener("lmcauth",renderAuth);
+renderAuth();
+
+function mount(sel){build();panels[last].insertBefore(buildFollow(curEv),panels[last].querySelector(".qs"));panels[last].appendChild(authBox);if(sel){var r=f.querySelector('input[name="ev"]');Array.prototype.forEach.call(f.querySelectorAll('input[name="ev"]'),function(x){if(x.value===sel)x.checked=true})}render(0)}
 mount();
-f.addEventListener("change",function(e){if(e.target.name!=="ev")return;var v=e.target.value,ev=EVS.filter(function(x){return x.v===v})[0],h1=document.querySelector(".hero h1"),sm=document.querySelector(".hero small"),n=v.split(" · ");h1.textContent=n[0];sm.textContent=n[1]||"";if(ev&&ev.k!==curEv){curEv=ev.k;S=[EVSTEP].concat(EVENTS[curEv]);mount(v)}});
+f.addEventListener("change",function(e){if(e.target.name!=="ev")return;var v=e.target.value,ev=EVS.filter(function(x){return x.v===v})[0],h1=document.querySelector(".hero h1"),sm=document.querySelector(".hero small"),n=v.split(" · ");h1.textContent=n[0];sm.textContent=n[1]||"";var H=document.documentElement,hp=document.querySelector(".hero p"),isSA=!!ev&&ev.k==="armadura";hp.textContent=(ev&&ev.p)||"";if(ev&&ev.k!==curEv){var vl=document.getElementById("veil");vl.classList.remove("go");void vl.offsetWidth;vl.classList.add("go");[".hero-tag",".hero small",".hero h1",".hero p",".hero-host"].forEach(function(q,i){var x=document.querySelector(q);if(!x)return;x.classList.remove("swap");void x.offsetWidth;x.style.setProperty("--si",i);x.classList.add("swap")})}
+H.classList.toggle("sa",isSA);var LG=ev&&LOGOS[ev.k];h1.classList.toggle("has-logo",!!LG);if(LG)sm.textContent="";if(LG){h1.textContent="";var hl=el("img","hlogo");hl.src=LG;hl.onerror=function(){this.onerror=null;this.src="https://lmcstudios.art"+LG};hl.alt=n[0];hl.width=1200;hl.height=700;var ha=el("a","hlink");ha.href=LINKS[ev.k];ha.target="_blank";ha.rel="noopener";ha.setAttribute("aria-label","Ver el proyecto "+n[0]);ha.appendChild(hl);h1.appendChild(ha)}
+if(ev&&ev.k!==curEv){curEv=ev.k;S=[EVSTEP].concat(EVENTS[curEv]);mount(v);panels[0].classList.add("evswap")}});
 addEventListener("click",function(e){if(RM)return;var t=e.target.closest&&e.target.closest(".btn,.sec,.opt");if(!t)return;
 var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,p=document.createElement("span");p.className="rp";
 p.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";t.appendChild(p);setTimeout(function(){p.remove()},700)},true);
 f.addEventListener("submit",function(e){
 e.preventDefault();er.hidden=true;
 for(var i=0;i<=last;i++){if(!check(i)){if(i!==cur){cur=i;render(-1)}check(i);return}}
-var evn=val(all[0]).split(" · ")[0],lines=[];
-all.forEach(function(q){if(q.cond&&val({id:q.cond[0],k:"radio"})!==q.cond[1])return;if(!q.p&&q.id!=="ev")lines.push("**"+q.l+"**\n"+((val(q)||"(sin respuesta)").slice(0,500)))});
-var data={nombre:val(all[1]),correo:"inscripciones@lmcstudios.art",asunto:"Inscripción "+evn,mensaje:"Evento: "+evn+"\n\n"+lines.join("\n\n"),presupuesto:"-",plataforma:"Discord",usuario:val(all[2]),_honey:hi.value};
+if(hi.value)return;
+var evn=val(all[0]).split(" · ")[0],lines=[],rmap={};
+all.forEach(function(q){if(q.cond&&val({id:q.cond[0],k:"radio"})!==q.cond[1])return;if(!q.p&&q.id!=="ev"){var a=(val(q)||"(sin respuesta)").slice(0,q.k==="links"?900:500);rmap[q.id]=a;lines.push("**"+q.l+"**\n"+a)}});
+function showE(m){er.textContent=m;er.hidden=false}
+var A=window.LMCAUTH,U=A&&A.user&&A.user();
+if(!A||!A.configured){showE("El inicio de sesión aún no está configurado. Avisa al administrador.");return}
+if(!U){showE("Inicia sesión para poder enviar tu inscripción.");authBox.scrollIntoView({behavior:"smooth",block:"center"});return}
+if(!U.emailVerified){showE("Verifica tu correo para poder enviar tu inscripción.");authBox.scrollIntoView({behavior:"smooth",block:"center"});return}
+var mensaje="Evento: "+evn+"\n\n"+lines.join("\n\n");
+var rec={uid:U.uid,email:U.email||"",ev:curEv,evn:evn,nom:val(all[1]).slice(0,100),dc:val(all[2]).slice(0,100),resp:mensaje.slice(0,12000),r:rmap};
+var data={nombre:val(all[1]),correo:"inscripciones@lmcstudios.art",asunto:"Inscripción "+evn,mensaje:mensaje+"\n\n**Cuenta**\n"+(U.email||U.uid),presupuesto:"-",plataforma:"Discord",usuario:val(all[2]),_honey:hi.value};
 nx.disabled=true;nx.classList.add("loading");nxt.textContent="Enviando";
-var ac=new AbortController(),to=setTimeout(function(){ac.abort()},20000);
-fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),signal:ac.signal})
-.then(function(r){clearTimeout(to);if(!r.ok)throw new Error("HTTP "+r.status);return r})
-.then(function(){document.getElementById("flow").style.display="none";document.getElementById("okp").style.display="block";hd.style.setProperty("--p","100%");pop();document.querySelector(".panel").scrollIntoView({behavior:"smooth",block:"center"})})
-.catch(function(x){console.error("Error de envío:",x&&x.message||x);er.hidden=false})
+A.save(U.uid+"_"+curEv,rec)
+.then(function(){
+try{fetch(WORKER,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data),keepalive:true}).catch(function(){})}catch(_){}
+document.getElementById("flow").style.display="none";document.getElementById("okp").style.display="block";hd.style.setProperty("--p","100%");pop();document.querySelector(".panel").scrollIntoView({behavior:"smooth",block:"center"})})
+.catch(function(x){console.error("Error de envío:",x&&x.code||x&&x.message||x);showE(x&&x.code==="permission-denied"?"No se pudo enviar: ya enviaste tu inscripción a este evento o tu cuenta no está verificada.":"Ocurrió un error al enviar. Inténtalo de nuevo.")})
 .then(function(){nx.disabled=false;nx.classList.remove("loading");render(0)})});
 })();</script>
 <script>(function(){
@@ -458,5 +673,34 @@ t.style.setProperty("--my",((e.clientY-r.top-r.height/2)*.22).toFixed(1)+"px");
 cur=t});
 document.addEventListener("pointerleave",function(){reset(cur);cur=null});
 })();</script>
+
+<script type="module">
+/* ====== CONFIGURACIÓN DE FIREBASE ======
+   Firebase Console > Configuración del proyecto > Tus apps > Web (</>) > firebaseConfig.
+   Pega aquí tus valores. En Authentication activa "Google" y "Correo/contraseña",
+   y agrega lmcstudios.art en "Dominios autorizados". */
+const FB={apiKey:"",authDomain:"",projectId:"",appId:""};
+/* ======================================= */
+const A={configured:!!(FB.apiKey&&FB.projectId),ready:false,failed:false,user:function(){return null}};
+window.LMCAUTH=A;
+const ping=function(){document.dispatchEvent(new CustomEvent("lmcauth"))};
+if(A.configured){try{
+const B="https://www.gstatic.com/firebasejs/10.14.1/";
+const m=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
+const ap=m[0],au=m[1],fs=m[2];
+const app=ap.initializeApp(FB),auth=au.getAuth(app),db=fs.getFirestore(app);auth.languageCode="es";
+A.user=function(){return auth.currentUser};
+A.google=function(){return au.signInWithPopup(auth,new au.GoogleAuthProvider())};
+A.signIn=function(e,p){return au.signInWithEmailAndPassword(auth,e,p)};
+A.signUp=function(e,p){return au.createUserWithEmailAndPassword(auth,e,p).then(function(c){return au.sendEmailVerification(c.user)})};
+A.reset=function(e){return au.sendPasswordResetEmail(auth,e)};
+A.resend=function(){return au.sendEmailVerification(auth.currentUser)};
+A.refresh=function(){return auth.currentUser.reload().then(function(){return auth.currentUser.getIdToken(true)}).then(ping)};
+A.out=function(){return au.signOut(auth)};
+A.save=function(id,rec){return auth.currentUser.getIdToken(true).then(function(){rec.t=fs.serverTimestamp();return fs.setDoc(fs.doc(db,"inscripciones",id),rec)})};
+au.onAuthStateChanged(auth,function(){A.ready=true;ping()});
+}catch(e){console.error("Firebase:",e);A.failed=true;ping()}}
+else ping();
+</script>
 </body>
 </html>
