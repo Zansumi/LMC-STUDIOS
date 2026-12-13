@@ -1310,3 +1310,6 @@ body{letter-spacing:-.003em}
   .nav ul.sub{display:none!important}
   .nav-end{margin-left:auto}
 }
+
+.xv-stage .consent-ph{position:relative;inset:auto;min-height:220px;border:1px solid var(--line);border-radius:14px}
+.consent-ph a{color:var(--muted);text-decoration:underline;font-size:.85rem}

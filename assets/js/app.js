@@ -49,6 +49,11 @@ function twitchEmbed(clip, title){
   if (CONSENT.get() === 'all') return `<iframe src="https://clips.twitch.tv/embed?clip=${encodeURIComponent(clip)}&parent=${encodeURIComponent(location.hostname || 'localhost')}&autoplay=false" title="${title}" loading="lazy" allowfullscreen></iframe>`;
   return `<div class="consent-ph" data-clip="${encodeURIComponent(clip)}" data-title="${title}"><p>Este clip de Twitch está bloqueado hasta que aceptes el contenido de terceros.</p><button type="button" class="btn" data-consent="all">Aceptar y ver</button><a href="https://clips.twitch.tv/${encodeURIComponent(clip)}" target="_blank" rel="noopener">Abrir en Twitch</a></div>`;
 }
+function ytEmbed(id, title, start){
+  const st = start ? +start : 0, open = 'https://www.youtube.com/watch?v=' + encodeURIComponent(id) + (st ? '&t=' + st + 's' : '');
+  if (CONSENT.get() === 'all') return `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}${st ? '?start=' + st : ''}" title="${title}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  return `<div class="consent-ph" data-yt="${encodeURIComponent(id)}" data-start="${st || ''}" data-title="${title}"><p>Este video de YouTube está bloqueado hasta que aceptes el contenido de terceros.</p><button type="button" class="btn" data-consent="all">Aceptar y ver</button><a href="${open}" target="_blank" rel="noopener">Abrir en YouTube</a></div>`;
+}
 (function(){
   const bar = document.getElementById('lmc-consent-bar');
   const show = () => bar.classList.add('show'), hide = () => bar.classList.remove('show');
@@ -63,6 +68,11 @@ function twitchEmbed(clip, title){
     adsRoute();
     if (CONSENT.get() === 'all') {
       loadTwitter(() => window.twttr && twttr.widgets && twttr.widgets.load());
+      document.querySelectorAll('.consent-ph[data-yt]').forEach(ph => {
+        const t = document.createElement('template'); t.innerHTML = ytEmbed(decodeURIComponent(ph.dataset.yt), ph.dataset.title, ph.dataset.start);
+        ph.replaceWith(t.content);
+      });
+      document.querySelectorAll('.xv').forEach(f => { const b = f.querySelector('.xv-tab[aria-pressed="true"]'); xvShow(f, b ? +b.dataset.i : 0); });
       document.querySelectorAll('.consent-ph[data-clip]').forEach(ph => {
         const f = document.createElement('iframe');
         f.src = 'https://clips.twitch.tv/embed?clip=' + ph.dataset.clip + '&parent=' + encodeURIComponent(location.hostname || 'localhost') + '&autoplay=false';
@@ -104,30 +114,30 @@ const projects = [
 
   {name:'LMC Battles', cat:'Eventos', img:'lmc-battles-v2.png', flyer:'buildbate2.png', date:'2026-12-18', dateLabel:'18 dic 2026', dateNote:'Lanzamiento',
    desc:'Batalla de construcción, nuestro 2.º evento oficial. Sale el 18 de diciembre: llena el formulario y participa.',
-   credit:'LMC Studios ™ y relamlol', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Próximo evento · 18 de diciembre',
+   credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Próximo evento · 18 de diciembre',
    details:{
      stats:[{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'}],
      long:['LMC Battles, nuestra batalla de construcción y segundo evento oficial del estudio, sale el 18 de diciembre de 2026.','Para participar llena el formulario de inscripción en lmcstudios.art/inscripcion.'],
      points:["Anunciado originalmente para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado: mapa de construcción y plugin de la modalidad.", "Relanzamiento confirmado para el 18 de diciembre de 2026, con inscripciones abiertas en el formulario."],
      links:[{label:'Inscribirme', url:'/inscripcion/', icon:'fa-solid fa-pen-to-square'}],
      gallery:[{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial · 18 de diciembre'}],
-     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · setup"}, {"name": "relamlol", "role": "Visuales"}]}},
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · setup"}, {"name": "RelamLOL", "role": "Encargado de la parte visual del evento"}]}},
 
   {name:'Sin Armadura', slug:'siarmadura', cat:'Entrevistas', img:'sinarmadura.png', date:'2026-12-12', dateLabel:'Inscripciones abiertas', dateNote:'Estado',
    desc:'Entrevistas en Minecraft con TheAndreusPR: una conversación honesta sobre la vida de la comunidad y de los creadores de contenido, dentro y fuera de cámara.',
-   credit:'TheAndreusPR y LMC Studios ™', status:'En curso',
+   credit:'LMC Studios ™', status:'En curso',
    cta:{label:'Inscribir', url:'https://lmcstudios.art/inscripcion/', icon:'fa-solid fa-pen-to-square'},
    details:{
      stats:[{icon:'fa-solid fa-microphone-lines', value:'Entrevistas', label:'Formato'},{icon:'fa-solid fa-cube', value:'Minecraft', label:'Plataforma'}],
      long:['Sin Armadura es la sección de entrevistas de LMC Studios, creada y conducida por TheAndreusPR (Andreus). En cada episodio se sienta frente al micrófono, dentro de Minecraft, con una persona de la comunidad o de la creación de contenido.',
        'Aquí no se habla solo de contenido: la conversación va sobre la vida personal de cada invitado y sobre cómo es dentro y fuera de la creación de contenido. Sin armadura, sin personaje: la persona detrás del nombre.'],
-     points:["Nace como una sección de entrevistas creada por TheAndreusPR para LMC Studios, con la idea de conocer a la comunidad y a los creadores de contenido más allá de lo que muestran en sus videos.", "Las conversaciones giran en torno a la vida personal de cada invitado y a cómo es dentro y fuera de la creación de contenido.", "Las entrevistas se graban dentro de Minecraft, con una identidad visual propia: logo, flyer y ambientación creados por el estudio.", "Se publica el episodio piloto en YouTube para presentar el formato.", "El proyecto se anuncia y se actualiza en X desde la cuenta de Andreus, y ya cuenta con un episodio subido a YouTube.", "Sigue en curso: las inscripciones están abiertas para quienes quieran ser entrevistados."],
+     points:["Nace como una sección de entrevistas creada por TheAndreusPR para LMC Studios, con la idea de conocer a la comunidad y a los creadores de contenido más allá de lo que muestran en sus videos.", "Las conversaciones giran en torno a la vida personal de cada invitado y a cómo es dentro y fuera de la creación de contenido.", "Las entrevistas se graban dentro de Minecraft, con una identidad visual propia: logo, flyer y ambientación creados por el estudio.", "Se publica el episodio piloto en YouTube, con Raulcasual_07 como primer entrevistado, para presentar el formato.", "El proyecto se anuncia y se actualiza en X desde la cuenta de Andreus, y ya cuenta con el episodio 1 en YouTube, con An7hu como entrevistado.", "Sigue en curso: las inscripciones están abiertas para quienes quieran ser entrevistados."],
      xtitle:'Publicaciones en X',
      xvideos:[{label:'Publicación 1', url:'https://x.com/Andreuspf/status/2130717533959250243'},{label:'Publicación 2', url:'https://x.com/Andreuspf/status/2131934875548623010'}],
-     youtube:[{id:'h00YUQah2cA', start:78, caption:'Episodio piloto'},{id:'T_OMaSd1LM8', caption:'Episodio subido'}],
-     links:[{label:'Episodio piloto', url:'https://www.youtube.com/watch?v=h00YUQah2cA&t=78s', icon:'fa-brands fa-youtube'},{label:'Episodio subido', url:'https://www.youtube.com/watch?v=T_OMaSd1LM8', icon:'fa-brands fa-youtube'}],
+     youtube:[{id:'h00YUQah2cA', start:78, caption:'Episodio piloto · Raulcasual_07'},{id:'T_OMaSd1LM8', caption:'Episodio 1 · An7hu'}],
+     links:[{label:'Episodio piloto', url:'https://www.youtube.com/watch?v=h00YUQah2cA&t=78s', icon:'fa-brands fa-youtube'},{label:'Episodio 1', url:'https://www.youtube.com/watch?v=T_OMaSd1LM8', icon:'fa-brands fa-youtube'}],
      gallery:[{src:'assets/avatars/sinarmadura-flyer.png', caption:'Flyer oficial · con TheAndreusPR'},{src:'assets/avatars/sinarmadura-logo.png', caption:'Logo de Sin Armadura · LMC Studios ™'}],
-     team:[{"name": "TheAndreusPR", "role": "Creación y conducción de las entrevistas"}, {"name": "LMC Studios ™", "role": "Producción, identidad visual y promoción"}]}},
+     team:[{"name": "TheAndreusPR", "role": "Creación y conducción de las entrevistas"}, {"name": "LMC Studios ™", "role": "Producción, identidad visual y promoción"}, {"name": "Raulcasual_07", "role": "Entrevistado · Episodio piloto"}, {"name": "An7hu", "role": "Entrevistado · Episodio 1"}]}},
 
   {name:'ZanFirxz', cat:'Servidores y networks', img:'zanfrixz.png', date:'2024-04-20', dateLabel:'20 abr 2024', dateNote:'Apertura',
    desc:'Network con skywars, bedwars, survival, pvp y más. Hecha bajo Team LMC.',
@@ -402,6 +412,8 @@ const PEOPLE = {
   'makipow':{src:'assets/7TVSJAlh_400x400.jpg', url:'https://x.com/Makipow03'},
   'oshawott0m':{src:'assets/osha.png', url:'https://www.youtube.com/channel/UC4huuB0xXvwjcyXt_ZSNj-g'},
   'raulcasual_07':{src:'assets/raul.png', url:'https://x.com/Raulcasual7'},
+  'an7hu':{src:A+'an7hu.jpg', url:'https://x.com/An7huCYT'},
+  'relamlol':{src:A+'relamlol.png', url:'https://zansumi.github.io/RelamLOL/'},
   'juliokingdom':{src:'assets/julio.png', url:'https://www.twitch.tv/juliokingdom21'},
   'elmarcoplays':{src:'assets/elmarcoplays.png', url:'https://www.twitch.tv/elmarcoplays'},
   'emcant':{src:'assets/emcant.png', url:'https://www.twitch.tv/emcant'},
@@ -421,7 +433,9 @@ function xvHTML(list, title){
 function xvShow(fig, i){
   const it = JSON.parse(fig.dataset.list)[i], st = fig.querySelector('.xv-stage');
   fig.querySelectorAll('.xv-tab').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
-  st.innerHTML = `<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><a href="${esc(xurl(it.u))}">Ver video en X</a></blockquote>`;
+  st.innerHTML = CONSENT.get() === 'all'
+    ? `<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><a href="${esc(xurl(it.u))}">Ver publicación en X</a></blockquote>`
+    : `<div class="consent-ph"><p>Esta publicación de X está bloqueada hasta que aceptes el contenido de terceros.</p><button type="button" class="btn" data-consent="all">Aceptar y ver</button><a href="${esc(it.u)}" target="_blank" rel="noopener">Abrir en X</a></div>`;
   const o = fig.querySelector('.xv-open'); o.href = it.u; o.innerHTML = 'Abrir en X <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>';
   loadTwitter(() => window.twttr && twttr.widgets && twttr.widgets.load(st));
 }
@@ -462,7 +476,7 @@ function renderProject(p){
   const clips = [
     ...(d.videos || []).map(v => typeof v === 'string' ? {src:v} : v).map(v => ({inner:`<video controls preload="metadata" playsinline src="${encodeURI(fsrc(v.src))}"></video>`, c:v.caption})),
     ...(d.twitch ? [{inner:twitchEmbed(d.twitch.clip, 'Clip de ' + esc(p.name)), c:d.twitch.caption}] : []),
-    ...(d.youtube || []).map(y => ({inner:`<iframe src="https://www.youtube-nocookie.com/embed/${esc(y.id)}${y.start ? '?start=' + (+y.start) : ''}" title="${esc(y.caption || 'Video de ' + p.name)}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>`, c:y.caption})),
+    ...(d.youtube || []).map(y => ({inner:ytEmbed(y.id, esc(y.caption || 'Video de ' + p.name), y.start), c:y.caption})),
     ...(d.video ? [{inner:`<iframe src="https://www.youtube-nocookie.com/embed/${esc(d.video)}" title="Video de ${esc(p.name)}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}] : [])
   ];
   const clipFig = (it, cls) => `<figure class="${cls}">${box(it.inner)}${cap(it.c)}</figure>`;

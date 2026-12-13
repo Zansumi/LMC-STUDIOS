@@ -195,7 +195,7 @@ html.locked .rise{animation-play-state:paused}
 #gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(9,9,10,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .7s var(--ease),visibility .7s}
 #gate.out{opacity:0;visibility:hidden}
 .gate-btn{display:flex;flex-direction:column;align-items:center;gap:26px;padding:32px;background:none;border:0;color:inherit;font:inherit;text-align:center;cursor:pointer;border-radius:28px}
-.gate-logo{width:clamp(130px,28vw,200px);aspect-ratio:1;object-fit:contain;padding:12%;background:#0b0b0d;border:1px solid var(--line2);border-radius:28%;box-shadow:0 20px 60px -10px var(--glow);animation:logoIn 1s cubic-bezier(.2,.9,.25,1.15) both,gatePulse 2.4s ease-out 1s infinite;transition:transform .7s var(--ease)}
+.gate-logo{width:clamp(130px,28vw,200px);aspect-ratio:1;object-fit:contain;padding:clamp(16px,4vw,26px);background:#0b0b0d;border:1px solid var(--line2);border-radius:28%;box-shadow:0 20px 60px -10px var(--glow);animation:logoIn 1s cubic-bezier(.2,.9,.25,1.15) both,gatePulse 2.4s ease-out 1s infinite;transition:transform .7s var(--ease)}
 .gate-btn:focus{outline:none}
 .gate-btn:hover .gate-logo{transform:scale(1.06) rotate(-3deg)}
 #gate.out .gate-logo{transform:scale(1.7)}
@@ -346,7 +346,7 @@ html.sa .auth input[type=email],html.sa .auth input[type=password]{background:#0
 html.sa .ab.pri{background:#fff;border-color:#fff;color:#000}
 html.sa .ab:hover{border-color:#fff}
 html.sa .auth-msg.bad{color:#ff7a7a}
-#authDlg{border:1px solid var(--line);border-radius:16px;padding:0;background:var(--bg);color:var(--text);width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#authDlg{margin:auto;border:1px solid var(--line);border-radius:16px;padding:0;background:var(--bg);color:var(--text);width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 #authDlg::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(3px)}
 #authDlg .auth{border:0;border-radius:0;margin:0;padding:26px 24px 22px}
 .adx{position:absolute;top:10px;right:14px;background:none;border:0;color:var(--muted);font-size:1.7rem;line-height:1;cursor:pointer}
@@ -402,14 +402,14 @@ html.sa .opt .wm small{color:var(--muted)}
 <div id="veil" aria-hidden="true"></div>
 <div id="gate" role="dialog" aria-modal="true" aria-label="Entrar al formulario">
 <button class="gate-btn" id="gateBtn" type="button">
-<img class="gate-logo" src="/assets/avatars/lmcstudios.png" onerror="this.onerror=null;this.src='https://lmcstudios.art/assets/avatars/lmcstudios.png'" alt="LMC Studios ™" width="200" height="200">
+<img class="gate-logo" src="/assets/avatars/lmcstudios-gato.png" onerror="this.onerror=null;this.src='/assets/avatars/lmcstudios.png'" alt="LMC Studios ™" width="200" height="200">
 <span class="gate-title">Haz clic para llenar el <b>formulario</b></span>
 </button>
 </div>
 <div class="topbar" id="topbar">Orgullosos partners de <a class="tb-logo" href="https://www.minemu.net/" target="_blank" rel="noopener"><img src="/assets/color%20degradado.png" onerror="this.onerror=null;this.src='https://lmcstudios.art/assets/color%20degradado.png'" alt="" aria-hidden="true"><span>Minemu Hosting</span></a></div>
 
 <header class="nav" id="hd">
-<a class="brand" href="https://lmcstudios.art/" aria-label="LMC Studios ™"><img src="/assets/logo-lmc-studios.png" onerror="this.onerror=null;this.src='/assets/logolmc.png'" alt="LMC Studios ™ · Minecraft Events Studio" width="1921" height="354"></a>
+<a class="brand" href="https://lmcstudios.art/" aria-label="LMC Studios ™"><img src="/assets/logo-lmc-studios.png" onerror="this.onerror=null;this.src='/assets/logolmc.png'" alt="LMC Studios ™ · Minecraft Events Studio" width="2557" height="760"></a>
 </header>
 
 <section class="hero">
@@ -573,7 +573,7 @@ nx.addEventListener("click",function(){if(cur<last)go(1)});
 bk.addEventListener("click",function(){go(-1)});
 f.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"&&(e.target.type==="text"||e.target.type==="number")){e.preventDefault();if(cur<last)go(1)}});
 var XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
-var LMC={u:"lmcstudi0s",n:"LMC Studios ™",h:"@lmcstudi0s",img:["/assets/avatars/lmcstudios.png","/assets/lmcstudios.png"],logo:1};
+var LMC={u:"lmcstudi0s",n:"LMC Studios ™",h:"@lmcstudi0s",img:["/assets/avatars/lmcstudios-gato.png","/assets/avatars/lmcstudios.png","/assets/lmcstudios.png"],logo:1};
 var MINEMU={u:"MinemuNetwork",n:"Minemu Network",h:"@MinemuNetwork",img:["/assets/color%20degradado.png"],logo:1};
 var ANDREUS={u:"Andreuspf",n:"ᴸᴹᶜ | TheAndreusPR",h:"@Andreuspf",ini:"A",img:["/assets/avatars/andreus.png","https://unavatar.io/x/Andreuspf"]};
 var FOLLOW={battles:{a:[LMC,MINEMU],p:"Síguelas para tener más posibilidades de entrar."},
