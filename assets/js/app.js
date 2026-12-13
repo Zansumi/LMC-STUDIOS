@@ -102,7 +102,7 @@ const projects = [
      gallery:[{src:'assets/nexo.png', caption:'Archivos de pruebas'}],
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · producción y promoción"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
 
-  {name:'LMC Battles', cat:'Eventos', img:'buildbate.png', flyer:'buildbate2.png', date:'2026-12-18', dateLabel:'18 dic 2026', dateNote:'Lanzamiento',
+  {name:'LMC Battles', cat:'Eventos', img:'lmc-battles-v2.png', flyer:'buildbate2.png', date:'2026-12-18', dateLabel:'18 dic 2026', dateNote:'Lanzamiento',
    desc:'Batalla de construcción, nuestro 2.º evento oficial. Sale el 18 de diciembre: llena el formulario y participa.',
    credit:'LMC Studios ™ y relamlol', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Próximo evento · 18 de diciembre',
    details:{
@@ -112,6 +112,22 @@ const projects = [
      links:[{label:'Inscribirme', url:'/inscripcion/', icon:'fa-solid fa-pen-to-square'}],
      gallery:[{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial · 18 de diciembre'}],
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · setup"}, {"name": "relamlol", "role": "Visuales"}]}},
+
+  {name:'Sin Armadura', slug:'siarmadura', cat:'Entrevistas', img:'sinarmadura.png', date:'2026-12-12', dateLabel:'Inscripciones abiertas', dateNote:'Estado',
+   desc:'Entrevistas en Minecraft con TheAndreusPR: una conversación honesta sobre la vida de la comunidad y de los creadores de contenido, dentro y fuera de cámara.',
+   credit:'TheAndreusPR y LMC Studios ™', status:'En curso',
+   cta:{label:'Inscribir', url:'https://lmcstudios.art/inscripcion/', icon:'fa-solid fa-pen-to-square'},
+   details:{
+     stats:[{icon:'fa-solid fa-microphone-lines', value:'Entrevistas', label:'Formato'},{icon:'fa-solid fa-cube', value:'Minecraft', label:'Plataforma'}],
+     long:['Sin Armadura es la sección de entrevistas de LMC Studios, creada y conducida por TheAndreusPR (Andreus). En cada episodio se sienta frente al micrófono, dentro de Minecraft, con una persona de la comunidad o de la creación de contenido.',
+       'Aquí no se habla solo de contenido: la conversación va sobre la vida personal de cada invitado y sobre cómo es dentro y fuera de la creación de contenido. Sin armadura, sin personaje: la persona detrás del nombre.'],
+     points:["Nace como una sección de entrevistas creada por TheAndreusPR para LMC Studios, con la idea de conocer a la comunidad y a los creadores de contenido más allá de lo que muestran en sus videos.", "Las conversaciones giran en torno a la vida personal de cada invitado y a cómo es dentro y fuera de la creación de contenido.", "Las entrevistas se graban dentro de Minecraft, con una identidad visual propia: logo, flyer y ambientación creados por el estudio.", "Se publica el episodio piloto en YouTube para presentar el formato.", "El proyecto se anuncia y se actualiza en X desde la cuenta de Andreus, y ya cuenta con un episodio subido a YouTube.", "Sigue en curso: las inscripciones están abiertas para quienes quieran ser entrevistados."],
+     xtitle:'Publicaciones en X',
+     xvideos:[{label:'Publicación 1', url:'https://x.com/Andreuspf/status/2130717533959250243'},{label:'Publicación 2', url:'https://x.com/Andreuspf/status/2131934875548623010'}],
+     youtube:[{id:'h00YUQah2cA', start:78, caption:'Episodio piloto'},{id:'T_OMaSd1LM8', caption:'Episodio subido'}],
+     links:[{label:'Episodio piloto', url:'https://www.youtube.com/watch?v=h00YUQah2cA&t=78s', icon:'fa-brands fa-youtube'},{label:'Episodio subido', url:'https://www.youtube.com/watch?v=T_OMaSd1LM8', icon:'fa-brands fa-youtube'}],
+     gallery:[{src:'assets/avatars/sinarmadura-flyer.png', caption:'Flyer oficial · con TheAndreusPR'},{src:'assets/avatars/sinarmadura-logo.png', caption:'Logo de Sin Armadura · LMC Studios ™'}],
+     team:[{"name": "TheAndreusPR", "role": "Creación y conducción de las entrevistas"}, {"name": "LMC Studios ™", "role": "Producción, identidad visual y promoción"}]}},
 
   {name:'ZanFirxz', cat:'Servidores y networks', img:'zanfrixz.png', date:'2024-04-20', dateLabel:'20 abr 2024', dateNote:'Apertura',
    desc:'Network con skywars, bedwars, survival, pvp y más. Hecha bajo Team LMC.',
@@ -395,9 +411,9 @@ const PEOPLE = {
 };
 
 const xurl = u => u.replace(/\/video\/\d+.*$/, '').replace('x.com', 'twitter.com');
-function xvHTML(list){
+function xvHTML(list, title){
   return `<figure class="xv" data-list="${esc(JSON.stringify(list.map(l => ({u:l.url, c:l.label || l.caption || ''}))))}">
-    <div class="xv-head"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><b>Vídeos en X</b></div>
+    <div class="xv-head"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><b>${esc(title || 'Vídeos en X')}</b></div>
     ${list.length > 1 ? `<div class="xv-tabs">${list.map((l,k) => `<button type="button" class="xv-tab" data-i="${k}" aria-pressed="${k===0}">${esc(l.label || l.caption || 'Video ' + (k+1))}</button>`).join('')}</div>` : ''}
     <div class="xv-stage"></div>
     <a class="xv-open" target="_blank" rel="noopener"></a></figure>`;
@@ -446,11 +462,12 @@ function renderProject(p){
   const clips = [
     ...(d.videos || []).map(v => typeof v === 'string' ? {src:v} : v).map(v => ({inner:`<video controls preload="metadata" playsinline src="${encodeURI(fsrc(v.src))}"></video>`, c:v.caption})),
     ...(d.twitch ? [{inner:twitchEmbed(d.twitch.clip, 'Clip de ' + esc(p.name)), c:d.twitch.caption}] : []),
+    ...(d.youtube || []).map(y => ({inner:`<iframe src="https://www.youtube-nocookie.com/embed/${esc(y.id)}${y.start ? '?start=' + (+y.start) : ''}" title="${esc(y.caption || 'Video de ' + p.name)}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>`, c:y.caption})),
     ...(d.video ? [{inner:`<iframe src="https://www.youtube-nocookie.com/embed/${esc(d.video)}" title="Video de ${esc(p.name)}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}] : [])
   ];
   const clipFig = (it, cls) => `<figure class="${cls}">${box(it.inner)}${cap(it.c)}</figure>`;
   const shotFig = (g, i, cls) => `<figure class="${cls}"><button class="shot gi-box" type="button" data-i="${i}" aria-label="Ampliar imagen ${i+1}" style="--bg:url('${encodeURI(g.src)}')"><img src="${encodeURI(g.src)}" alt="${esc(g.caption || 'Captura de ' + p.name)}" loading="lazy"></button>${cap(g.caption)}</figure>`;
-  const items = [...(xl.length ? [xvHTML(xl)] : []), ...clips.map(c => clipFig(c, 'gi')), ...shots.map((g, i) => shotFig(g, i, 'gi'))];
+  const items = [...(xl.length ? [xvHTML(xl, d.xtitle)] : []), ...clips.map(c => clipFig(c, 'gi')), ...shots.map((g, i) => shotFig(g, i, 'gi'))];
   const two = items.length > 1;
   const L = two ? items.filter((_, i) => i % 2 === 0) : [], R = two ? items.filter((_, i) => i % 2) : items.slice();
   if (p.soon) { L.length = 0; R.length = 0; }
@@ -469,6 +486,7 @@ function renderProject(p){
          ${p.soon ? items.join('') : ''}<div class="proj-desc">${paras.map(t => `<p>${esc(t)}</p>`).join('')}</div>
          ${d.points && d.points.length ? `<h2 class="dev-h">Historia de desarrollo</h2><ol class="tl">${d.points.map((t,k) => `<li class="tl-i"><div class="tl-c"><span class="tl-n">Etapa ${String(k+1).padStart(2,'0')}</span><p>${esc(t)}</p></div></li>`).join('')}</ol>` : ''}
          <div class="proj-actions">
+           ${p.cta ? `<a class="btn primary" href="${esc(p.cta.url)}"><i class="${p.cta.icon || 'fa-solid fa-pen-to-square'}" aria-hidden="true"></i>${esc(p.cta.label)}</a>` : ''}
            ${p.censored ? '<span class="btn ghost off"><i class="fa-solid fa-lock" aria-hidden="true"></i>???</span>' : !p.url ? '' : `<a class="btn primary" href="${esc(p.url)}" target="_blank" rel="noopener"><i class="${ico}" aria-hidden="true"></i>${lbl}</a>`}
            ${extra}
            <a class="btn ghost" href="/contacto">Quiero algo así</a>

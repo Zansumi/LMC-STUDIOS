@@ -1,0 +1,11 @@
+/* Navegación minimalista (LMC Studios): contenida, alineada a la izquierda y con enlaces discretos. Solo escritorio. */
+@media (min-width:1000px){
+  .nav>.wrap{max-width:1240px;margin-inline:auto;justify-content:flex-start;gap:8px}
+  .nav .brand{margin-right:14px}
+  .nav #menu{margin-right:auto;justify-content:flex-start;gap:0}
+  .nav #menu>li>a{font-size:.9rem;font-weight:600;padding:.45rem .7rem;border:0;background:none;box-shadow:none;border-radius:8px;opacity:.75;transition:opacity .15s,background .15s}
+  .nav #menu>li>a:hover,.nav #menu>li>a.on,.nav #menu>li>a.active,.nav #menu>li>a[aria-current]{opacity:1;background:rgba(255,255,255,.07)}
+  [data-theme="light"] .nav #menu>li>a:hover,[data-theme="light"] .nav #menu>li>a.on,[data-theme="light"] .nav #menu>li>a.active,[data-theme="light"] .nav #menu>li>a[aria-current]{background:rgba(0,0,0,.06)}
+  .nav-end{margin-left:auto;gap:8px}
+  .nav-end .btn.primary{padding:.45rem 1rem;font-size:.85rem;box-shadow:none}
+}
