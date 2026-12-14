@@ -112,7 +112,7 @@ const projects = [
      gallery:[{src:'assets/nexo.png', caption:'Archivos de pruebas'}],
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · producción y promoción"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
 
-  {name:'LMC Battles', cat:'Eventos', img:'lmc-battles-v2.png', flyer:'buildbate2.png', date:'2026-12-18', dateLabel:'Fecha por confirmar', dateNote:'Lanzamiento',
+  {name:'LMC Battles', cat:'Eventos', img:'lmc-battles-v2.png', cardImg:'lmc-battles-anim.mp4', flyer:'buildbate2.png', date:'2026-12-18', dateLabel:'Fecha por confirmar', dateNote:'Lanzamiento',
    desc:'Batalla de construcción, nuestro 2.º evento oficial. Por asuntos ajenos al estudio, la fecha se moverá uno o dos días: espera más información.',
    credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Próximo evento · fecha por confirmar',
    details:{
@@ -121,6 +121,7 @@ const projects = [
      points:["Anunciado originalmente para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado: mapa de construcción y plugin de la modalidad.", "Relanzamiento en diciembre de 2026; la fecha se moverá uno o dos días por asuntos ajenos al estudio, con inscripciones abiertas en el formulario."],
      links:[{label:'Inscribirme', url:'/inscripcion/', icon:'fa-solid fa-pen-to-square'}],
      gallery:[{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial'}],
+     devVisuals:[{src:'assets/avatars/lmc-battles-v2.png', caption:'Banner anterior · hecho por RelamLOL'},{src:'assets/lmc-battles-logo.png', caption:'Logo de LMC Battles · hecho por RelamLOL'}],
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · setup"}, {"name": "RelamLOL", "role": "Encargado de la parte visual del evento"}]}},
 
   {name:'Sin Armadura', slug:'siarmadura', cat:'Entrevistas', img:'sinarmadura.png', date:'2026-12-12', dateLabel:'Inscripciones abiertas', dateNote:'Estado',
@@ -269,7 +270,7 @@ projects.forEach(p => {
   el.className = 'card' + (p.censored ? ' censored' : '') + (p.soon ? ' soon-card' : '');
   el.dataset.cat = p.cat; el.dataset.date = p.date;
   el.innerHTML =
-    `<div class="media${p.blurImg ? ' blur' : ''}" style="--bg:${bgUrl(encodeURI(p.blurImg || A + p.img))}">${mediaTag(encodeURI(p.blurImg || A + p.img), 'Imagen de ' + p.name, true)}</div>
+    `<div class="media${p.blurImg ? ' blur' : ''}" style="--bg:${bgUrl(encodeURI(p.blurImg || A + (p.cardImg || p.img)))}">${mediaTag(encodeURI(p.blurImg || A + (p.cardImg || p.img)), 'Imagen de ' + p.name, true)}</div>
      <div class="body">
        ${p.status ? `<span class="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ${esc(p.status)}</span>` : ''}
        <span class="cat">${esc(p.cat)} <span class="date">· ${esc(p.dateLabel)}</span></span>
@@ -500,7 +501,7 @@ function renderProject(p){
        ${L.length ? `<div class="pm-side">${L.join('')}</div>` : ''}
        <div class="proj-text">
          ${p.soon ? items.join('') : ''}<div class="proj-desc">${paras.map(t => `<p>${esc(t)}</p>`).join('')}</div>
-         ${d.points && d.points.length ? `<h2 class="dev-h">Historia de desarrollo</h2><ol class="tl">${d.points.map((t,k) => `<li class="tl-i"><div class="tl-c"><span class="tl-n">Etapa ${String(k+1).padStart(2,'0')}</span><p>${esc(t)}</p></div></li>`).join('')}</ol>` : ''}
+         ${(d.points && d.points.length) || (d.devVisuals && d.devVisuals.length) ? `<h2 class="dev-h">Historia de desarrollo</h2>${d.points && d.points.length ? `<ol class="tl">${d.points.map((t,k) => `<li class="tl-i"><div class="tl-c"><span class="tl-n">Etapa ${String(k+1).padStart(2,'0')}</span><p>${esc(t)}</p></div></li>`).join('')}</ol>` : ''}${d.devVisuals && d.devVisuals.length ? `<div class="dev-vis"><h3>Recursos visuales</h3><div class="dev-vis-g">${d.devVisuals.map(v => `<figure><div class="dv-box"><img src="${encodeURI(/^https?:|^assets\//.test(v.src) ? v.src : G + v.src)}" alt="${esc(v.caption || 'Recurso visual de ' + p.name)}" loading="lazy"></div>${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}</figure>`).join('')}</div></div>` : ''}` : ''}
          <div class="proj-actions">
            ${p.cta ? `<a class="btn primary" href="${esc(p.cta.url)}"><i class="${p.cta.icon || 'fa-solid fa-pen-to-square'}" aria-hidden="true"></i>${esc(p.cta.label)}</a>` : ''}
            ${p.censored ? '<span class="btn ghost off"><i class="fa-solid fa-lock" aria-hidden="true"></i>???</span>' : !p.url ? '' : `<a class="btn primary" href="${esc(p.url)}" target="_blank" rel="noopener"><i class="${ico}" aria-hidden="true"></i>${lbl}</a>`}

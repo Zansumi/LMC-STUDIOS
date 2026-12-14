@@ -13,12 +13,12 @@ from pathlib import Path
 from urllib.parse import quote
 
 SITE = "https://lmcstudios.art"
-IMG_DEFAULT = "assets/og/banner.png"
+IMG_DEFAULT = "assets/og/sq/inicio.png"
 SUFFIX = " | LMC Studios ™"
 HOME_TITLE = "LMC Studios ™ | Estudio creativo de eventos y experiencias de Minecraft"
 
 # ---- Edita aquí título / descripción de cada sección ----
-# La imagen de cada sección (assets/og/<sección>.png, 1200x630) se genera con: python3 tools/make_og.py
+# La miniatura de cada sección (assets/og/sq/<sección>.png, 512x512) se genera con: python3 tools/make_og_sq.py
 SECTIONS = {
     "servicios": ("Servicios", "De la idea al evento: diseño, desarrollo, producción y promoción de eventos y servidores de Minecraft.", None),
     "proyectos": ("Proyectos", "Eventos, servidores y experiencias de Minecraft en las que ha participado LMC Studios ™, solo o junto a otros equipos.", None),
@@ -51,6 +51,7 @@ def set_meta(doc, *, title, desc, url, image, alt, dims=None):
     sub(r'<meta name="twitter:description" content="[^"]*">', f'<meta name="twitter:description" content="{esc(desc)}">')
     sub(r'<meta name="twitter:image" content="[^"]*">', f'<meta name="twitter:image" content="{image}">')
     sub(r'<meta name="twitter:image:alt" content="[^"]*">', f'<meta name="twitter:image:alt" content="{esc(alt)}">')
+    doc = re.sub(r'<meta name="twitter:card" content="[^"]*">', '<meta name="twitter:card" content="summary">', doc, count=1)  # tarjeta pequeña (miniatura al lado)
     # medidas de la imagen: solo se declaran cuando se conocen (las de las secciones, 1200x630)
     doc = re.sub(r'<meta property="og:image:(?:width|height)" content="[^"]*">\n?', '', doc)
     if dims:
@@ -90,7 +91,7 @@ def main():
 
     for slug, (name, desc, image) in SECTIONS.items():
         write(slug, set_meta(src, title=name + SUFFIX, desc=desc, url=f"{SITE}/{slug}",
-                             image=img_url(image or "assets/og/banner.png") + "?v=1", alt=f"{name} · LMC Studios ™", dims=(1200, 630)))
+                             image=img_url(image or f"assets/og/sq/{slug}.png") + "?v=2", alt=f"{name} · LMC Studios ™", dims=(512, 512)))
 
     # Los proyectos viven en assets/js/app.js (antes estaban en index.html): se leen de donde estén.
     app_js = root / "assets" / "js" / "app.js"

@@ -1307,3 +1307,12 @@ body{letter-spacing:-.003em}
 .legal-doc h3{animation:lmcFade .5s var(--ease) both}
 @keyframes lmcFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.btn:hover,.evt-go:hover,.card:hover,.card:hover .media img{transform:none}.legal-doc h3{animation:none}}
+
+/* Recursos visuales dentro de la historia de desarrollo */
+.dev-vis{margin-top:26px}
+.dev-vis h3{font:700 .78rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--red-soft);margin:0 0 12px}
+.dev-vis-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.dev-vis figure{margin:0}
+.dv-box{aspect-ratio:16/9;display:grid;place-items:center;background:var(--sunk);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.dv-box img{width:100%;height:100%;object-fit:contain;display:block}
+.dev-vis figcaption{margin-top:8px;font-size:.85rem;color:var(--muted)}

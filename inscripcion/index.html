@@ -11,17 +11,18 @@
 <meta property="og:title" content="Inscripción | LMC Studios ™">
 <meta property="og:description" content="Formulario para eventos oficiales de LMC Studios ™.">
 <meta property="og:url" content="https://lmcstudios.art/inscripcion">
-<meta property="og:image" content="https://lmcstudios.art/assets/og/banner.png?v=1">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://lmcstudios.art/assets/og/sq/inscripcion.png?v=2">
+<meta property="og:image:secure_url" content="https://lmcstudios.art/assets/og/sq/inscripcion.png?v=2">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Formulario para eventos oficiales de LMC Studios ™">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Inscripción | LMC Studios ™">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://lmcstudios.art/assets/og/sq/inscripcion.png?v=2">
+<meta name="twitter:image:alt" content="Inscripción | LMC Studios ™">
 <meta name="twitter:site" content="@LMCStudi0s">
 <meta name="twitter:title" content="Inscripción | LMC Studios ™">
 <meta name="twitter:description" content="Formulario para eventos oficiales de LMC Studios ™.">
-<meta name="twitter:image" content="https://lmcstudios.art/assets/og/banner.png?v=1">
-<meta name="twitter:image:alt" content="Formulario para eventos oficiales de LMC Studios ™">
 <title>Inscripción | LMC Studios ™</title>
 <meta name="description" content="Formulario para eventos oficiales de LMC Studios ™.">
 <link rel="icon" href="/assets/avatars/lmcstudios.png">
@@ -628,8 +629,8 @@ function run(btn,fn){var A=ready();if(!A)return;var all2=authBox.querySelectorAl
 function renderAuth(){var A=AU(),u=A&&A.user&&A.user(),out=authBox.querySelector(".auth-out"),inn=authBox.querySelector(".auth-in");
 if(u){out.hidden=true;inn.hidden=false;aq("aemail").textContent=u.email||"tu cuenta";var v=u.emailVerified;aq("ares").hidden=v;aq("aref").hidden=v;
 if(v){say("Cuenta verificada. Ya puedes enviar.","ok")}else{say("Te enviamos un correo de verificación. Ábrelo, confirma tu cuenta y pulsa «Ya verifiqué mi correo».")}}
-else{out.hidden=false;inn.hidden=true;if(A&&!A.configured)say("El inicio de sesión aún no está configurado. Avisa al administrador.","bad");else say("")}}
-aq("agoogle").addEventListener("click",function(){run(this,function(A){return A.google()})});
+else{out.hidden=false;inn.hidden=true;if(A&&!A.configured)say("El inicio de sesión aún no está configurado. Avisa al administrador.","bad");else{var K=window.LMCAuthKit,w=K?K.warning():"";say(w,w?"bad":"")}}}
+aq("agoogle").addEventListener("click",function(){run(this,function(A){return A.google().catch(function(x){var K=window.LMCAuthKit,m=K?K.googleMsg(x):null;if(m===null)throw x;if(m)say(m,"bad")})})});
 aq("ain").addEventListener("click",function(){run(this,function(A){return A.signIn(aq("aem").value.trim(),aq("apw").value)})});
 aq("aup").addEventListener("click",function(){run(this,function(A){return A.signUp(aq("aem").value.trim(),aq("apw").value).then(function(){say("Cuenta creada. Revisa tu correo para verificarla.","ok")})})});
 aq("afor").addEventListener("click",function(){var m=aq("aem").value.trim();if(!m){say("Escribe tu correo arriba y vuelve a pulsar.","bad");return}run(this,function(A){return A.reset(m).then(function(){say("Te enviamos un correo para restablecer tu contraseña.","ok")})})});
@@ -698,6 +699,7 @@ cur=t});
 document.addEventListener("pointerleave",function(){reset(cur);cur=null});
 })();</script>
 
+<script src="/assets/js/lmc-auth-kit.js?v=1"></script>
 <script type="module">
 /* ====== CONFIGURACIÓN DE FIREBASE ======
    Firebase Console > Configuración del proyecto > Tus apps > Web (</>) > firebaseConfig.
@@ -712,13 +714,13 @@ if(A.configured){try{
 const B="https://www.gstatic.com/firebasejs/10.14.1/";
 const m=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
 const ap=m[0],au=m[1],fs=m[2];
-const app=ap.initializeApp(FB),auth=au.getAuth(app),db=fs.getFirestore(app);auth.languageCode="es";
+const K=window.LMCAuthKit,app=ap.initializeApp(K?K.config(FB):FB),auth=K?K.initAuth(au,app):au.getAuth(app),db=fs.getFirestore(app);auth.languageCode="es";
 A.user=function(){return auth.currentUser};
-A.google=function(){return au.signInWithPopup(auth,new au.GoogleAuthProvider())};
+A.google=function(){return K?K.google(au,auth):au.signInWithPopup(auth,new au.GoogleAuthProvider())};
 A.signIn=function(e,p){return au.signInWithEmailAndPassword(auth,e,p)};
-A.signUp=function(e,p){return au.createUserWithEmailAndPassword(auth,e,p).then(function(c){return au.sendEmailVerification(c.user)})};
+A.signUp=function(e,p){return au.createUserWithEmailAndPassword(auth,e,p).then(function(c){return K?K.verify(au,c.user):au.sendEmailVerification(c.user)})};
 A.reset=function(e){return au.sendPasswordResetEmail(auth,e)};
-A.resend=function(){return au.sendEmailVerification(auth.currentUser)};
+A.resend=function(){return K?K.verify(au,auth.currentUser):au.sendEmailVerification(auth.currentUser)};
 A.refresh=function(){return auth.currentUser.reload().then(function(){return auth.currentUser.getIdToken(true)}).then(ping)};
 A.out=function(){return au.signOut(auth)};
 A.save=function(id,rec){return auth.currentUser.getIdToken(true).then(function(){rec.t=fs.serverTimestamp();return fs.setDoc(fs.doc(db,"inscripciones",id),rec)})};
