@@ -120,8 +120,7 @@ const projects = [
      long:['LMC Battles, nuestra batalla de construcción y segundo evento oficial del estudio, tendrá su fecha movida uno o dos días por asuntos ajenos al estudio. Espera más información.','Para participar llena el formulario de inscripción en lmcstudios.art/inscripcion y mantente atento a los anuncios.'],
      points:["Anunciado originalmente para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado: mapa de construcción y plugin de la modalidad.", "Relanzamiento en diciembre de 2026; la fecha se moverá uno o dos días por asuntos ajenos al estudio, con inscripciones abiertas en el formulario."],
      links:[{label:'Inscribirme', url:'/inscripcion/', icon:'fa-solid fa-pen-to-square'}],
-     gallery:[{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial'}],
-     devVisuals:[{src:'assets/avatars/lmc-battles-v2.png', caption:'Banner anterior · hecho por RelamLOL'},{src:'assets/lmc-battles-logo.png', caption:'Logo de LMC Battles · hecho por RelamLOL'}],
+     gallery:[{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial'},{src:'assets/avatars/lmc-battles-v2.png', caption:'Banner anterior · hecho por RelamLOL'},{src:'assets/lmc-battles-logo.png', caption:'Logo de LMC Battles · hecho por RelamLOL'}],
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · setup"}, {"name": "RelamLOL", "role": "Encargado de la parte visual del evento"}]}},
 
   {name:'Sin Armadura', slug:'siarmadura', cat:'Entrevistas', img:'sinarmadura.png', date:'2026-12-12', dateLabel:'Inscripciones abiertas', dateNote:'Estado',
@@ -483,7 +482,7 @@ function renderProject(p){
     ...(d.video ? [{inner:`<iframe src="https://www.youtube-nocookie.com/embed/${esc(d.video)}" title="Video de ${esc(p.name)}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>`}] : [])
   ];
   const clipFig = (it, cls) => `<figure class="${cls}">${box(it.inner)}${cap(it.c)}</figure>`;
-  const shotFig = (g, i, cls) => `<figure class="${cls}"><button class="shot gi-box" type="button" data-i="${i}" aria-label="Ampliar imagen ${i+1}" style="--bg:url('${encodeURI(g.src)}')"><img src="${encodeURI(g.src)}" alt="${esc(g.caption || 'Captura de ' + p.name)}" loading="lazy"></button>${cap(g.caption)}</figure>`;
+  const shotFig = (g, i, cls) => `<figure class="${cls}"><button class="shot gi-box" type="button" data-i="${i}" aria-label="Ampliar imagen ${i+1}" style="--bg:url('${encodeURI(g.src)}')"><img src="${encodeURI(g.src)}" alt="${esc(g.caption || 'Captura de ' + p.name)}" loading="lazy" draggable="false"></button>${cap(g.caption)}</figure>`;
   const items = [...(xl.length ? [xvHTML(xl, d.xtitle)] : []), ...clips.map(c => clipFig(c, 'gi')), ...shots.map((g, i) => shotFig(g, i, 'gi'))];
   const two = items.length > 1;
   const L = two ? items.filter((_, i) => i % 2 === 0) : [], R = two ? items.filter((_, i) => i % 2) : items.slice();
@@ -501,7 +500,7 @@ function renderProject(p){
        ${L.length ? `<div class="pm-side">${L.join('')}</div>` : ''}
        <div class="proj-text">
          ${p.soon ? items.join('') : ''}<div class="proj-desc">${paras.map(t => `<p>${esc(t)}</p>`).join('')}</div>
-         ${(d.points && d.points.length) || (d.devVisuals && d.devVisuals.length) ? `<h2 class="dev-h">Historia de desarrollo</h2>${d.points && d.points.length ? `<ol class="tl">${d.points.map((t,k) => `<li class="tl-i"><div class="tl-c"><span class="tl-n">Etapa ${String(k+1).padStart(2,'0')}</span><p>${esc(t)}</p></div></li>`).join('')}</ol>` : ''}${d.devVisuals && d.devVisuals.length ? `<div class="dev-vis"><h3>Recursos visuales</h3><div class="dev-vis-g">${d.devVisuals.map(v => `<figure><div class="dv-box"><img src="${encodeURI(/^https?:|^assets\//.test(v.src) ? v.src : G + v.src)}" alt="${esc(v.caption || 'Recurso visual de ' + p.name)}" loading="lazy"></div>${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}</figure>`).join('')}</div></div>` : ''}` : ''}
+         ${d.points && d.points.length ? `<h2 class="dev-h">Historia de desarrollo</h2><ol class="tl">${d.points.map((t,k) => `<li class="tl-i"><div class="tl-c"><span class="tl-n">Etapa ${String(k+1).padStart(2,'0')}</span><p>${esc(t)}</p></div></li>`).join('')}</ol>` : ''}
          <div class="proj-actions">
            ${p.cta ? `<a class="btn primary" href="${esc(p.cta.url)}"><i class="${p.cta.icon || 'fa-solid fa-pen-to-square'}" aria-hidden="true"></i>${esc(p.cta.label)}</a>` : ''}
            ${p.censored ? '<span class="btn ghost off"><i class="fa-solid fa-lock" aria-hidden="true"></i>???</span>' : !p.url ? '' : `<a class="btn primary" href="${esc(p.url)}" target="_blank" rel="noopener"><i class="${ico}" aria-hidden="true"></i>${lbl}</a>`}
@@ -538,7 +537,28 @@ document.getElementById('proj').addEventListener('click', e => { const b = e.tar
 document.getElementById('lb-x').addEventListener('click', lbClose);
 document.getElementById('lb-pv').addEventListener('click', () => lbShow(lbI - 1));
 document.getElementById('lb-nx').addEventListener('click', () => lbShow(lbI + 1));
-lb.addEventListener('click', e => { if (e.target === lb) lbClose(); });
+/* Cierre por fondo solo si el toque/clic empezó Y terminó en el fondo (arrastrar desde la imagen ya no cierra ni traba) */
+let lbDown = null;
+lb.addEventListener('pointerdown', e => { lbDown = e.target; });
+lb.addEventListener('click', e => { if (e.target === lb && lbDown === lb) lbClose(); lbDown = null; });
+/* Sin "arrastrar y soltar" nativo de imágenes: era lo que dejaba la página sin responder hasta recargar */
+const lbImgEl = document.getElementById('lb-img'); lbImgEl.draggable = false;
+lb.addEventListener('dragstart', e => e.preventDefault());
+lb.addEventListener('dragover', e => e.preventDefault());
+lb.addEventListener('drop', e => e.preventDefault());
+document.getElementById('proj').addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('.shot')) e.preventDefault(); });
+['dragend', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => { lbDown = null; }));
+/* Deslizar a los lados para ver el recurso anterior/siguiente */
+let lbX = null, lbY = 0;
+lb.addEventListener('touchstart', e => { if (e.touches.length === 1) { lbX = e.touches[0].clientX; lbY = e.touches[0].clientY; } else lbX = null; }, {passive: true});
+lb.addEventListener('touchend', e => {
+  if (lbX === null) return;
+  const q = e.changedTouches[0], dx = q.clientX - lbX, dy = q.clientY - lbY; lbX = null;
+  if (shots.length > 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) lbShow(lbI + (dx < 0 ? 1 : -1));
+}, {passive: true});
+lb.addEventListener('touchcancel', () => { lbX = null; }, {passive: true});
+/* Si la pestaña pierde el foco con el visor abierto, no deja nada atascado */
+document.addEventListener('visibilitychange', () => { lbDown = null; lbX = null; });
 document.addEventListener('keydown', e => {
   if (!lb.classList.contains('open')) return;
   if (e.key === 'Escape') lbClose();
