@@ -120,7 +120,8 @@ const projects = [
      long:['LMC Battles, nuestra batalla de construcción y segundo evento oficial del estudio, tendrá su fecha movida uno o dos días por asuntos ajenos al estudio. Espera más información.','Para participar llena el formulario de inscripción en lmcstudios.art/inscripcion y mantente atento a los anuncios.'],
      points:["Anunciado originalmente para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado: mapa de construcción y plugin de la modalidad.", "Relanzamiento en diciembre de 2026; la fecha se moverá uno o dos días por asuntos ajenos al estudio, con inscripciones abiertas en el formulario."],
      links:[{label:'Inscribirme', url:'/inscripcion/', icon:'fa-solid fa-pen-to-square'}],
-     gallery:[{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial'},{src:'assets/avatars/lmc-battles-v2.png', caption:'Banner anterior · hecho por RelamLOL'},{src:'assets/lmc-battles-logo.png', caption:'Logo de LMC Battles · hecho por RelamLOL'}],
+     videos:[{src:'assets/avatars/lmc-battles-anim.mp4', caption:'Animación de LMC Battles'}],
+     gallery:[{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial · banner anterior · hecho por RelamLOL'},{src:'assets/lmc-battles-logo.png', caption:'Logo de LMC Battles · hecho por RelamLOL'}],
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · setup"}, {"name": "RelamLOL", "role": "Encargado de la parte visual del evento"}]}},
 
   {name:'Sin Armadura', slug:'siarmadura', cat:'Entrevistas', img:'sinarmadura.png', date:'2026-12-12', dateLabel:'Inscripciones abiertas', dateNote:'Estado',
