@@ -112,15 +112,15 @@ const projects = [
      gallery:[{src:'assets/nexo.png', caption:'Archivos de pruebas'}],
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · producción y promoción"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
 
-  {name:'LMC Battles', cat:'Eventos', img:'lmc-battles-v2.png', flyer:'buildbate2.png', date:'2026-12-18', dateLabel:'18 dic 2026', dateNote:'Lanzamiento',
-   desc:'Batalla de construcción, nuestro 2.º evento oficial. Sale el 18 de diciembre: llena el formulario y participa.',
-   credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Próximo evento · 18 de diciembre',
+  {name:'LMC Battles', cat:'Eventos', img:'lmc-battles-v2.png', flyer:'buildbate2.png', date:'2026-12-18', dateLabel:'Fecha por confirmar', dateNote:'Lanzamiento',
+   desc:'Batalla de construcción, nuestro 2.º evento oficial. Por asuntos ajenos al estudio, la fecha se moverá uno o dos días: espera más información.',
+   credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Próximo evento · fecha por confirmar',
    details:{
      stats:[{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'}],
-     long:['LMC Battles, nuestra batalla de construcción y segundo evento oficial del estudio, sale el 18 de diciembre de 2026.','Para participar llena el formulario de inscripción en lmcstudios.art/inscripcion.'],
-     points:["Anunciado originalmente para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado: mapa de construcción y plugin de la modalidad.", "Relanzamiento confirmado para el 18 de diciembre de 2026, con inscripciones abiertas en el formulario."],
+     long:['LMC Battles, nuestra batalla de construcción y segundo evento oficial del estudio, tendrá su fecha movida uno o dos días por asuntos ajenos al estudio. Espera más información.','Para participar llena el formulario de inscripción en lmcstudios.art/inscripcion y mantente atento a los anuncios.'],
+     points:["Anunciado originalmente para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado: mapa de construcción y plugin de la modalidad.", "Relanzamiento en diciembre de 2026; la fecha se moverá uno o dos días por asuntos ajenos al estudio, con inscripciones abiertas en el formulario."],
      links:[{label:'Inscribirme', url:'/inscripcion/', icon:'fa-solid fa-pen-to-square'}],
-     gallery:[{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial · 18 de diciembre'}],
+     gallery:[{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial'}],
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · setup"}, {"name": "RelamLOL", "role": "Encargado de la parte visual del evento"}]}},
 
   {name:'Sin Armadura', slug:'siarmadura', cat:'Entrevistas', img:'sinarmadura.png', date:'2026-12-12', dateLabel:'Inscripciones abiertas', dateNote:'Estado',
@@ -317,6 +317,7 @@ projects.forEach(p => {
     show(n); tabEls[n].focus();
   });
   tabs.addEventListener('animationend', e => { if (e.animationName === 'evtbar') show((cur + 1) % list.length); });
+  stage.addEventListener('pointerdown', stop); tabs.addEventListener('pointerdown', stop);
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) stop();
   show(0);
 })();
@@ -352,7 +353,7 @@ const DISCORD_ANUNCIO = {
     <div class="nv-txt"><span class="nv-badge"><i></i><b>${esc(s.badge)}</b></span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><span class="nv-more">Ver detalles</span></div></a>`;
 
   const list = [
-    ...projects.filter(p => p.slug === 'lmc-battles').map(p => ({badge:'Próximo evento · 18 dic', title:p.name, desc:'Batalla de construcción. Llena el formulario de inscripción y participa.', href:'/proyecto/' + p.slug, img:A + p.flyer, logo:true})),
+    ...projects.filter(p => p.slug === 'lmc-battles').map(p => ({badge:'Próximo evento · fecha por confirmar', title:p.name, desc:'Batalla de construcción. Llena el formulario de inscripción y participa.', href:'/proyecto/' + p.slug, img:A + p.flyer, logo:true})),
     {bf:true},
     {video:true},
     {tweet:true},
@@ -385,6 +386,7 @@ const DISCORD_ANUNCIO = {
   root.querySelector('.nx').addEventListener('click', () => show(cur + 1));
   dots.forEach(b => b.addEventListener('click', () => show(+b.dataset.k)));
   nv.addEventListener('mouseenter', () => hold = true); nv.addEventListener('mouseleave', () => hold = false);
+  nv.addEventListener('pointerdown', () => hold = true); nv.addEventListener('pointerup', () => setTimeout(() => hold = false, 5000)); nv.addEventListener('pointercancel', () => hold = false);
   nv.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) hold = true; }); nv.addEventListener('focusout', () => hold = false);
   show(0);
 })();
