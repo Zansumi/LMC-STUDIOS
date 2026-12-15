@@ -1311,3 +1311,7 @@ body{letter-spacing:-.003em}
 /* Visor: sin arrastre nativo de imagen y sin que el gesto mueva la página de atrás */
 .lb{overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 .lb img,.shot img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+
+/* Descargas del launcher */
+.page[data-page=launcher] .dl-grid{width:100%;max-width:760px;text-align:left}
+@media(max-width:640px){.page[data-page=launcher] .dl-grid{grid-template-columns:1fr}}

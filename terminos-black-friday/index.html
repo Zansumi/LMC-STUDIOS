@@ -1138,6 +1138,8 @@ a.tg:hover{border-color:var(--red);color:var(--red-soft)}
 #bfModal h4{margin:16px 0 4px;font-size:.95rem;color:var(--red-soft)}
 #bfModal p{font-size:.92rem;line-height:1.6;margin:0 0 6px}
 #bfModal .bf-close{float:right;font:inherit;font-weight:700;background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:4px 12px;cursor:pointer}
+.page[data-page=launcher] .dl-grid{width:100%;max-width:760px;text-align:left}
+@media(max-width:640px){.page[data-page=launcher] .dl-grid{grid-template-columns:1fr}}
 </style>
 <style id="lmc-kick-icon">.ico-kick{display:block;width:1.05em;height:1.05em;fill:currentColor}</style>
 <style id="lmc-polish">
@@ -1401,9 +1403,25 @@ img{max-width:100%}.legal-doc{line-height:1.75}
     <div class="wrap">
       <div class="soon-screen">
         <span class="beta-pill"><i aria-hidden="true"></i>LMC Launcher</span>
-        <p class="soon-big">Próximamente</p>
         <h2>Launcher exclusivo para nuestros eventos</h2>
-        <p>Estamos trabajando en él. Síguenos en nuestras redes para enterarte cuando salga.</p>
+        <p>Ya puedes descargarlo. Elige tu versión.</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            <h3>Versión Premium</h3>
+            <span class="dl-ver">v0.7.0 beta</span>
+            <p>Para jugar con tu cuenta oficial de Minecraft.</p>
+            <a class="btn primary" href="https://www.mediafire.com/file/19r8lc89epzpx6s/lmc-launcher-0.7.0.jar/file" target="_blank" rel="noopener">Descargar Premium</a>
+          </div>
+          <div class="dl-card">
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            <h3>Versión No Premium</h3>
+            <span class="dl-ver">v0.7.0 beta</span>
+            <p>Para jugar sin una cuenta premium de Minecraft.</p>
+            <a class="btn ghost" href="https://www.mediafire.com/file/1ax7v4j3jkxek5x/lmc-launcher-0.7.0-off.jar/file" target="_blank" rel="noopener">Descargar No Premium</a>
+          </div>
+        </div>
+        <p class="jar-hint">Es un archivo .jar: necesitas Java instalado para ejecutarlo.</p>
         <div class="socials" aria-label="Redes sociales de LMC Studios">
           <a href="https://x.com/LMCStudi0s" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter"></i></a>
           <a href="https://discord.gg/jCFjYJ5Eye" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>
@@ -2278,7 +2296,7 @@ const DISCORD_ANUNCIO = {
     ...(Date.now() < new Date(2026,11,4).getTime() ? [{bf:true}] : []),
     {video:true},
     {tweet:true},
-    {badge:'Próximamente', title:'LMC Launcher', desc:'Launcher de uso exclusivo para eventos. Muy pronto.', href:'/launcher', img:A + 'lmcstudios.png', logo:true},
+    {badge:'Disponible en beta', title:'LMC Launcher', desc:'Launcher de uso exclusivo para eventos. Ya puedes descargarlo.', href:'/launcher', img:A + 'lmcstudios.png', logo:true},
     ...projects.filter(p => p.news).slice(0, 4).map(p => ({badge:p.status || p.cat, title:p.name, desc:p.desc, href:'/proyecto/' + p.slug, img:A + p.img})),
   ];
   root.innerHTML = `<div class="nv" role="region" aria-roledescription="carrusel" aria-label="Novedades">
