@@ -1323,3 +1323,6 @@ body{letter-spacing:-.003em}
 .java-warn p b{color:var(--red-soft)}
 .java-warn .btn{display:inline-flex;align-items:center;gap:8px}
 @media(max-width:600px){.java-warn{flex-direction:column}}
+
+/* evita el fondo blanco del embed de X (iframe claro dentro de página con color-scheme oscuro) */
+.nv-tw-body iframe,iframe[id^="twitter-widget"]{color-scheme:light;background:transparent}
