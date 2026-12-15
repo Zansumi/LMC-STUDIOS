@@ -1315,3 +1315,11 @@ body{letter-spacing:-.003em}
 /* Descargas del launcher */
 .page[data-page=launcher] .dl-grid{width:100%;max-width:760px;text-align:left}
 @media(max-width:640px){.page[data-page=launcher] .dl-grid{grid-template-columns:1fr}}
+
+.java-warn{display:flex;gap:16px;align-items:flex-start;text-align:left;max-width:720px;margin:22px auto;padding:20px 22px;border:1px solid var(--red);border-left-width:4px;border-radius:12px;background:rgba(224,33,47,.08)}
+.java-warn>i{font-size:1.6rem;color:var(--red-soft);padding-top:2px}
+.java-warn strong{display:block;font-size:1.1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text);margin-bottom:4px}
+.java-warn p{color:var(--text2)!important;font-size:1rem!important;margin:0 0 12px}
+.java-warn p b{color:var(--red-soft)}
+.java-warn .btn{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:600px){.java-warn{flex-direction:column}}

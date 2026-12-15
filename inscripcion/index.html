@@ -654,6 +654,7 @@ var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,p=document.create
 p.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";t.appendChild(p);setTimeout(function(){p.remove()},700)},true);
 f.addEventListener("submit",function(e){
 e.preventDefault();er.hidden=true;
+if(curEv==="battles"){er.innerHTML='Las inscripciones de LMC Battles ya están cerradas: la lista oficial de participantes ya fue anunciada. Revísala <a href="https://x.com/LMCStudi0s/status/2132916313106305082?a=LeQigVyLckN5MvdjkKg&amp;s=20" target="_blank" rel="noopener" style="text-decoration:underline">aquí</a>.';er.hidden=false;return}
 for(var i=0;i<=last;i++){if(!check(i)){if(i!==cur){cur=i;render(-1)}check(i);return}}
 if(hi.value)return;
 var evn=val(all[0]).split(" · ")[0],lines=[],rmap={};
