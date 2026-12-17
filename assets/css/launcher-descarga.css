@@ -1,0 +1,37 @@
+/* Descarga del launcher: contador, instalador y aviso emergente */
+.dl-timer{display:grid;justify-items:center;gap:10px;width:100%;max-width:520px;margin:4px auto 8px;padding:16px 20px;border:1px solid var(--line2);border-radius:14px;background:var(--panel)}
+.dl-timer-cap{font:600 .82rem/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dl-clock{display:flex;align-items:flex-start;justify-content:center;gap:10px}
+.dl-clock .u{display:grid;justify-items:center;gap:2px;min-width:64px}
+.dl-clock b{font:800 clamp(1.8rem,6vw,2.6rem)/1 var(--head,var(--body));font-variant-numeric:tabular-nums;color:var(--text)}
+.dl-clock small{font:500 .7rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.dl-clock .sep{font:800 clamp(1.6rem,5vw,2.2rem)/1 var(--body);color:var(--red-soft)}
+.dl-timer.urgent .dl-clock b{color:var(--red-soft)}
+.dl-timer.urgent{border-color:var(--red)}
+.dl-timer.closed{border-style:dashed;border-color:var(--red)}
+.dl-timer.closed .dl-clock{display:none}
+.dl-timer-end{display:none;font:700 1.05rem var(--body);color:var(--red-soft)}
+.dl-timer.closed .dl-timer-end{display:block}
+.btn.dl-off,.btn.dl-off:hover{opacity:.5;cursor:not-allowed;pointer-events:none;box-shadow:none;transform:none}
+
+.inst-mini{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:6px auto 0;font-size:.88rem;color:var(--muted)}
+.inst-mini i{color:var(--red-soft)}
+.inst-mini button{font:600 .85rem var(--body);padding:6px 14px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--text);cursor:pointer;transition:border-color .2s}
+.inst-mini button:hover{border-color:var(--red)}
+
+.inst-modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+.inst-modal[hidden]{display:none}
+.inst-box{position:relative;width:100%;max-width:560px;max-height:calc(100vh - 40px);overflow:auto;padding:28px 26px 24px;border:1px solid var(--line2);border-top:3px solid var(--red);border-radius:14px;background:var(--panel);color:var(--text);text-align:left;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.inst-box h3{font-size:1.3rem;font-weight:800;margin:0 0 4px;padding-right:32px}
+.inst-sub{display:inline-block;font:600 .75rem var(--body);letter-spacing:.06em;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 10px;margin-bottom:14px}
+.inst-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.2rem;cursor:pointer}
+.inst-x:hover{color:var(--text);background:var(--line)}
+.inst-quote{margin:0 0 14px;padding:14px 16px;border-left:3px solid var(--red);border-radius:0 8px 8px 0;background:rgba(224,33,47,.07)}
+.inst-quote p{margin:0;color:var(--text2);font-size:.95rem;line-height:1.55;font-style:italic}
+.inst-quote cite{display:block;margin-top:8px;font:600 .78rem var(--body);font-style:normal;color:var(--muted)}
+.inst-safe{display:flex;gap:10px;align-items:flex-start;margin:0 0 18px;font-size:.92rem;line-height:1.55;color:var(--text2)}
+.inst-safe i{color:var(--ok);margin-top:3px}
+.inst-btns{display:flex;flex-wrap:wrap;gap:10px}
+.inst-btns .btn{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:480px){.dl-clock .u{min-width:52px}.inst-box{padding:24px 18px 20px}}
+.dl-local{font:500 .85rem var(--body);color:var(--text2)}

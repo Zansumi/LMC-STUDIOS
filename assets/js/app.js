@@ -358,7 +358,7 @@ const DISCORD_ANUNCIO = {
     {bf:true},
     {video:true},
     {tweet:true},
-    {badge:'Disponible en beta', title:'LMC Launcher', desc:'Launcher de uso exclusivo para eventos. Ya puedes descargarlo.', href:'/launcher', img:A + 'lmcstudios.png', logo:true},
+    {badge:'Disponible en beta', title:'LMC Launcher', desc:(Date.now() < (window.LMC_DL_END || Date.parse('2026-12-17T13:10:00-06:00')) ? 'Launcher de uso exclusivo para eventos. Descarga disponible solo hasta la 1:10 p. m. (hora de México)' : 'Launcher de uso exclusivo para eventos. La descarga ya cerró.'), href:'/launcher', img:A + 'lmcstudios.png', logo:true},
     ...projects.filter(p => p.news).slice(0, 4).map(p => ({badge:p.status || p.cat, title:p.name, desc:p.desc, href:'/proyecto/' + p.slug, img:A + p.img})),
   ];
   root.innerHTML = `<div class="nv" role="region" aria-roledescription="carrusel" aria-label="Novedades">
