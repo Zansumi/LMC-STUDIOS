@@ -1326,3 +1326,7 @@ body{letter-spacing:-.003em}
 
 /* evita el fondo blanco del embed de X (iframe claro dentro de página con color-scheme oscuro) */
 .nv-tw-body iframe,iframe[id^="twitter-widget"]{color-scheme:light;background:transparent}
+
+/* Launcher: aviso de descarga no disponible */
+.dl-soon{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;font-size:.92rem;color:var(--muted)}
+.dl-soon i{color:var(--red-soft)}

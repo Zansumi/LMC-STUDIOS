@@ -460,8 +460,8 @@ var E=["🎄","🎁","⛏️","🧱","🏗️","❄️","⭐","🎅","🔔","�
 function pop(){if(RM||document.documentElement.classList.contains("sa"))return;var o=document.querySelector(".panel").getBoundingClientRect(),cx=o.left+o.width/2,cy=Math.min(o.top+o.height/2,innerHeight/2);for(var i=0;i<16;i++){var k=document.createElement("span"),a=Math.PI*2*i/16,L=90+Math.random()*120;k.className="pp";k.textContent=E[i%E.length];k.style.cssText="left:"+cx+"px;top:"+cy+"px;--x:"+Math.cos(a)*L+"px;--y:"+(Math.sin(a)*L-40)+"px";document.body.appendChild(k);setTimeout(function(k){k.remove()},1300,k)}}
 var LINKS={armadura:"/proyecto/siarmadura",battles:"/proyecto/lmc-battles"};
 var LOGOS={armadura:"/assets/sin-armadura-logo.png",battles:"/assets/lmc-battles-logo.png"};
-var OPTLOGO={"Sin Armadura":{k:"armadura",alt:"Sin Armadura"},"LMC Battles · Build Battle navideño":{k:"battles",alt:"LMC Battles",sub:"Build Battle navideño",cls:"sq"}};
-var EVS=[{v:"LMC Battles · Build Battle navideño",k:"battles",p:"Participa en este Build Battle navideño"},{v:"Sin Armadura",k:"armadura",p:"Una conversación honesta sobre tu vida, dentro y fuera de la creación de contenido."},{v:"Próximamente · Nuevo evento",k:"coking",soon:1}];
+var OPTLOGO={"Sin Armadura":{k:"armadura",alt:"Sin Armadura"},"LMC Battles · Build Battle navideño":{k:"battles",alt:"LMC Battles",sub:"Evento finalizado",cls:"sq"}};
+var EVS=[{v:"LMC Battles · Build Battle navideño",k:"battles",p:"Este evento ya terminó",closed:1},{v:"Sin Armadura",k:"armadura",p:"Una conversación honesta sobre tu vida, dentro y fuera de la creación de contenido."},{v:"Próximamente · Nuevo evento",k:"coking",soon:1}];
 var REG={id:"reg",l:"Acepto las reglas del evento y que usen mis datos solo para la inscripción",k:"radio",o:["Sí, acepto"],r:1,p:1};
 var ABOUT={t:"Cuéntanos de ti",s:"Tú",d:"",q:[
 {id:"mc",l:"¿Cuál es tu nombre de Minecraft?",k:"text",r:1},
@@ -510,8 +510,8 @@ coking:[ABOUT,EXPER,{t:"Para el día del evento",s:"Evento",d:"",q:[
 {id:"disp",l:"¿Cuál es tu horario de juego: por la mañana, tarde o noche?",k:"check",o:["Mañana","Tarde","Noche"]},
 STR1,STR2,REG]}]};
 var EVSTEP={t:"Elige tu evento",s:"Evento",d:"",q:[
-{id:"ev",l:"Evento",k:"radio",o:EVS.map(function(e){return e.v}),dis:EVS.filter(function(e){return e.soon}).map(function(e){return e.v}),r:1}]};
-var curEv="battles",S=[EVSTEP].concat(EVENTS[curEv]);
+{id:"ev",l:"Evento",k:"radio",o:EVS.map(function(e){return e.v}),dis:EVS.filter(function(e){return e.soon||e.closed}).map(function(e){return e.v}),r:1}]};
+var curEv="armadura",S=[EVSTEP].concat(EVENTS[curEv]);
 
 var f=document.getElementById("f"),hd=document.getElementById("hd"),stepsEl=document.getElementById("steps"),stp=document.getElementById("stp"),bk=document.getElementById("bk"),nx=document.getElementById("nx"),nxt=document.getElementById("nxt"),hi=document.getElementById("hi"),er=document.getElementById("sendErr");
 var n=0,all=[],panels=[],stEls=[],lnEls=[],cur=0,last=S.length-1;

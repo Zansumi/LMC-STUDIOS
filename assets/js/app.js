@@ -112,17 +112,16 @@ const projects = [
      gallery:[{src:'assets/nexo.png', caption:'Archivos de pruebas'}],
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · producción y promoción"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
 
-  {name:'LMC Battles', cat:'Eventos', img:'lmc-battles-v2.png', cardImg:'lmc-battles-anim.mp4', flyer:'buildbate2.png', date:'2026-12-18', dateLabel:'Fecha por confirmar', dateNote:'Lanzamiento',
-   desc:'Batalla de construcción, nuestro 2.º evento oficial. Por asuntos ajenos al estudio, la fecha se moverá uno o dos días: espera más información.',
-   credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Próximo evento · fecha por confirmar',
+  {name:'LMC Battles', cat:'Eventos', img:'lmc-battles-v2.png', cardImg:'lmc-battles-anim.mp4', flyer:'buildbate2.png', date:'2026-12-17', dateLabel:'17 dic 2026', dateNote:'Finalización',
+   desc:'Batalla de construcción, nuestro 2.º evento oficial. El evento ya terminó: los ganadores fueron ElAlas90 y Yegopalth.',
+   credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Evento terminado',
    details:{
-     stats:[{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'}],
-     long:['LMC Battles, nuestra batalla de construcción y segundo evento oficial del estudio, tendrá su fecha movida uno o dos días por asuntos ajenos al estudio. Espera más información.','Para participar llena el formulario de inscripción en lmcstudios.art/inscripcion y mantente atento a los anuncios.'],
-     points:["Anunciado originalmente para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado: mapa de construcción y plugin de la modalidad.", "Relanzamiento en diciembre de 2026; la fecha se moverá uno o dos días por asuntos ajenos al estudio, con inscripciones abiertas en el formulario."],
-     links:[{label:'Inscribirme', url:'/inscripcion/', icon:'fa-solid fa-pen-to-square'}],
+     stats:[{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'},{icon:'fa-solid fa-trophy', value:'ElAlas90 y Yegopalth', label:'Ganadores'}],
+     long:['LMC Battles, nuestra batalla de construcción y segundo evento oficial del estudio, ya finalizó. Los ganadores fueron ElAlas90 y Yegopalth, y el tercer lugar fue para Dramauder.','Gracias a todas las personas que participaron y a quienes siguieron el evento. Mantente atento a nuestros próximos anuncios.'],
+     points:["Anunciado originalmente para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado: mapa de construcción y plugin de la modalidad.", "Relanzamiento en diciembre de 2026 como Build Battle navideño.", "Evento finalizado: ganaron ElAlas90 y Yegopalth, con Dramauder en tercer lugar."],
      videos:[{src:'assets/avatars/lmc-battles-anim.mp4', caption:'Animación de LMC Battles'}],
-     gallery:[{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial · banner anterior · hecho por RelamLOL'},{src:'assets/lmc-battles-logo.png', caption:'Logo de LMC Battles · hecho por RelamLOL'}],
-     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · setup"}, {"name": "RelamLOL", "role": "Encargado de la parte visual del evento"}]}},
+     gallery:[{src:'assets/avatars/lmc-battles-ganadores.png', caption:'Ganadores de LMC Battles · ElAlas90 y Yegopalth'},{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial · banner anterior · hecho por RelamLOL'},{src:'assets/lmc-battles-logo.png', caption:'Logo de LMC Battles · hecho por RelamLOL'}],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · setup", "also": ["yokiu"]}, {"name": "ElAlas90", "role": "Ganador · 1.er lugar"}, {"name": "Yegopalth", "role": "Ganador · 1.er lugar"}, {"name": "Dramauder", "role": "3.er lugar"}, {"name": "RelamLOL", "role": "Encargado de la parte visual del evento"}, {"name": "Juliokingdom", "role": "Ideas creativas"}, {"name": "TheandreusPR", "role": "Desarrollador del plugin original"}, {"name": "Yokiu", "role": "Desarrollador del LMC Launcher, usado por primera vez en este evento"}]}},
 
   {name:'Sin Armadura', slug:'siarmadura', cat:'Entrevistas', img:'sinarmadura.png', date:'2026-12-12', dateLabel:'Inscripciones abiertas', dateNote:'Estado',
    desc:'Entrevistas en Minecraft con TheAndreusPR: una conversación honesta sobre la vida de la comunidad y de los creadores de contenido, dentro y fuera de cámara.',
@@ -354,11 +353,11 @@ const DISCORD_ANUNCIO = {
     <div class="nv-txt"><span class="nv-badge"><i></i><b>${esc(s.badge)}</b></span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><span class="nv-more">Ver detalles</span></div></a>`;
 
   const list = [
-    ...projects.filter(p => p.slug === 'lmc-battles').map(p => ({badge:'Próximo evento · fecha por confirmar', title:p.name, desc:'Batalla de construcción. Llena el formulario de inscripción y participa.', href:'/proyecto/' + p.slug, img:A + p.flyer, logo:true})),
+    ...projects.filter(p => p.slug === 'lmc-battles').map(p => ({badge:'Evento finalizado', title:p.name, desc:'Ya tenemos ganadores: ElAlas90 y Yegopalth. Tercer lugar: Dramauder.', href:'/proyecto/' + p.slug, img:A + 'lmc-battles-ganadores.png', logo:true})),
     {bf:true},
     {video:true},
     {tweet:true},
-    {badge:'Disponible en beta', title:'LMC Launcher', desc:(Date.now() < (window.LMC_DL_END || Date.parse('2026-12-17T13:10:00-06:00')) ? 'Launcher de uso exclusivo para eventos. La descarga se habilita a la 1:10 p. m. (hora de México).' : 'Launcher de uso exclusivo para eventos. Ya puedes descargarlo.'), href:'/launcher', img:A + 'lmcstudios.png', logo:true},
+    {badge:'Beta', title:'LMC Launcher', desc:'Launcher de uso exclusivo para eventos. La descarga estará disponible en el próximo evento.', href:'/launcher', img:A + 'lmcstudios.png', logo:true},
     ...projects.filter(p => p.news).slice(0, 4).map(p => ({badge:p.status || p.cat, title:p.name, desc:p.desc, href:'/proyecto/' + p.slug, img:A + p.img})),
   ];
   root.innerHTML = `<div class="nv" role="region" aria-roledescription="carrusel" aria-label="Novedades">
@@ -416,6 +415,8 @@ const PEOPLE = {
   'oshawott0m':{src:'assets/osha.png', url:'https://www.youtube.com/channel/UC4huuB0xXvwjcyXt_ZSNj-g'},
   'raulcasual_07':{src:'assets/raul.png', url:'https://x.com/Raulcasual7'},
   'an7hu':{src:A+'an7hu.jpg', url:'https://x.com/An7huCYT'},
+  'elalas90':{src:A+'elalas90.png'},
+  'yegopalth':{src:A+'yegopalth.png'},
   'relamlol':{src:A+'relamlol.png', url:'https://zansumi.github.io/RelamLOL/'},
   'juliokingdom':{src:'assets/julio.png', url:'https://www.twitch.tv/juliokingdom21'},
   'elmarcoplays':{src:'assets/elmarcoplays.png', url:'https://www.twitch.tv/elmarcoplays'},
