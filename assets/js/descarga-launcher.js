@@ -1,52 +1,54 @@
-/* Descarga del launcher: contador regresivo, cierre automático y aviso del instalador.
-   Para cambiar la hora límite edita data-deadline en #dl-timer (todas las páginas)
-   o, más fácil, la constante DEADLINE de este archivo (tiene prioridad). */
+/* Descarga del launcher: los botones están bloqueados hasta que el contador llega a cero.
+   Para cambiar la hora de desbloqueo edita la constante UNLOCK de este archivo. */
 (function () {
   'use strict';
   // 1:10 p. m. del 17 de diciembre de 2026, hora del centro de México (UTC-6).
   // Es un instante absoluto: cada visitante lo ve convertido a su zona horaria.
-  var DEADLINE = Date.parse('2026-12-17T13:10:00-06:00');
-  window.LMC_DL_END = DEADLINE;
+  var UNLOCK = Date.parse('2026-12-17T13:10:00-06:00');
+  window.LMC_DL_END = UNLOCK;
 
   var timer = document.getElementById('dl-timer');
   if (!timer) return;
 
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-  var els = {
-    d: timer.querySelector('[data-u=d]'), dbox: timer.querySelector('[data-box=d]'),
-    h: timer.querySelector('[data-u=h]'), m: timer.querySelector('[data-u=m]'), s: timer.querySelector('[data-u=s]')
-  };
+  var q = function (s) { return timer.querySelector(s); };
+  var els = { d: q('[data-u=d]'), dbox: q('[data-box=d]'), h: q('[data-u=h]'), m: q('[data-u=m]'), s: q('[data-u=s]') };
   var lead = document.getElementById('dl-lead');
   var dls = document.querySelectorAll('[data-dl]');
-  var closed = false;
+  var unlocked = false;
 
-  // Hora límite convertida a la zona horaria del visitante
+  // Bloqueados: un clic nunca hace nada mientras falte tiempo
+  Array.prototype.forEach.call(dls, function (a) {
+    a.addEventListener('click', function (e) { if (!unlocked) e.preventDefault(); });
+  });
+
+  // Hora de desbloqueo convertida a la zona horaria del visitante
   var local = document.getElementById('dl-local');
   if (local) {
     try {
       var f = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-      local.textContent = 'En tu zona horaria: ' + f.format(new Date(DEADLINE));
+      local.textContent = 'En tu zona horaria: ' + f.format(new Date(UNLOCK));
     } catch (e) { local.style.display = 'none'; }
   }
 
-  function closeDownloads() {
-    if (closed) return;
-    closed = true;
-    timer.classList.add('closed');
+  function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    timer.classList.add('done');
     timer.classList.remove('urgent');
-    if (lead) lead.textContent = 'La ventana de descarga ya cerró. Estate atento a nuestros canales oficiales.';
+    if (lead) lead.textContent = 'Ya puedes descargarlo. Elige tu versión.';
     Array.prototype.forEach.call(dls, function (a) {
-      a.removeAttribute('href');
-      a.removeAttribute('target');
-      a.setAttribute('aria-disabled', 'true');
-      a.classList.add('dl-off');
-      a.textContent = 'Descarga cerrada';
+      a.setAttribute('href', a.getAttribute('data-href'));
+      a.setAttribute('target', '_blank');
+      a.removeAttribute('aria-disabled');
+      a.classList.remove('dl-off');
+      a.textContent = a.getAttribute('data-label');
     });
   }
 
   function tick() {
-    var left = DEADLINE - Date.now();
-    if (left <= 0) { closeDownloads(); return; }
+    var left = UNLOCK - Date.now();
+    if (left <= 0) { unlock(); return; }
     var t = Math.floor(left / 1000);
     var d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
     if (els.dbox) els.dbox.style.display = d > 0 ? '' : 'none';
@@ -54,7 +56,7 @@
     if (els.h) els.h.textContent = pad(h);
     if (els.m) els.m.textContent = pad(m);
     if (els.s) els.s.textContent = pad(s);
-    timer.classList.toggle('urgent', left < 3600000);
+    timer.classList.toggle('urgent', left < 600000);
   }
   tick();
   setInterval(tick, 1000);

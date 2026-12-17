@@ -8,11 +8,11 @@
 .dl-clock .sep{font:800 clamp(1.6rem,5vw,2.2rem)/1 var(--body);color:var(--red-soft)}
 .dl-timer.urgent .dl-clock b{color:var(--red-soft)}
 .dl-timer.urgent{border-color:var(--red)}
-.dl-timer.closed{border-style:dashed;border-color:var(--red)}
-.dl-timer.closed .dl-clock{display:none}
-.dl-timer-end{display:none;font:700 1.05rem var(--body);color:var(--red-soft)}
-.dl-timer.closed .dl-timer-end{display:block}
-.btn.dl-off,.btn.dl-off:hover{opacity:.5;cursor:not-allowed;pointer-events:none;box-shadow:none;transform:none}
+.dl-timer.done{border-color:var(--ok)}
+.dl-timer.done .dl-clock,.dl-timer.done .dl-local{display:none}
+.dl-timer-end{display:none;font:700 1.05rem var(--body);color:var(--ok)}
+.dl-timer.done .dl-timer-end{display:block}
+.btn.dl-off,.btn.dl-off:hover{opacity:.55;cursor:not-allowed;pointer-events:none;box-shadow:none;transform:none}
 
 .inst-mini{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:6px auto 0;font-size:.88rem;color:var(--muted)}
 .inst-mini i{color:var(--red-soft)}
