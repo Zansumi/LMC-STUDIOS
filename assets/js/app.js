@@ -509,14 +509,14 @@ function renderProject(p){
   shots = [...shots, ...cmList, ...pfList];
   const cmFig = (g, i) => `<figure class="cm-fig"><button class="shot cm" type="button" data-i="${g0 + i}" aria-label="Ampliar: ${esc(g.caption)}"><img src="${encodeURI(g.src)}" alt="${esc(g.caption)}" loading="lazy" draggable="false"></button><figcaption>${esc(g.caption)}</figcaption></figure>`;
   const cmSec = (title, list, off) => list.length ? `<div class="proj-sec"><h2>${title}</h2><div class="cm-grid">${list.map((g, i) => cmFig(g, off + i)).join('')}</div></div>` : '';
-  const thumbH = shots.map((g, i) => `<button type="button" class="pg-th${i ? '' : ' on'}" data-go="${i}" aria-label="Ver imagen ${i + 1}: ${esc(g.caption)}"><img src="${encodeURI(g.src)}" alt="" loading="lazy" draggable="false"></button>`).join('');
-  const slidesH = shots.map((g, i) => `<button type="button" class="pg-slide${i ? '' : ' on'}" data-i="${i}" aria-label="Ampliar: ${esc(g.caption)}" style="--bg:url('${encodeURI(g.src)}')"><img src="${encodeURI(g.src)}" alt="${esc(g.caption)}" loading="${i ? 'lazy' : 'eager'}" draggable="false"></button>`).join('');
+  const thumbH = shots.map((g, i) => `<button type="button" class="pgx-th${i ? '' : ' on'}" data-go="${i}" aria-label="Ver imagen ${i + 1}: ${esc(g.caption)}"><img src="${encodeURI(g.src)}" alt="" loading="lazy" draggable="false"></button>`).join('');
+  const slidesH = shots.map((g, i) => `<button type="button" class="pgx-slide${i ? '' : ' on'}" data-i="${i}" aria-label="Ampliar: ${esc(g.caption)}" style="--bg:url('${encodeURI(g.src)}')"><img src="${encodeURI(g.src)}" alt="${esc(g.caption)}" loading="${i ? 'lazy' : 'eager'}" draggable="false"></button>`).join('');
   const multi = shots.length > 1;
-  const sliderSec = `<div class="proj-sec" id="galeria-proyecto"><h2>Galería</h2><div class="pg" role="region" aria-roledescription="carrusel" aria-label="Galería de ${esc(p.name)}">
-    <div class="pg-stage">${slidesH}${multi ? '<button type="button" class="pg-btn pg-pv" aria-label="Anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" class="pg-btn pg-nx" aria-label="Siguiente"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button><button type="button" class="pg-btn pg-pp" aria-label="Pausar"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>' : ''}</div>
-    <div class="pg-bar"><p class="pg-cap">${esc(shots[0] ? shots[0].caption : '')}</p>${multi ? `<span class="pg-count">1 / ${shots.length}</span>` : ''}</div>
-    ${multi ? `<div class="pg-thumbs">${thumbH}</div>
-    <div class="pg-tools"><button type="button" class="btn ghost" data-gal-toggle><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>Distribuir por la página</button></div>` : ''}
+  const sliderSec = `<div class="proj-sec" id="galeria-proyecto"><h2>Galería</h2><div class="pgx" role="region" aria-roledescription="carrusel" aria-label="Galería de ${esc(p.name)}">
+    <div class="pgx-stage">${slidesH}${multi ? '<button type="button" class="pgx-btn pgx-pv" aria-label="Anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" class="pgx-btn pgx-nx" aria-label="Siguiente"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button><button type="button" class="pgx-btn pgx-pp" aria-label="Pausar"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>' : ''}</div>
+    <div class="pgx-bar"><p class="pgx-cap">${esc(shots[0] ? shots[0].caption : '')}</p>${multi ? `<span class="pgx-count">1 / ${shots.length}</span>` : ''}</div>
+    ${multi ? `<div class="pgx-thumbs">${thumbH}</div>
+    <div class="pgx-tools"><button type="button" class="btn ghost" data-gal-toggle><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>Distribuir por la página</button></div>` : ''}
   </div></div>`;
   const extraSecs = asSlider ? sliderSec : cmSec('Comentarios de la comunidad', cmList, 0) + cmSec('Comprobantes del premio', pfList, cmList.length);
   const toggleBtn = useSl && sliderSpread ? '<button type="button" class="btn ghost" data-gal-toggle><i class="fa-solid fa-images" aria-hidden="true"></i>Ver como galería</button>' : '';
@@ -560,9 +560,9 @@ function renderProject(p){
 
 function initGal(){
   clearInterval(galTimer);
-  const g = document.querySelector('#proj .pg'); if (!g) return;
-  const slides = [...g.querySelectorAll('.pg-slide')], ths = [...g.querySelectorAll('.pg-th')];
-  const cap = g.querySelector('.pg-cap'), cnt = g.querySelector('.pg-count'), pp = g.querySelector('.pg-pp'), box = g.querySelector('.pg-thumbs');
+  const g = document.querySelector('#proj .pgx'); if (!g) return;
+  const slides = [...g.querySelectorAll('.pgx-slide')], ths = [...g.querySelectorAll('.pgx-th')];
+  const cap = g.querySelector('.pgx-cap'), cnt = g.querySelector('.pgx-count'), pp = g.querySelector('.pgx-pp'), box = g.querySelector('.pgx-thumbs');
   if (slides.length < 2) return;
   const n = slides.length, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, GAP = 4500;
   let i = 0, paused = reduce, hover = false, last = Date.now();
@@ -575,11 +575,11 @@ function initGal(){
     const t = ths[i]; if (t && box) box.scrollTo({left: t.offsetLeft - box.clientWidth / 2 + t.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth'});
   }
   icon();
-  g.querySelector('.pg-pv').addEventListener('click', () => go(i - 1));
-  g.querySelector('.pg-nx').addEventListener('click', () => go(i + 1));
+  g.querySelector('.pgx-pv').addEventListener('click', () => go(i - 1));
+  g.querySelector('.pgx-nx').addEventListener('click', () => go(i + 1));
   pp.addEventListener('click', () => { paused = !paused; last = Date.now(); icon(); });
-  box.addEventListener('click', e => { const t = e.target.closest('.pg-th'); if (t) go(+t.dataset.go); });
-  const stage = g.querySelector('.pg-stage');
+  box.addEventListener('click', e => { const t = e.target.closest('.pgx-th'); if (t) go(+t.dataset.go); });
+  const stage = g.querySelector('.pgx-stage');
   stage.addEventListener('mouseenter', () => { hover = true; });
   stage.addEventListener('mouseleave', () => { hover = false; last = Date.now(); });
   g.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(i - 1); else if (e.key === 'ArrowRight') go(i + 1); });
@@ -630,7 +630,7 @@ function lbThumbs(){
   const t = lbTh.children[lbI]; if (t) lbTh.scrollTo({left: t.offsetLeft - lbTh.clientWidth / 2 + t.clientWidth / 2});
 }
 const lbClose = () => lb.classList.remove('open');
-document.getElementById('proj').addEventListener('click', e => { const b = e.target.closest('.shot, .pg-slide'); if (b) lbShow(+b.dataset.i); });
+document.getElementById('proj').addEventListener('click', e => { const b = e.target.closest('.shot, .pgx-slide'); if (b) lbShow(+b.dataset.i); });
 document.getElementById('lb-x').addEventListener('click', lbClose);
 document.getElementById('lb-pv').addEventListener('click', () => lbShow(lbI - 1));
 document.getElementById('lb-nx').addEventListener('click', () => lbShow(lbI + 1));
