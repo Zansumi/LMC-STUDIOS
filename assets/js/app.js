@@ -118,10 +118,20 @@ const projects = [
    details:{
      stats:[{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'},{icon:'fa-solid fa-trophy', value:'ElAlas90 y Yegopalth', label:'Ganadores'}],
      long:['LMC Battles, nuestra batalla de construcción y segundo evento oficial del estudio, ya finalizó. Los ganadores fueron ElAlas90 y Yegopalth, y el tercer lugar fue para Dramauder.','Gracias a todas las personas que participaron y a quienes siguieron el evento. Mantente atento a nuestros próximos anuncios.'],
-     points:["Anunciado originalmente para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado: mapa de construcción y plugin de la modalidad.", "Relanzamiento en diciembre de 2026 como Build Battle navideño.", "Evento finalizado: ganaron ElAlas90 y Yegopalth, con Dramauder en tercer lugar."],
-     videos:[{src:'assets/avatars/lmc-battles-anim.mp4', caption:'Animación de LMC Battles'}],
-     gallery:[{src:'assets/avatars/lmc-battles-ganadores.png', caption:'Ganadores de LMC Battles · ElAlas90 y Yegopalth'},{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial · banner anterior · hecho por RelamLOL'},{src:'assets/lmc-battles-logo.png', caption:'Logo de LMC Battles · hecho por RelamLOL'}],
-     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · setup", "also": ["yokiu"]}, {"name": "ElAlas90", "role": "Ganador · 1.er lugar"}, {"name": "Yegopalth", "role": "Ganador · 1.er lugar"}, {"name": "Dramauder", "role": "3.er lugar"}, {"name": "RelamLOL", "role": "Encargado de la parte visual del evento"}, {"name": "Juliokingdom", "role": "Ideas creativas"}, {"name": "TheandreusPR", "role": "Desarrollador del plugin original"}, {"name": "Yokiu", "role": "Desarrollador del LMC Launcher, usado por primera vez en este evento"}]}},
+     points:["Anunciado originalmente para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado: mapa de construcción y plugin de la modalidad.", "Relanzamiento en diciembre de 2026 como Build Battle navideño.", "Evento finalizado: ganaron ElAlas90 y Yegopalth, con Dramauder en tercer lugar.", "Los ganadores se llevaron el premio de $3 USD; los comprobantes de envío están más abajo, con los datos personales censurados."],
+     videos:[{src:'assets/avatars/lmc-battles-anim.mp4', caption:'Animación de LMC Battles'}, {src:'assets/avatars/battles/creditos-finales.mp4', caption:'Créditos finales de LMC Battles'}],
+     gallery:[{src:'assets/avatars/lmc-battles-ganadores.png', caption:'Ganadores de LMC Battles · ElAlas90 y Yegopalth'},{src:'assets/avatars/battles/build-ganadora-elalas90.png', caption:'Build ganadora · ElAlas90'},{src:'assets/avatars/battles/build-ganadora-yegopalth.png', caption:'Build ganadora · Yegopalth'},{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial · banner anterior · hecho por RelamLOL'},{src:'assets/lmc-battles-logo.png', caption:'Logo de LMC Battles · hecho por RelamLOL'}],
+     comments:[
+       {src:'assets/avatars/battles/comentario-henry-1.png', caption:'Henry M, ganador del evento, agradece la invitación y la administración'},
+       {src:'assets/avatars/battles/comentario-henry-2.png', caption:'Henry M, ganador, junto al anuncio de ganadores del estudio'},
+       {src:'assets/avatars/battles/comentario-senario-1.png', caption:'Senario comparte los resultados de la ronda 1 y agradece la invitación'},
+       {src:'assets/avatars/battles/comentario-senario-2.png', caption:'Senario cierra el evento y agradece a Zansumi y al estudio'},
+       {src:'assets/avatars/battles/comentario-discord-1.png', caption:'Participantes comentando las partidas en el Discord'},
+       {src:'assets/avatars/battles/comentario-discord-2.png', caption:'Senario agradece la invitación en el Discord'}],
+     proofs:[
+       {src:'assets/avatars/battles/premio-comprobante-1.png', caption:'Comprobante de envío del premio · nombre censurado'},
+       {src:'assets/avatars/battles/premio-comprobante-2.png', caption:'Comprobante de envío del premio · correo censurado'}],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · Desarrollo original de todo el evento", "also": ["yokiu"]}, {"name": "ElAlas90", "role": "Ganador · 1.er lugar"}, {"name": "Yegopalth", "role": "Ganador · 1.er lugar"}, {"name": "Dramauder", "role": "3.er lugar"}, {"name": "RelamLOL", "role": "Encargado de la parte visual del evento"}, {"name": "Juliokingdom", "role": "Ideas creativas"}, {"name": "TheandreusPR", "role": "Desarrollador del plugin original"}, {"name": "Yokiu", "role": "Desarrollador del LMC Launcher, usado por primera vez en este evento"}]}},
 
   {name:'Sin Armadura', slug:'siarmadura', cat:'Entrevistas', img:'sinarmadura.png', date:'2026-12-12', dateLabel:'Inscripciones abiertas', dateNote:'Estado',
    desc:'Entrevistas en Minecraft con TheAndreusPR: una conversación honesta sobre la vida de la comunidad y de los creadores de contenido, dentro y fuera de cámara.',
@@ -410,7 +420,7 @@ const PEOPLE = {
   'fhideo2o2l':{src:'assets/fideo.png', try:['assets/avatars/fideo.png','assets/fhideo2o2l.png'], label:'fhideo2o2l', url:'https://solo.to/fhideo2o2l'},
   'tutoxtv':{src:'assets/tutox.png', try:['assets/avatars/tutox.png'], label:'ᴛᴜᴛᴏxᴛᴠ'},
   'narell':{src:A+'narel.png', try:['assets/narel.png','assets/avatars/narell.png'], label:'Narell', url:'https://www.twitch.tv/narellyt'},
-  'yokiu':{src:A+'yoki.png', try:['assets/yoki.png','assets/avatars/yokiu.png'], label:'Yokiu'},
+  'yokiu':{src:A+'yoki.png', try:['assets/yoki.png','yoki.png','assets/avatars/yokiu.png'], label:'Yokiu'},
   'makipow':{src:'assets/7TVSJAlh_400x400.jpg', url:'https://x.com/Makipow03'},
   'oshawott0m':{src:'assets/osha.png', url:'https://www.youtube.com/channel/UC4huuB0xXvwjcyXt_ZSNj-g'},
   'raulcasual_07':{src:'assets/raul.png', url:'https://x.com/Raulcasual7'},
@@ -486,6 +496,13 @@ function renderProject(p){
   const clipFig = (it, cls) => `<figure class="${cls}">${box(it.inner)}${cap(it.c)}</figure>`;
   const shotFig = (g, i, cls) => `<figure class="${cls}"><button class="shot gi-box" type="button" data-i="${i}" aria-label="Ampliar imagen ${i+1}" style="--bg:url('${encodeURI(g.src)}')"><img src="${encodeURI(g.src)}" alt="${esc(g.caption || 'Captura de ' + p.name)}" loading="lazy" draggable="false"></button>${cap(g.caption)}</figure>`;
   const items = [...(xl.length ? [xvHTML(xl, d.xtitle)] : []), ...clips.map(c => clipFig(c, 'gi')), ...shots.map((g, i) => shotFig(g, i, 'gi'))];
+  const g0 = shots.length;
+  const cmList = (d.comments || []).map(g => ({src:g.src, caption:g.caption || ''}));
+  const pfList = (d.proofs || []).map(g => ({src:g.src, caption:g.caption || ''}));
+  shots = [...shots, ...cmList, ...pfList];
+  const cmFig = (g, i) => `<figure class="cm-fig"><button class="shot cm" type="button" data-i="${g0 + i}" aria-label="Ampliar: ${esc(g.caption)}"><img src="${encodeURI(g.src)}" alt="${esc(g.caption)}" loading="lazy" draggable="false"></button><figcaption>${esc(g.caption)}</figcaption></figure>`;
+  const cmSec = (title, list, off) => list.length ? `<div class="proj-sec"><h2>${title}</h2><div class="cm-grid">${list.map((g, i) => cmFig(g, off + i)).join('')}</div></div>` : '';
+  const extraSecs = cmSec('Comentarios de la comunidad', cmList, 0) + cmSec('Comprobantes del premio', pfList, cmList.length);
   const two = items.length > 1;
   const L = two ? items.filter((_, i) => i % 2 === 0) : [], R = two ? items.filter((_, i) => i % 2) : items.slice();
   if (p.soon) { L.length = 0; R.length = 0; }
@@ -513,17 +530,18 @@ function renderProject(p){
        ${R.length ? `<div class="pm-side">${R.join('')}</div>` : ''}
      </div>
      ${d.tools && d.tools.length ? `<div class="proj-sec"><h2>Herramientas y mods</h2><div class="tools">${d.tools.map(t => `<div class="tool"><i class="${t.icon || 'fa-solid fa-puzzle-piece'}" aria-hidden="true"></i><div><h3>${esc(t.name)}</h3>${t.note ? `<p>${esc(t.note)}</p>` : ''}</div></div>`).join('')}</div></div>` : ''}
+     ${extraSecs}
      ${team.length ? `<div class="proj-sec"><h2>Equipo</h2><div class="crew">${team.map(m => {
         if (m.name === 'LMC Studios ™') return lmcCard(m);
         const f = PEOPLE[m.name.toLowerCase()] || PEOPLE[m.name.toLowerCase().replace(/[^a-z0-9_]/g, '')] || {}, tag = f.url ? 'a' : 'div', ext = /^https?:/.test(f.url || '');
-        return `<${tag} class="crew-m${f.url ? ' lnk' : ''}"${f.url ? ` href="${esc(f.url)}"${ext ? ' target="_blank" rel="noopener"' : ''}` : ''}>${f.src ? `<img class="av${f.logo ? ' logo' : ''}${f.wide ? ' wide' : ''}" src="${esc(f.src)}" alt="" loading="lazy">` : `<span class="av" aria-hidden="true">${esc((m.name.match(/[A-Za-z0-9\u00C0-\u024F]/) || ['?'])[0]).toUpperCase()}</span>`}<div><h3>${esc(m.name)}</h3>${m.role ? `<p>${esc(m.role)}</p>` : ''}${f.tag ? `<p class="crew-tag"><i class="fab fa-discord" aria-hidden="true"></i> ${esc(f.tag)}</p>` : ''}</div>${f.url ? '<i class="fa-solid fa-arrow-up-right-from-square go" aria-hidden="true"></i>' : ''}</${tag}>`;
+        return `<${tag} class="crew-m${f.url ? ' lnk' : ''}"${f.url ? ` href="${esc(f.url)}"${ext ? ' target="_blank" rel="noopener"' : ''}` : ''}>${f.src ? `<img class="av${f.logo ? ' logo' : ''}${f.wide ? ' wide' : ''}" src="${esc(f.src)}"${f.try ? ` data-try="${esc(f.try.join(','))}"` : ''} alt="" loading="lazy">` : `<span class="av" aria-hidden="true">${esc((m.name.match(/[A-Za-z0-9\u00C0-\u024F]/) || ['?'])[0]).toUpperCase()}</span>`}<div><h3>${esc(m.name)}</h3>${m.role ? `<p>${esc(m.role)}</p>` : ''}${f.tag ? `<p class="crew-tag"><i class="fab fa-discord" aria-hidden="true"></i> ${esc(f.tag)}</p>` : ''}</div>${f.url ? '<i class="fa-solid fa-arrow-up-right-from-square go" aria-hidden="true"></i>' : ''}</${tag}>`;
       }).join('')}</div></div>` : ''}
    </div>`;
 }
 
 document.getElementById('proj').addEventListener('click', e => { const b = e.target.closest('.xv-tab'); if (b) xvShow(b.closest('.xv'), +b.dataset.i); });
 document.getElementById('proj').addEventListener('loadedmetadata', e => { const v = e.target; if (v.tagName === 'VIDEO' && v.videoWidth) { const b = v.closest('.gi-box'); if (b && b.closest('.proj-main.soon')) b.style.aspectRatio = v.videoWidth + '/' + v.videoHeight; } }, true);
-document.getElementById('proj').addEventListener('error', e => { const im = e.target; if (im.classList && im.classList.contains('av')) { const sp = document.createElement('span'); sp.className = 'av'; sp.textContent = ((im.closest('.crew-m').querySelector('h3').textContent.match(/[A-Za-z0-9\u00C0-\u024F]/) || ['?'])[0]).toUpperCase(); im.replaceWith(sp); } }, true);
+document.getElementById('proj').addEventListener('error', e => { const im = e.target; if (im.classList && im.classList.contains('av')) { const nx = (im.dataset.try || '').split(',').filter(Boolean); if (nx.length) { im.src = nx.shift(); im.dataset.try = nx.join(','); return; } const sp = document.createElement('span'); sp.className = 'av'; sp.textContent = ((im.closest('.crew-m').querySelector('h3').textContent.match(/[A-Za-z0-9\u00C0-\u024F]/) || ['?'])[0]).toUpperCase(); im.replaceWith(sp); } }, true);
 
 const lb = document.getElementById('lb'); let lbI = 0;
 function lbShow(i){

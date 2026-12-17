@@ -1330,3 +1330,10 @@ body{letter-spacing:-.003em}
 /* Launcher: aviso de descarga no disponible */
 .dl-soon{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:0 auto 14px;font-size:.92rem;color:var(--muted)}
 .dl-soon i{color:var(--red-soft)}
+
+/* Comentarios de la comunidad y comprobantes */
+.cm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;align-items:start}
+.cm-fig{margin:0}
+.shot.cm{aspect-ratio:auto;display:flex;align-items:center;justify-content:center;width:100%;padding:10px;background:var(--panel)}
+.shot.cm img{width:auto;max-width:100%;height:auto;max-height:340px;object-fit:contain;border-radius:8px}
+.cm-fig figcaption{margin-top:8px;font-size:.82rem;line-height:1.4;color:var(--muted)}
