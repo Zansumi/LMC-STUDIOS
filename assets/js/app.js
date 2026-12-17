@@ -116,11 +116,12 @@ const projects = [
    desc:'Batalla de construcción, nuestro 2.º evento oficial. El evento ya terminó: los ganadores fueron ElAlas90 y Yegopalth.',
    credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Evento terminado',
    details:{
-     stats:[{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'},{icon:'fa-solid fa-trophy', value:'ElAlas90 y Yegopalth', label:'Ganadores'}],
+     slider:true,
+     stats:[{icon:'fa-solid fa-users', value:'23', label:'Pico de jugadores'},{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'},{icon:'fa-solid fa-trophy', value:'ElAlas90 y Yegopalth', label:'Ganadores'}],
      long:['LMC Battles, nuestra batalla de construcción y segundo evento oficial del estudio, ya finalizó. Los ganadores fueron ElAlas90 y Yegopalth, y el tercer lugar fue para Dramauder.','Gracias a todas las personas que participaron y a quienes siguieron el evento. Mantente atento a nuestros próximos anuncios.'],
      points:["Anunciado originalmente para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado: mapa de construcción y plugin de la modalidad.", "Relanzamiento en diciembre de 2026 como Build Battle navideño.", "Evento finalizado: ganaron ElAlas90 y Yegopalth, con Dramauder en tercer lugar.", "Los ganadores se llevaron el premio de $3 USD; los comprobantes de envío están más abajo, con los datos personales censurados."],
      videos:[{src:'assets/avatars/lmc-battles-anim.mp4', caption:'Animación de LMC Battles'}, {src:'assets/avatars/battles/creditos-finales.mp4', caption:'Créditos finales de LMC Battles'}],
-     gallery:[{src:'assets/avatars/lmc-battles-ganadores.png', caption:'Ganadores de LMC Battles · ElAlas90 y Yegopalth'},{src:'assets/avatars/battles/build-ganadora-elalas90.png', caption:'Build ganadora · ElAlas90'},{src:'assets/avatars/battles/build-ganadora-yegopalth.png', caption:'Build ganadora · Yegopalth'},{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial · banner anterior · hecho por RelamLOL'},{src:'assets/lmc-battles-logo.png', caption:'Logo de LMC Battles · hecho por RelamLOL'}],
+     gallery:[{src:'assets/avatars/lmc-battles-ganadores.png', caption:'Ganadores de LMC Battles · ElAlas90 y Yegopalth'},{src:'assets/avatars/battles/build-ganadora-elalas90.png', caption:'Build ganadora · ElAlas90'},{src:'assets/avatars/battles/build-ganadora-yegopalth.png', caption:'Build ganadora · Yegopalth'},{src:'assets/avatars/battles/pico-jugadores.png', caption:'Pico máximo de jugadores · 23 en la lista del evento'},{src:'assets/avatars/buildbate2.png', caption:'Flyer oficial · banner anterior · hecho por RelamLOL'},{src:'assets/lmc-battles-logo.png', caption:'Logo de LMC Battles · hecho por RelamLOL'}],
      comments:[
        {src:'assets/avatars/battles/comentario-henry-1.png', caption:'Henry M, ganador del evento, agradece la invitación y la administración'},
        {src:'assets/avatars/battles/comentario-henry-2.png', caption:'Henry M, ganador, junto al anuncio de ganadores del estudio'},
@@ -459,7 +460,7 @@ const srcLabel = u => /x\.com|twitter/.test(u) ? ['Ver publicación en X','fa-br
   : /twitch/.test(u) ? ['Ver en Twitch','fa-brands fa-twitch']
   : ['Ver publicación','fa-solid fa-arrow-up-right-from-square'];
 const fsrc = s => /^https?:|^assets\//.test(s) ? s : 'assets/' + s;
-let shots = [];
+let shots = [], curP = null, sliderSpread = false, galTimer = null, thumbsOn = false;
 
 function lmcCard(m){
   const who = [['zansumi','zansumi.png','Zansumi'],['theandreuspr','andreus.png','TheandreusPR'],
@@ -469,6 +470,12 @@ function lmcCard(m){
 }
 function renderProject(p){
   const d = p.details || {};
+  clearInterval(galTimer);
+  if (!curP || curP.slug !== p.slug) sliderSpread = false;
+  const galN = (d.gallery || []).length + (d.comments || []).length + (d.proofs || []).length;
+  const useSl = !p.soon && !p.censored && galN >= 1;
+  curP = p; thumbsOn = useSl;
+  const asSlider = useSl && !sliderSpread;
   document.getElementById('proj').className = p.censored ? 'censored' : '';
   const img = encodeURI(p.blurImg || A + p.img);
   const stats = [
@@ -495,14 +502,24 @@ function renderProject(p){
   ];
   const clipFig = (it, cls) => `<figure class="${cls}">${box(it.inner)}${cap(it.c)}</figure>`;
   const shotFig = (g, i, cls) => `<figure class="${cls}"><button class="shot gi-box" type="button" data-i="${i}" aria-label="Ampliar imagen ${i+1}" style="--bg:url('${encodeURI(g.src)}')"><img src="${encodeURI(g.src)}" alt="${esc(g.caption || 'Captura de ' + p.name)}" loading="lazy" draggable="false"></button>${cap(g.caption)}</figure>`;
-  const items = [...(xl.length ? [xvHTML(xl, d.xtitle)] : []), ...clips.map(c => clipFig(c, 'gi')), ...shots.map((g, i) => shotFig(g, i, 'gi'))];
+  const items = [...(xl.length ? [xvHTML(xl, d.xtitle)] : []), ...clips.map(c => clipFig(c, 'gi')), ...(asSlider ? [] : shots.map((g, i) => shotFig(g, i, 'gi')))];
   const g0 = shots.length;
   const cmList = (d.comments || []).map(g => ({src:g.src, caption:g.caption || ''}));
   const pfList = (d.proofs || []).map(g => ({src:g.src, caption:g.caption || ''}));
   shots = [...shots, ...cmList, ...pfList];
   const cmFig = (g, i) => `<figure class="cm-fig"><button class="shot cm" type="button" data-i="${g0 + i}" aria-label="Ampliar: ${esc(g.caption)}"><img src="${encodeURI(g.src)}" alt="${esc(g.caption)}" loading="lazy" draggable="false"></button><figcaption>${esc(g.caption)}</figcaption></figure>`;
   const cmSec = (title, list, off) => list.length ? `<div class="proj-sec"><h2>${title}</h2><div class="cm-grid">${list.map((g, i) => cmFig(g, off + i)).join('')}</div></div>` : '';
-  const extraSecs = cmSec('Comentarios de la comunidad', cmList, 0) + cmSec('Comprobantes del premio', pfList, cmList.length);
+  const thumbH = shots.map((g, i) => `<button type="button" class="pg-th${i ? '' : ' on'}" data-go="${i}" aria-label="Ver imagen ${i + 1}: ${esc(g.caption)}"><img src="${encodeURI(g.src)}" alt="" loading="lazy" draggable="false"></button>`).join('');
+  const slidesH = shots.map((g, i) => `<button type="button" class="pg-slide${i ? '' : ' on'}" data-i="${i}" aria-label="Ampliar: ${esc(g.caption)}" style="--bg:url('${encodeURI(g.src)}')"><img src="${encodeURI(g.src)}" alt="${esc(g.caption)}" loading="${i ? 'lazy' : 'eager'}" draggable="false"></button>`).join('');
+  const multi = shots.length > 1;
+  const sliderSec = `<div class="proj-sec" id="galeria-proyecto"><h2>Galería</h2><div class="pg" role="region" aria-roledescription="carrusel" aria-label="Galería de ${esc(p.name)}">
+    <div class="pg-stage">${slidesH}${multi ? '<button type="button" class="pg-btn pg-pv" aria-label="Anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><button type="button" class="pg-btn pg-nx" aria-label="Siguiente"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button><button type="button" class="pg-btn pg-pp" aria-label="Pausar"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>' : ''}</div>
+    <div class="pg-bar"><p class="pg-cap">${esc(shots[0] ? shots[0].caption : '')}</p>${multi ? `<span class="pg-count">1 / ${shots.length}</span>` : ''}</div>
+    ${multi ? `<div class="pg-thumbs">${thumbH}</div>
+    <div class="pg-tools"><button type="button" class="btn ghost" data-gal-toggle><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>Distribuir por la página</button></div>` : ''}
+  </div></div>`;
+  const extraSecs = asSlider ? sliderSec : cmSec('Comentarios de la comunidad', cmList, 0) + cmSec('Comprobantes del premio', pfList, cmList.length);
+  const toggleBtn = useSl && sliderSpread ? '<button type="button" class="btn ghost" data-gal-toggle><i class="fa-solid fa-images" aria-hidden="true"></i>Ver como galería</button>' : '';
   const two = items.length > 1;
   const L = two ? items.filter((_, i) => i % 2 === 0) : [], R = two ? items.filter((_, i) => i % 2) : items.slice();
   if (p.soon) { L.length = 0; R.length = 0; }
@@ -524,6 +541,7 @@ function renderProject(p){
            ${p.cta ? `<a class="btn primary" href="${esc(p.cta.url)}"><i class="${p.cta.icon || 'fa-solid fa-pen-to-square'}" aria-hidden="true"></i>${esc(p.cta.label)}</a>` : ''}
            ${p.censored ? '<span class="btn ghost off"><i class="fa-solid fa-lock" aria-hidden="true"></i>???</span>' : !p.url ? '' : `<a class="btn primary" href="${esc(p.url)}" target="_blank" rel="noopener"><i class="${ico}" aria-hidden="true"></i>${lbl}</a>`}
            ${extra}
+           ${toggleBtn}
            <a class="btn ghost" href="/contacto">Quiero algo así</a>
          </div>
        </div>
@@ -537,7 +555,51 @@ function renderProject(p){
         return `<${tag} class="crew-m${f.url ? ' lnk' : ''}"${f.url ? ` href="${esc(f.url)}"${ext ? ' target="_blank" rel="noopener"' : ''}` : ''}>${f.src ? `<img class="av${f.logo ? ' logo' : ''}${f.wide ? ' wide' : ''}" src="${esc(f.src)}"${f.try ? ` data-try="${esc(f.try.join(','))}"` : ''} alt="" loading="lazy">` : `<span class="av" aria-hidden="true">${esc((m.name.match(/[A-Za-z0-9\u00C0-\u024F]/) || ['?'])[0]).toUpperCase()}</span>`}<div><h3>${esc(m.name)}</h3>${m.role ? `<p>${esc(m.role)}</p>` : ''}${f.tag ? `<p class="crew-tag"><i class="fab fa-discord" aria-hidden="true"></i> ${esc(f.tag)}</p>` : ''}</div>${f.url ? '<i class="fa-solid fa-arrow-up-right-from-square go" aria-hidden="true"></i>' : ''}</${tag}>`;
       }).join('')}</div></div>` : ''}
    </div>`;
+  initGal();
 }
+
+function initGal(){
+  clearInterval(galTimer);
+  const g = document.querySelector('#proj .pg'); if (!g) return;
+  const slides = [...g.querySelectorAll('.pg-slide')], ths = [...g.querySelectorAll('.pg-th')];
+  const cap = g.querySelector('.pg-cap'), cnt = g.querySelector('.pg-count'), pp = g.querySelector('.pg-pp'), box = g.querySelector('.pg-thumbs');
+  if (slides.length < 2) return;
+  const n = slides.length, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, GAP = 4500;
+  let i = 0, paused = reduce, hover = false, last = Date.now();
+  const icon = () => { pp.innerHTML = `<i class="fa-solid ${paused ? 'fa-play' : 'fa-pause'}" aria-hidden="true"></i>`; pp.setAttribute('aria-label', paused ? 'Reanudar' : 'Pausar'); };
+  function go(k){
+    i = (k + n) % n; last = Date.now();
+    slides.forEach((s, j) => { s.classList.toggle('on', j === i); s.tabIndex = j === i ? 0 : -1; });
+    ths.forEach((t, j) => t.classList.toggle('on', j === i));
+    cap.textContent = shots[i].caption; cnt.textContent = (i + 1) + ' / ' + n;
+    const t = ths[i]; if (t && box) box.scrollTo({left: t.offsetLeft - box.clientWidth / 2 + t.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth'});
+  }
+  icon();
+  g.querySelector('.pg-pv').addEventListener('click', () => go(i - 1));
+  g.querySelector('.pg-nx').addEventListener('click', () => go(i + 1));
+  pp.addEventListener('click', () => { paused = !paused; last = Date.now(); icon(); });
+  box.addEventListener('click', e => { const t = e.target.closest('.pg-th'); if (t) go(+t.dataset.go); });
+  const stage = g.querySelector('.pg-stage');
+  stage.addEventListener('mouseenter', () => { hover = true; });
+  stage.addEventListener('mouseleave', () => { hover = false; last = Date.now(); });
+  g.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(i - 1); else if (e.key === 'ArrowRight') go(i + 1); });
+  let tx = null;
+  stage.addEventListener('touchstart', e => { tx = e.touches.length === 1 ? e.touches[0].clientX : null; }, {passive: true});
+  stage.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1)); }, {passive: true});
+  galTimer = setInterval(() => {
+    if (!document.body.contains(g)) { clearInterval(galTimer); return; }
+    if (paused || hover || document.hidden || lb.classList.contains('open')) { last = Date.now(); return; }
+    if (Date.now() - last >= GAP) go(i + 1);
+  }, 500);
+}
+
+document.getElementById('proj').addEventListener('click', e => {
+  const t = e.target.closest('[data-gal-toggle]'); if (!t || !curP) return;
+  const y = window.scrollY;
+  sliderSpread = !sliderSpread;
+  renderProject(curP); document.querySelectorAll('#proj .xv').forEach(f => xvShow(f, 0));
+  if (!sliderSpread) { const el = document.getElementById('galeria-proyecto'); if (el) el.scrollIntoView({block: 'start'}); } else window.scrollTo(0, y);
+});
 
 document.getElementById('proj').addEventListener('click', e => { const b = e.target.closest('.xv-tab'); if (b) xvShow(b.closest('.xv'), +b.dataset.i); });
 document.getElementById('proj').addEventListener('loadedmetadata', e => { const v = e.target; if (v.tagName === 'VIDEO' && v.videoWidth) { const b = v.closest('.gi-box'); if (b && b.closest('.proj-main.soon')) b.style.aspectRatio = v.videoWidth + '/' + v.videoHeight; } }, true);
@@ -550,10 +612,25 @@ function lbShow(i){
   document.getElementById('lb-cap').textContent = shots[lbI].caption;
   const multi = shots.length > 1;
   document.getElementById('lb-pv').hidden = document.getElementById('lb-nx').hidden = !multi;
+  lbThumbs();
   lb.classList.add('open');
 }
+let lbTh = null, lbThKey = '';
+function lbThumbs(){
+  if (!thumbsOn || shots.length < 2) { if (lbTh) lbTh.hidden = true; lb.classList.remove('has-th'); return; }
+  if (!lbTh) {
+    lbTh = document.createElement('div'); lbTh.className = 'lb-th'; lbTh.setAttribute('aria-label', 'Elegir imagen'); lb.appendChild(lbTh);
+    lbTh.addEventListener('click', e => { const t = e.target.closest('.lb-t'); if (t) lbShow(+t.dataset.i); });
+    lbTh.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('lb-t')) { e.preventDefault(); lbShow(+e.target.dataset.i); } });
+  }
+  const key = shots.map(x => x.src).join('|');
+  if (key !== lbThKey) { lbThKey = key; lbTh.innerHTML = shots.map((x, i) => `<img class="lb-t" src="${encodeURI(x.src)}" alt="${esc(x.caption)}" title="${esc(x.caption)}" tabindex="0" data-i="${i}" draggable="false">`).join(''); }
+  lbTh.hidden = false; lb.classList.add('has-th');
+  [...lbTh.children].forEach((t, j) => t.classList.toggle('on', j === lbI));
+  const t = lbTh.children[lbI]; if (t) lbTh.scrollTo({left: t.offsetLeft - lbTh.clientWidth / 2 + t.clientWidth / 2});
+}
 const lbClose = () => lb.classList.remove('open');
-document.getElementById('proj').addEventListener('click', e => { const b = e.target.closest('.shot'); if (b) lbShow(+b.dataset.i); });
+document.getElementById('proj').addEventListener('click', e => { const b = e.target.closest('.shot, .pg-slide'); if (b) lbShow(+b.dataset.i); });
 document.getElementById('lb-x').addEventListener('click', lbClose);
 document.getElementById('lb-pv').addEventListener('click', () => lbShow(lbI - 1));
 document.getElementById('lb-nx').addEventListener('click', () => lbShow(lbI + 1));
