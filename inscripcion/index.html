@@ -395,6 +395,10 @@ html.sa .st.on b{border-color:var(--ac)}
 html.sa .ln i,html.sa .nav:after{background:var(--ac)}
 html.sa .hero-tag i{background:var(--ac)}
 html.sa .opt .wm small{color:var(--muted)}
+html.sa.bx{--ac:#ffb020}
+.q.qnote{grid-column:1/-1}
+.qnote p{margin:0;padding:14px 16px;border:1px solid var(--line2,var(--line));border-left:3px solid var(--ac,var(--red));border-radius:8px;background:rgba(255,255,255,.03);color:var(--text2);font-size:.95rem;line-height:1.55}
+.qnote a{color:var(--text);text-decoration:underline}
 
 </style>
 <noscript><style>html.locked{overflow:auto}html.locked .rise{animation-play-state:running}#gate{display:none}</style></noscript>
@@ -461,7 +465,7 @@ function pop(){if(RM||document.documentElement.classList.contains("sa"))return;v
 var LINKS={armadura:"/proyecto/siarmadura",battles:"/proyecto/lmc-battles"};
 var LOGOS={armadura:"/assets/sin-armadura-logo.png",battles:"/assets/lmc-battles-logo.png"};
 var OPTLOGO={"Sin Armadura":{k:"armadura",alt:"Sin Armadura"},"LMC Battles · Build Battle navideño":{k:"battles",alt:"LMC Battles",sub:"Evento finalizado",cls:"sq"}};
-var EVS=[{v:"LMC Battles · Build Battle navideño",k:"battles",p:"Este evento ya terminó",closed:1},{v:"Sin Armadura",k:"armadura",p:"Una conversación honesta sobre tu vida, dentro y fuera de la creación de contenido."},{v:"Próximamente · Nuevo evento",k:"coking",soon:1}];
+var EVS=[{v:"LMC Battles · Build Battle navideño",k:"battles",p:"Este evento ya terminó",closed:1},{v:"Sin Armadura",k:"armadura",p:"Una conversación honesta sobre tu vida, dentro y fuera de la creación de contenido."},{v:"LMC Boxing · Velada de boxeo",k:"boxing",p:"Una velada de boxeo organizada por LMC Studios y traída por Minemu, Zansumi y TheAndreusPR. Pelea o vívela como espectador."},{v:"C▒▒▒▒▒C▒▒▒▒ · Nuevo evento",k:"coking",soon:1}];
 var REG={id:"reg",l:"Acepto las reglas del evento y que usen mis datos solo para la inscripción",k:"radio",o:["Sí, acepto"],r:1,p:1};
 var ABOUT={t:"Cuéntanos de ti",s:"Tú",d:"",q:[
 {id:"mc",l:"¿Cuál es tu nombre de Minecraft?",k:"text",r:1},
@@ -497,8 +501,39 @@ var REDES_SA={t:"Tus redes",s:"Redes",d:"",q:[
 {id:"links",l:"Deja los enlaces de tus redes sociales",k:"links",r:1,h:"agrega todas las que tengas",ph:"Ej: https://youtube.com/@tucanal"},
 REG_SA]};
 
+var REG_BX={id:"reg",l:"Acepto que mis datos se usen solo para la selección de participantes y que, si participo, mi pelea o mi presencia en la velada pueda grabarse, transmitirse y publicarse",k:"radio",o:["Sí, acepto"],r:1,p:1};
+var ABOUT_BX={t:"Quién eres",s:"Tú",d:"",q:[
+{id:"mc",l:"¿Cuál es tu nombre de Minecraft?",k:"text",r:1},
+{id:"dc",l:"¿Cuál es tu usuario de Discord?",k:"text",r:1},
+{id:"edad",l:"¿Cuántos años tienes?",k:"number",r:1},
+{id:"pais",l:"¿De qué país eres?",k:"text",r:1},
+{id:"prem",l:"¿Tu cuenta es premium?",k:"radio",o:["Premium","No premium"],r:1},
+{id:"ed",l:"¿Qué edición juegas?",k:"radio",o:["Java","Bedrock","Ambas"],r:1}]};
+var ROL_BX={t:"Tu participación",s:"Rol",d:"",q:[
+{id:"rolbx",l:"¿Quieres pelear o quieres ser espectador?",k:"radio",o:["Quiero pelear","Quiero ser espectador"],r:1},
+{id:"nesp",l:"Como espectador entrarás con nuestro launcher oficial, pensado para todo el público. Al ser seleccionado te daremos las instrucciones para descargarlo y entrar a la velada.",k:"note",cond:["rolbx","Quiero ser espectador"],a:["Conocer el launcher","/launcher"]},
+{id:"java",l:"¿Tienes Java 21 instalado en tu PC? (el launcher lo necesita)",k:"radio",o:["Sí","No","No sé"],r:1,cond:["rolbx","Quiero ser espectador"]},
+{id:"nfig",l:"Las siguientes preguntas sirven para evaluar a quienes quieren subir al ring.",k:"note",cond:["rolbx","Quiero pelear"]}]};
+var PELEA_BX={t:"Tu pelea",s:"Pelea",d:"",only:["rolbx","Quiero pelear"],q:[
+{id:"opp",l:"¿Con quién quieres boxear?",k:"text",r:1,ph:"Nombre o usuario de la persona"},
+{id:"oppw",l:"¿Por qué quieres enfrentarte a esa persona? Responde detalladamente",k:"area",r:1},
+{id:"estr",l:"¿Eres streamer?",k:"radio",o:["Sí","No"],r:1,h:"los streamers tienen más probabilidad de ser elegidos"},
+{id:"str",l:"Deja el enlace de tu red social principal",k:"text",r:1,cond:["estr","Sí"],ph:"Ej: https://kick.com/tuusuario"},
+{id:"nmec",l:"Esta velada usa un método de PvP único, desarrollado por LMC Studios, muy distinto al combate normal de Minecraft. Hay que aprender mecánicas nuevas.",k:"note"},
+{id:"adap",l:"¿Qué tan capaz te sientes de adaptarte a un sistema de combate nuevo?",k:"radio",o:["Me adapto rápido","Me adapto con algo de práctica","No estoy seguro de poder adaptarme"],r:1},
+{id:"adaw",l:"¿Cómo te prepararías para aprender unas mecánicas de combate que no conoces? Responde detalladamente",k:"area",r:1},
+{id:"pvp",l:"¿Cuánta experiencia tienes en PvP de Minecraft?",k:"radio",o:["Ninguna","Básica","Intermedia","Avanzada"],r:1},
+{id:"prue",l:"¿Podrás asistir a pruebas o entrenamientos antes de la velada para aprender el sistema?",k:"radio",o:["Sí","No","Depende de la fecha"],r:1},
+{id:"mic",l:"¿Tienes micrófono para Discord?",k:"radio",o:["Sí","No"],r:1},
+{id:"disp",l:"¿Cuál es tu horario de juego: por la mañana, tarde o noche?",k:"check",o:["Mañana","Tarde","Noche"],r:1}]};
+var REDES_BX={t:"Tus redes",s:"Redes",d:"",q:[
+{id:"links",l:"Deja los enlaces de tus redes sociales",k:"links",r:1,h:"agrega todas las que tengas",ph:"Ej: https://x.com/tuusuario"},
+{id:"xf",l:"¿Ya sigues en X a todas las cuentas de arriba? Es indispensable para que tomemos en cuenta tu inscripción",k:"radio",o:["Sí, ya las sigo"],r:1},
+REG_BX]};
+
 var EVENTS={
 armadura:[ABOUT_SA,ENTREV_SA,REDES_SA],
+boxing:[ABOUT_BX,ROL_BX,PELEA_BX,REDES_BX],
 battles:[ABOUT,EXPER,{t:"Build Battle navideño",s:"Evento",d:"",q:[
 {id:"bb",l:"¿Has jugado Build Battle antes?",k:"radio",o:["Sí, varias veces","Alguna vez","Sería la primera"],r:1},
 {id:"niv",l:"Del 1 al 5, ¿qué nivel de construcción tienes?",k:"scale"},
@@ -521,7 +556,9 @@ function build(){stepsEl.innerHTML="";stp.innerHTML="";all=[];panels=[];stEls=[]
 S.forEach(function(s,si){
 var pan=el("div","step"),qs=el("div","qs");var h2=el("h2",null,s.t);pan.appendChild(h2);if(s.d)pan.appendChild(el("p","sub",s.d));else h2.className="alone";pan.appendChild(qs);
 s.q.forEach(function(q,qi){
-q.step=si;all.push(q);n++;q.n=n;
+q.step=si;all.push(q);
+if(q.k==="note"){var nd=el("div","q qnote");nd.dataset.id=q.id;if(q.cond)nd.classList.add("off");var npp=el("p",null,q.l);if(q.a){npp.appendChild(document.createTextNode(" "));var nal=el("a",null,q.a[0]);nal.href=q.a[1];nal.target="_blank";nal.rel="noopener";npp.appendChild(nal)}nd.appendChild(npp);qs.appendChild(nd);return}
+n++;q.n=n;
 var d=el("div","q");d.dataset.id=q.id;if(q.cond)d.classList.add("off");d.style.animationDelay=(qi*60)+"ms";
 if(q.k==="area"||q.k==="grid"||(q.k==="check"&&q.o.length>4)||(q.k==="radio"&&q.o.length>3)||q.p)d.classList.add("full");
 var lab=el("label",null,n+". "+q.l);
@@ -552,33 +589,39 @@ if(q.k==="radio"||q.k==="scale"){var r=f.querySelector('input[name="'+q.id+'"]:c
 if(q.k==="check"||q.k==="grid"){return Array.prototype.map.call(f.querySelectorAll('input[name="'+q.id+'"]:checked'),function(x){return x.value}).join(", ")}
 var x=f.elements[q.id];return x&&x.value?x.value.trim():""}
 function check(si){var first=null;
-all.forEach(function(q){if(q.step!==si)return;var d=f.querySelector('.q[data-id="'+q.id+'"]');if(q.cond&&d.classList.contains("off")){d.classList.remove("bad");return}var bad=q.r&&!val(q),msg="Esta pregunta es obligatoria.",v=val(q);if(!bad&&q.k==="number"&&v&&(!/^\d+$/.test(v)||+v<5||+v>99)){bad=true;msg="Escribe una edad válida (de 5 a 99)."}d.querySelector(".err").textContent=msg;d.classList.remove("bad");if(bad){d.classList.add("bad");if(!first)first=d}});
+all.forEach(function(q){if(q.step!==si||q.k==="note")return;var d=f.querySelector('.q[data-id="'+q.id+'"]');if(q.cond&&d.classList.contains("off")){d.classList.remove("bad");return}var bad=q.r&&!val(q),msg="Esta pregunta es obligatoria.",v=val(q);if(!bad&&q.k==="number"&&v&&(!/^\d+$/.test(v)||+v<5||+v>99)){bad=true;msg="Escribe una edad válida (de 5 a 99)."}d.querySelector(".err").textContent=msg;d.classList.remove("bad");if(bad){d.classList.add("bad");if(!first)first=d}});
 if(first)first.scrollIntoView({behavior:"smooth",block:"center"});
 return !first}
 f.addEventListener("input",function(e){var d=e.target.closest&&e.target.closest(".q");if(d)d.classList.remove("bad")});
 f.addEventListener("change",function(e){var d=e.target.closest&&e.target.closest(".q");if(d)d.classList.remove("bad")});
+function stepOn(si){var s=S[si];if(!s||!s.only)return true;return val({id:s.only[0],k:"radio"})===s.only[1]}
+function lastOn(){for(var i=last;i>=0;i--)if(stepOn(i))return i;return 0}
+function renum(){var k=0;all.forEach(function(q){if(q.k==="note")return;var d=f.querySelector('.q[data-id="'+q.id+'"]');if(!d||!stepOn(q.step)||d.classList.contains("off"))return;k++;var l=d.querySelector("label");if(l&&l.firstChild&&l.firstChild.nodeType===3)l.firstChild.nodeValue=k+". "+q.l})}
 function render(dir){
 panels.forEach(function(p,i){p.style.display=i===cur?"block":"none";p.classList.remove("in-r","in-l");if(i===cur&&dir){void p.offsetWidth;p.classList.add(dir>0?"in-r":"in-l")}});
-stEls.forEach(function(s,i){s.classList.toggle("on",i===cur);s.classList.toggle("dn",i<cur);if(i===cur)s.setAttribute("aria-current","step");else s.removeAttribute("aria-current")});
-lnEls.forEach(function(l,i){l.classList.toggle("dn",i<cur)});
-hd.style.setProperty("--p",((cur+1)/S.length*100)+"%");
+var vis=0,pos=0,tot=0;S.forEach(function(_,i){if(stepOn(i)){tot++;if(i<=cur)pos=tot}});
+stEls.forEach(function(s,i){var on=stepOn(i);s.style.display=on?"":"none";if(on){vis++;s.querySelector("b").textContent=String(vis)}s.classList.toggle("on",i===cur);s.classList.toggle("dn",i<cur);if(i===cur)s.setAttribute("aria-current","step");else s.removeAttribute("aria-current")});
+lnEls.forEach(function(l,i){l.style.display=stepOn(i+1)?"":"none";l.classList.toggle("dn",i<cur)});
+hd.style.setProperty("--p",(pos/tot*100)+"%");
 bk.style.visibility=cur===0?"hidden":"visible";
-nxt.textContent=cur===last?"Enviar formulario":"Siguiente";
-nx.classList.toggle("last",cur===last);
-nx.type=cur===last?"submit":"button"}
+renum();var isL=cur===lastOn();nxt.textContent=isL?"Enviar formulario":"Siguiente";
+nx.classList.toggle("last",isL);
+nx.type=isL?"submit":"button"}
 function go(dir){
 if(dir>0&&!check(cur))return;
 er.hidden=true;
-cur=Math.max(0,Math.min(last,cur+dir));render(dir);
+var nc=cur+dir;while(nc>=0&&nc<=last&&!stepOn(nc))nc+=dir;if(nc<0||nc>last)return;cur=nc;render(dir);
 stp.scrollIntoView({behavior:"smooth",block:"center"})}
-nx.addEventListener("click",function(){if(cur<last)go(1)});
+nx.addEventListener("click",function(){if(cur<lastOn())go(1)});
 bk.addEventListener("click",function(){go(-1)});
-f.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"&&(e.target.type==="text"||e.target.type==="number")){e.preventDefault();if(cur<last)go(1)}});
+f.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"&&(e.target.type==="text"||e.target.type==="number")){e.preventDefault();if(cur<lastOn())go(1)}});
 var XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
 var LMC={u:"lmcstudi0s",n:"LMC Studios ™",h:"@lmcstudi0s",img:["/assets/avatars/lmcstudios-gato.png","/assets/avatars/lmcstudios.png","/assets/lmcstudios.png"],logo:1};
 var MINEMU={u:"MinemuNetwork",n:"Minemu Network",h:"@MinemuNetwork",img:["/assets/color%20degradado.png"],logo:1};
 var ANDREUS={u:"Andreuspf",n:"ᴸᴹᶜ | TheAndreusPR",h:"@Andreuspf",ini:"A",img:["/assets/avatars/andreus.png","https://unavatar.io/x/Andreuspf"]};
-var FOLLOW={battles:{a:[LMC,MINEMU],p:"Síguelas para tener más posibilidades de entrar."},
+var ZANSUMI={u:"Zansumi",n:"Zansumi",h:"@Zansumi",ini:"Z",img:["/assets/avatars/zansumi.png","https://unavatar.io/x/Zansumi"]};
+var FOLLOW={boxing:{a:[LMC,MINEMU,ZANSUMI,ANDREUS],p:"Seguir estas cuentas en X es indispensable para que tu inscripción sea tomada en cuenta."},
+battles:{a:[LMC,MINEMU],p:"Síguelas para tener más posibilidades de entrar."},
 armadura:{a:[LMC,ANDREUS],p:"Síguelas para tener más oportunidad de ser entrevistado."},
 coking:{a:[LMC,MINEMU],p:"Síguelas para tener más posibilidades de entrar."}};
 function avatar(a){
@@ -599,8 +642,9 @@ l.appendChild(avatar(a));
 var tx=el("span","ft");tx.appendChild(el("b",null,a.n));tx.appendChild(el("small",null,a.h));l.appendChild(tx);
 l.appendChild(el("span","go2","Seguir"));fg.appendChild(l)});
 fw.appendChild(fg);return fw}
-function upd(){all.forEach(function(q){if(!q.cond)return;var d=f.querySelector('.q[data-id="'+q.id+'"]'),on=val({id:q.cond[0],k:"radio"})===q.cond[1];d.classList.toggle("off",!on);if(!on){var x=f.elements[q.id];if(x)x.value=""}})}
+function upd(){all.forEach(function(q){if(!q.cond)return;var d=f.querySelector('.q[data-id="'+q.id+'"]'),on=val({id:q.cond[0],k:"radio"})===q.cond[1];d.classList.toggle("off",!on);if(!on){var x=f.elements[q.id];if(x)x.value=""}});renum()}
 f.addEventListener("change",upd);
+f.addEventListener("change",function(e){if(e.target.name==="rolbx")render(0)});
 
 var G='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
 var authBox=el("div","auth");authBox.id="auth";
@@ -646,8 +690,9 @@ afterAuth();
 
 function mount(sel){build();panels[last].insertBefore(buildFollow(curEv),panels[last].querySelector(".qs"));if(sel){var r=f.querySelector('input[name="ev"]');Array.prototype.forEach.call(f.querySelectorAll('input[name="ev"]'),function(x){if(x.value===sel)x.checked=true})}render(0)}
 mount();
-f.addEventListener("change",function(e){if(e.target.name!=="ev")return;var v=e.target.value,ev=EVS.filter(function(x){return x.v===v})[0],h1=document.querySelector(".hero h1"),sm=document.querySelector(".hero small"),n=v.split(" · ");h1.textContent=n[0];sm.textContent=n[1]||"";var H=document.documentElement,hp=document.querySelector(".hero p"),isSA=!!ev&&ev.k==="armadura";hp.textContent=(ev&&ev.p)||"";if(ev&&ev.k!==curEv){var vl=document.getElementById("veil");vl.classList.remove("go");void vl.offsetWidth;vl.classList.add("go");[".hero-tag",".hero small",".hero h1",".hero p",".hero-host"].forEach(function(q,i){var x=document.querySelector(q);if(!x)return;x.classList.remove("swap");void x.offsetWidth;x.style.setProperty("--si",i);x.classList.add("swap")})}
-H.classList.toggle("sa",isSA);var LG=ev&&LOGOS[ev.k];h1.classList.toggle("has-logo",!!LG);if(LG)sm.textContent="";if(LG){h1.textContent="";var hl=el("img","hlogo");hl.src=LG;hl.onerror=function(){this.onerror=null;this.src="https://lmcstudios.art"+LG};hl.alt=n[0];hl.width=1200;hl.height=700;var ha=el("a","hlink");ha.href=LINKS[ev.k];ha.target="_blank";ha.rel="noopener";ha.setAttribute("aria-label","Ver el proyecto "+n[0]);ha.appendChild(hl);h1.appendChild(ha)}
+f.addEventListener("change",function(e){if(e.target.name!=="ev")return;var v=e.target.value,ev=EVS.filter(function(x){return x.v===v})[0],h1=document.querySelector(".hero h1"),sm=document.querySelector(".hero small"),n=v.split(" · ");h1.textContent=n[0];sm.textContent=n[1]||"";var H=document.documentElement,hp=document.querySelector(".hero p"),isSA=!!ev&&(ev.k==="armadura"||ev.k==="boxing");hp.textContent=(ev&&ev.p)||"";if(ev&&ev.k!==curEv){var vl=document.getElementById("veil");vl.classList.remove("go");void vl.offsetWidth;vl.classList.add("go");[".hero-tag",".hero small",".hero h1",".hero p",".hero-host"].forEach(function(q,i){var x=document.querySelector(q);if(!x)return;x.classList.remove("swap");void x.offsetWidth;x.style.setProperty("--si",i);x.classList.add("swap")})}
+H.classList.toggle("sa",isSA);H.classList.toggle("bx",!!ev&&ev.k==="boxing");
+var hh=document.querySelector(".hero-host");if(hh&&ev){var bxm=ev.k==="boxing";hh.setAttribute("aria-label",bxm?"Traída por Minemu, Zansumi y TheAndreusPR":"Presentado por ᴸᴹᶜ | TheAndreusPR");hh.querySelector("span").textContent=bxm?"traída por":"con";hh.querySelector("b").textContent=bxm?"Minemu · Zansumi · TheAndreusPR":"ᴸᴹᶜ | TheAndreusPR"}var LG=ev&&LOGOS[ev.k];h1.classList.toggle("has-logo",!!LG);if(LG)sm.textContent="";if(LG){h1.textContent="";var hl=el("img","hlogo");hl.src=LG;hl.onerror=function(){this.onerror=null;this.src="https://lmcstudios.art"+LG};hl.alt=n[0];hl.width=1200;hl.height=700;var ha=el("a","hlink");ha.href=LINKS[ev.k];ha.target="_blank";ha.rel="noopener";ha.setAttribute("aria-label","Ver el proyecto "+n[0]);ha.appendChild(hl);h1.appendChild(ha)}
 if(ev&&ev.k!==curEv){curEv=ev.k;S=[EVSTEP].concat(EVENTS[curEv]);mount(v);panels[0].classList.add("evswap")}});
 addEventListener("click",function(e){if(RM)return;var t=e.target.closest&&e.target.closest(".btn,.sec,.opt");if(!t)return;
 var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,p=document.createElement("span");p.className="rp";
@@ -655,10 +700,10 @@ p.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;
 f.addEventListener("submit",function(e){
 e.preventDefault();er.hidden=true;
 if(curEv==="battles"){er.innerHTML='Las inscripciones de LMC Battles ya están cerradas: la lista oficial de participantes ya fue anunciada. Revísala <a href="https://x.com/LMCStudi0s/status/2132916313106305082?a=LeQigVyLckN5MvdjkKg&amp;s=20" target="_blank" rel="noopener" style="text-decoration:underline">aquí</a>.';er.hidden=false;return}
-for(var i=0;i<=last;i++){if(!check(i)){if(i!==cur){cur=i;render(-1)}check(i);return}}
+for(var i=0;i<=last;i++){if(!stepOn(i))continue;if(!check(i)){if(i!==cur){cur=i;render(-1)}check(i);return}}
 if(hi.value)return;
 var evn=val(all[0]).split(" · ")[0],lines=[],rmap={};
-all.forEach(function(q){if(q.cond&&val({id:q.cond[0],k:"radio"})!==q.cond[1])return;if(!q.p&&q.id!=="ev"){var a=(val(q)||"(sin respuesta)").slice(0,q.k==="links"?900:500);rmap[q.id]=a;lines.push("**"+q.l+"**\n"+a)}});
+all.forEach(function(q){if(q.k==="note"||!stepOn(q.step))return;if(q.cond&&val({id:q.cond[0],k:"radio"})!==q.cond[1])return;if(!q.p&&q.id!=="ev"){var a=(val(q)||"(sin respuesta)").slice(0,q.k==="links"?900:500);rmap[q.id]=a;lines.push("**"+q.l+"**\n"+a)}});
 function showE(m){er.textContent=m;er.hidden=false}
 var A=window.LMCAUTH,U=A&&A.user&&A.user();
 if(!A||!A.configured){showE("El inicio de sesión aún no está configurado. Avisa al administrador.");return}
