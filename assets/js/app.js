@@ -127,7 +127,7 @@ const projects = [
      gallery:[{src:'assets/nexo.png', caption:'Archivos de pruebas'}],
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · producción y promoción"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
 
-  {name:'El Jale', slug:'el-jale', cat:'Eventos', img:'el-jale.png', date:'2026-12-21', dateLabel:'21 dic 2026', dateNote:'Fecha', news:true,
+  {name:'El Jale', slug:'el-jale', cat:'Eventos', img:'el-jale-banner.png', date:'2026-12-21', dateLabel:'21 dic 2026', dateNote:'Fecha', news:true,
    desc:'El Jale: un reload de LMC Battles, batalla de construcción en colaboración con Mira Productions.',
    credit:'LMC Studios ™ y Mira Productions', status:'Próximamente',
    details:{
@@ -136,8 +136,8 @@ const projects = [
      long:['El Jale es un reload de LMC Battles, nuestra batalla de construcción, en colaboración con Mira Productions.','Mantente atento a nuestros próximos anuncios.'],
      points:["Parte de LMC Battles, la batalla de construcción de LMC Studios.", "Mapa de construcción y plugin de la modalidad desarrollados para el evento original.", "Regresa como El Jale, en colaboración con Mira Productions."],
      links:[{label:'Mira Productions', url:'https://zansumi.github.io/Mira-Productions/'}],
-     gallery:[{src:'assets/avatars/el-jale.png', caption:'El Jale · arte oficial'},{src:'assets/avatars/el-jale-banner.png', caption:'Banner oficial de El Jale'},{src:'assets/avatars/el-jale-collab.png', caption:'El Jale · colaboración'},{src:'assets/avatars/el-jale-logo.png', caption:'Logo de El Jale'}],
-     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · Producción y desarrollo original", "also": ["yokiu"]}, {"name": "Mira Productions", "role": "Producción en colaboración"}, {"name": "Zansumi", "role": "Diseño gráfico"}, {"name": "Juliokingdom", "role": "Ideas creativas"}, {"name": "TheandreusPR", "role": "Desarrollador del plugin original"}, {"name": "Yokiu", "role": "Desarrollador del LMC Launcher"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
+     gallery:[{src:'assets/avatars/el-jale-banner.png', caption:'Banner oficial de El Jale'},{src:'assets/avatars/el-jale.png', caption:'El Jale · arte oficial'},{src:'assets/avatars/el-jale-collab.png', caption:'El Jale · colaboración'},{src:'assets/avatars/el-jale-logo.png', caption:'Logo de El Jale'}],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · Producción y desarrollo original", "also": ["yokiu"]}, {"name": "Mira Productions", "role": "Producción en colaboración"}, {"name": "Zansumi", "role": "Diseño gráfico"}, {"name": "TheandreusPR", "role": "Desarrollador del plugin original"}, {"name": "Yokiu", "role": "Desarrollador del LMC Launcher"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
 
   {name:'LMC Battles', cat:'Eventos', img:'lmc-battles-v2.png', cardImg:'lmc-battles-anim.mp4', flyer:'buildbate2.png', date:'2026-12-17', dateLabel:'17 dic 2026', dateNote:'Finalización',
    desc:'Batalla de construcción, nuestro 2.º evento oficial. El evento ya terminó: los ganadores fueron ElAlas90 y Yegopalth.',
