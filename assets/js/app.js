@@ -127,6 +127,18 @@ const projects = [
      gallery:[{src:'assets/nexo.png', caption:'Archivos de pruebas'}],
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · producción y promoción"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
 
+  {name:'El Jale', slug:'el-jale', cat:'Eventos', img:'el-jale.png', date:'2026-12-21', dateLabel:'21 dic 2026', dateNote:'Fecha', news:true,
+   desc:'El Jale: un reload de LMC Battles, batalla de construcción en colaboración con Mira Productions.',
+   credit:'LMC Studios ™ y Mira Productions', status:'Próximamente',
+   details:{
+     slider:true,
+     stats:[{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'}],
+     long:['El Jale es un reload de LMC Battles, nuestra batalla de construcción, en colaboración con Mira Productions.','Mantente atento a nuestros próximos anuncios.'],
+     points:["Parte de LMC Battles, la batalla de construcción de LMC Studios.", "Mapa de construcción y plugin de la modalidad desarrollados para el evento original.", "Regresa como El Jale, en colaboración con Mira Productions."],
+     links:[{label:'Mira Productions', url:'https://zansumi.github.io/Mira-Productions/'}],
+     gallery:[{src:'assets/avatars/el-jale.png', caption:'El Jale · arte oficial'},{src:'assets/avatars/el-jale-banner.png', caption:'Banner oficial de El Jale'},{src:'assets/avatars/el-jale-collab.png', caption:'El Jale · colaboración'},{src:'assets/avatars/el-jale-logo.png', caption:'Logo de El Jale'}],
+     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · Producción y desarrollo original", "also": ["yokiu"]}, {"name": "Mira Productions", "role": "Producción en colaboración"}, {"name": "Zansumi", "role": "Diseño gráfico"}, {"name": "Juliokingdom", "role": "Ideas creativas"}, {"name": "TheandreusPR", "role": "Desarrollador del plugin original"}, {"name": "Yokiu", "role": "Desarrollador del LMC Launcher"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
+
   {name:'LMC Battles', cat:'Eventos', img:'lmc-battles-v2.png', cardImg:'lmc-battles-anim.mp4', flyer:'buildbate2.png', date:'2026-12-17', dateLabel:'17 dic 2026', dateNote:'Finalización',
    desc:'Batalla de construcción, nuestro 2.º evento oficial. El evento ya terminó: los ganadores fueron ElAlas90 y Yegopalth.',
    credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Evento terminado',
@@ -484,6 +496,11 @@ function lmcCard(m){
   const wsrc = w => /^assets\//.test(w[1]) ? w[1] : A + w[1];
   return `<div class="crew-m lmc"><img class="av logo" src="${A}lmcstudios.png" alt=""><div><h3>${esc(m.name)}</h3>${m.role ? `<p>${esc(m.role)}</p>` : ''}</div><div class="who-list">${who.map(w => { const u = PEOPLE[w[0]].url, t = u ? 'a' : 'div'; return `<${t} class="who"${u ? ` href="${esc(u)}" target="_blank" rel="noopener"` : ''}><img src="${wsrc(w)}" alt="" loading="lazy"${w[3] ? ` data-try="${w[3]}" onerror="var n=(this.dataset.try||'').split(',').filter(Boolean);if(n.length){this.src=n.shift();this.dataset.try=n.join(',')}else{this.style.visibility='hidden'}"` : ''}><b>${w[2]}</b>${u ? '<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>' : ''}</${t}>`; }).join('')}</div></div>`;
 }
+function miraCard(m){
+  const M = 'https://zansumi.github.io/Mira-Productions/', logo = M + 'assets/logopage.webp';
+  const av = A + 'shiro.png';
+  return `<div class="crew-m lmc"><img class="av logo" src="${logo}" alt=""><div><h3><a href="${M}" target="_blank" rel="noopener">${esc(m.name)}</a></h3><p>${esc(m.role)}</p></div><div class="who-list"><a class="who" href="https://x.com/TheArticShiro" target="_blank" rel="noopener"><img src="${av}" alt=""><b>Shiro · Owner</b><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div></div>`;
+}
 function renderProject(p){
   const d = p.details || {};
   clearInterval(galTimer);
@@ -567,6 +584,7 @@ function renderProject(p){
      ${extraSecs}
      ${team.length ? `<div class="proj-sec"><h2>Equipo</h2><div class="crew">${team.map(m => {
         if (m.name === 'LMC Studios ™') return lmcCard(m);
+        if (m.name === 'Mira Productions') return miraCard(m);
         const f = PEOPLE[m.name.toLowerCase()] || PEOPLE[m.name.toLowerCase().replace(/[^a-z0-9_]/g, '')] || {}, tag = f.url ? 'a' : 'div', ext = /^https?:/.test(f.url || '');
         return `<${tag} class="crew-m${f.url ? ' lnk' : ''}"${f.url ? ` href="${esc(f.url)}"${ext ? ' target="_blank" rel="noopener"' : ''}` : ''}>${f.src ? `<img class="av${f.logo ? ' logo' : ''}${f.wide ? ' wide' : ''}" src="${esc(f.src)}"${f.try ? ` data-try="${esc(f.try.join(','))}"` : ''} alt="" loading="lazy">` : `<span class="av" aria-hidden="true">${esc((m.name.match(/[A-Za-z0-9\u00C0-\u024F]/) || ['?'])[0]).toUpperCase()}</span>`}<div><h3>${esc(m.name)}</h3>${m.role ? `<p>${esc(m.role)}</p>` : ''}${f.tag ? `<p class="crew-tag"><i class="fab fa-discord" aria-hidden="true"></i> ${esc(f.tag)}</p>` : ''}</div>${f.url ? '<i class="fa-solid fa-arrow-up-right-from-square go" aria-hidden="true"></i>' : ''}</${tag}>`;
       }).join('')}</div></div>` : ''}
