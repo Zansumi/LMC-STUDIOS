@@ -127,17 +127,21 @@ const projects = [
      gallery:[{src:'assets/nexo.png', caption:'Archivos de pruebas'}],
      team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · producción y promoción"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
 
-  {name:'El Jale', slug:'el-jale', cat:'Eventos', img:'el-jale-banner.png', date:'2026-12-21', dateLabel:'21 dic 2026', dateNote:'Fecha', news:true,
-   desc:'El Jale: un reload de LMC Battles, batalla de construcción en colaboración con Mira Productions.',
-   credit:'LMC Studios ™ y Mira Productions', status:'Próximamente',
+  {name:'El Jale', slug:'el-jale', cat:'Eventos', img:'el-jale-banner.png', date:'2026-12-21', dateLabel:'21 dic 2026', dateNote:'Finalización', news:true,
+   desc:'El Jale ya terminó: Papita21XD ganó la batalla de construcción, en colaboración con Mira Productions.',
+   credit:'LMC Studios ™ y Mira Productions', url:'https://www.twitch.tv/videos/2965343142', status:'Evento terminado',
    details:{
      slider:true,
-     stats:[{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'}],
-     long:['El Jale es un reload de LMC Battles, nuestra batalla de construcción, en colaboración con Mira Productions.','Mantente atento a nuestros próximos anuncios.'],
-     points:["Parte de LMC Battles, la batalla de construcción de LMC Studios.", "Mapa de construcción y plugin de la modalidad desarrollados para el evento original.", "Regresa como El Jale, en colaboración con Mira Productions."],
-     links:[{label:'Mira Productions', url:'https://zansumi.github.io/Mira-Productions/'}],
-     gallery:[{src:'assets/avatars/el-jale-banner.png', caption:'Banner oficial de El Jale'},{src:'assets/avatars/el-jale.png', caption:'El Jale · arte oficial'},{src:'assets/avatars/el-jale-collab.png', caption:'El Jale · colaboración'},{src:'assets/avatars/el-jale-logo.png', caption:'Logo de El Jale'}],
-     team:[{"name": "LMC Studios ™", "role": "Equipo de desarrollo · Producción y desarrollo original", "also": ["yokiu"]}, {"name": "Mira Productions", "role": "Producción en colaboración"}, {"name": "Zansumi", "role": "Diseño gráfico"}, {"name": "TheandreusPR", "role": "Desarrollador del plugin original"}, {"name": "Yokiu", "role": "Desarrollador del LMC Launcher"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
+     stats:[{icon:'fa-solid fa-users', value:'30', label:'Pico de jugadores'},{icon:'fa-solid fa-trophy', value:'Papita21XD', label:'Ganador'},{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'}],
+     long:['El Jale, un reload de LMC Battles en colaboración con Mira Productions, ya finalizó. [Papita21XD](https://kick.com/papita21xd) ganó un cupo para [Salvando la Navidad](https://zansumi.github.io/Mira-Productions/#proyecto/salvando-la-navidad) y un cupo de boxeo en [LMC Boxing](https://lmcstudios.art/proyecto/lmc-boxing).',
+       'El segundo lugar fue para [Articx2009](https://www.twitch.tv/artic2009pe), con las mejores construcciones.',
+       'El evento terminó con un pico de 30 jugadores simultáneos y sin ninguna caída, gracias a la infraestructura de Minemu Hosting.',
+       'Quedó guardado en el [Twitch de LMC Studios](https://www.twitch.tv/videos/2965343142) y es el primero de muchos eventos que se transmitirán.',
+       'Fue una colaboración con los resultados esperados. Muchas gracias a [Mira Productions](https://zansumi.github.io/Mira-Productions/), seguiremos colaborando.'],
+     points:["Parte de LMC Battles, la batalla de construcción de LMC Studios.", "Regresó como El Jale, en colaboración con Mira Productions.", "Evento finalizado: ganó Papita21XD, con Articx2009 en segundo lugar.", "Pico de 30 jugadores simultáneos, sin caídas."],
+     links:[{label:'Ver el evento en Twitch', url:'https://www.twitch.tv/videos/2965343142', icon:'fa-brands fa-twitch'},{label:'Mira Productions', url:'https://zansumi.github.io/Mira-Productions/'}],
+     gallery:[{src:'assets/avatars/el-jale-puntajes.png', caption:'Puntajes de la ronda 3'},{src:'assets/avatars/el-jale-jugadores.png', caption:'Jugadores en el evento · 36 conectados en la lista'},{src:'assets/avatars/el-jale-banner.png', caption:'Banner oficial de El Jale'},{src:'assets/avatars/el-jale.png', caption:'El Jale · arte oficial'},{src:'assets/avatars/el-jale-collab.png', caption:'El Jale · colaboración'},{src:'assets/avatars/el-jale-logo.png', caption:'Logo de El Jale'}],
+     team:[{"name": "Papita21XD", "role": "Ganador · 1.er lugar"}, {"name": "Articx2009", "role": "2.º lugar"}, {"name": "LMC Studios ™", "role": "Equipo de desarrollo · Producción y desarrollo original", "also": ["yokiu"]}, {"name": "Mira Productions", "role": "Producción en colaboración"}, {"name": "Zansumi", "role": "Diseño gráfico"}, {"name": "TheandreusPR", "role": "Desarrollador del plugin original"}, {"name": "Yokiu", "role": "Desarrollador del LMC Launcher"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
 
   {name:'LMC Battles', cat:'Eventos', img:'lmc-battles-v2.png', cardImg:'lmc-battles-anim.mp4', flyer:'buildbate2.png', date:'2026-12-17', dateLabel:'17 dic 2026', dateNote:'Finalización',
    desc:'Batalla de construcción, nuestro 2.º evento oficial. El evento ya terminó: los ganadores fueron ElAlas90 y Yegopalth.',
@@ -454,6 +458,8 @@ const PEOPLE = {
   'raulcasual_07':{src:'assets/raul.png', url:'https://x.com/Raulcasual7'},
   'an7hu':{src:A+'an7hu.jpg', url:'https://x.com/An7huCYT'},
   'roger':{src:A+'roger.png'},
+  'papita21xd':{src:A+'papita21xd.png', url:'https://kick.com/papita21xd'},
+  'articx2009':{src:A+'articx2009.png', url:'https://www.twitch.tv/artic2009pe'},
   'elalas90':{src:A+'elalas90.png'},
   'yegopalth':{src:A+'yegopalth.png'},
   'relamlol':{src:A+'relamlol.png', url:'https://zansumi.github.io/RelamLOL/'},
@@ -568,7 +574,7 @@ function renderProject(p){
      <div class="proj-main ${cls}${p.soon ? ' soon' : ''}">
        ${L.length ? `<div class="pm-side">${L.join('')}</div>` : ''}
        <div class="proj-text">
-         ${p.soon ? items.join('') : ''}<div class="proj-desc">${paras.map(t => `<p>${esc(t)}</p>`).join('')}</div>
+         ${p.soon ? items.join('') : ''}<div class="proj-desc">${paras.map(t => `<p>${esc(t).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')}</p>`).join('')}</div>
          ${d.points && d.points.length ? `<h2 class="dev-h">Historia de desarrollo</h2><ol class="tl">${d.points.map((t,k) => `<li class="tl-i"><div class="tl-c"><span class="tl-n">Etapa ${String(k+1).padStart(2,'0')}</span><p>${esc(t)}</p></div></li>`).join('')}</ol>` : ''}
          <div class="proj-actions">
            ${p.cta ? `<a class="btn primary" href="${esc(p.cta.url)}"><i class="${p.cta.icon || 'fa-solid fa-pen-to-square'}" aria-hidden="true"></i>${esc(p.cta.label)}</a>` : ''}
