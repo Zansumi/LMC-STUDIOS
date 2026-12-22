@@ -109,7 +109,7 @@ const projects = [
    desc:'Evento extremo fanmade basado en DEDSAFIO 3. ¿Crees poder sobrevivir?',
    credit:'LMC Studios ™ y Axolotl Studios', url:'https://x.com/LMCStudi0s/status/2057556127861129547', status:'Evento terminado',
    details:{
-     stats:[{icon:'fa-solid fa-users', value:'~40', label:'Jugadores'},{icon:'fa-solid fa-microchip', value:'Forge 1.20.1', label:'Loader'}],
+     stats:[{icon:'fa-solid fa-users', value:'~40', label:'Jugadores'},{icon:'fa-solid fa-microchip', value:'Forge 1.20.1', label:'Versión'}],
      long:['Un servidor fanmade de la serie Dedsafio que recrea sus novedades y cambios de dificultad. ¿Crees poder sobrevivir?',
        'Idea traída por Axolotl Studios y gestionada promocionalmente por LMC Studios. B4m3, fundador de Axolotl Studios, y LMC Studios lideraron un desarrollo que recreó DEDSAFIO 3 de la forma más fiel posible, con animaciones de muerte, avisos y eventos custom.'],
      points:["Lanzamiento el 21 de mayo de 2026, con un pico de 25 jugadores durante la primera jornada.", "Los cupos se completaron y el evento alcanzó aproximadamente 40 participantes.", "Desarrollado sobre Forge 1.20.1 con mods y datapacks de dominio público, e incorporó animaciones de muerte, avisos y eventos personalizados fieles a DEDSAFIO 3.", "Se detectó una acumulación irregular de tótems por parte de un equipo; se decidió no intervenir para preservar la dinámica competitiva.", "Al día siguiente Axolotl Studios cesó su actividad sin previo aviso y los derechos del nombre pasaron a LMC Studios ™. Con la salida del estudio desarrollador, el evento concluyó."],
@@ -120,7 +120,7 @@ const projects = [
    desc:'Volvemos a la 1.8 para conquistar el Nexus del equipo rival.',
    credit:'LMC Studios ™', url:'https://x.com/Andreuspf/status/2073634084044120107', status:'Evento terminado',
    details:{
-     stats:[{icon:'fa-solid fa-users', value:'10', label:'Pico de jugadores'},{icon:'fa-solid fa-microchip', value:'Paper 1.8', label:'Loader'}],
+     stats:[{icon:'fa-solid fa-users', value:'10', label:'Pico de jugadores'},{icon:'fa-solid fa-microchip', value:'Paper 1.8', label:'Versión'}],
      long:['El 12 de julio inauguramos el estudio con Destruye el Nexus. Volvimos al pasado, a la 1.8, para intentar conquistar el Nexus del equipo rival.',
        'Fue nuestro primer evento oficial como estudio independiente: una modalidad poco vista en eventos que trajo el aire de nostalgia de la 1.8.'],
      points:["Inauguración del estudio como productora independiente el 12 de julio de 2026, con su primer evento oficial.", "Modalidad Nexus en versión 1.8 (Paper), con plugin desarrollado por un colaborador externo.", "Evento recreativo, sin premios, con un pico de 10 jugadores.", "Producción y promoción a cargo de LMC Studios ™, con hosting oficial de Minemu Hosting."],
@@ -132,13 +132,12 @@ const projects = [
    credit:'LMC Studios ™ y Mira Productions', url:'https://www.twitch.tv/videos/2965343142', status:'Evento terminado',
    details:{
      slider:true,
-     stats:[{icon:'fa-solid fa-users', value:'30', label:'Pico de jugadores'},{icon:'fa-solid fa-trophy', value:'Papita21XD', label:'Ganador'},{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'}],
+     stats:[{icon:'fa-solid fa-users', value:'30', label:'Pico de jugadores'},{icon:'fa-solid fa-trophy', value:'Papita21XD', label:'Ganador'},{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Versión'}],
      long:['El Jale, un reload de LMC Battles en colaboración con Mira Productions, ya finalizó. [Papita21XD](https://kick.com/papita21xd) ganó un cupo para [Salvando la Navidad](https://zansumi.github.io/Mira-Productions/#proyecto/salvando-la-navidad) y un cupo de boxeo en [LMC Boxing](https://lmcstudios.art/proyecto/lmc-boxing).',
        'El segundo lugar fue para [Articx2009](https://www.twitch.tv/artic2009pe), con las mejores construcciones.',
        'El evento terminó con un pico de 30 jugadores simultáneos y sin ninguna caída, gracias a la infraestructura de Minemu Hosting.',
        'Quedó guardado en el [Twitch de LMC Studios](https://www.twitch.tv/videos/2965343142) y es el primero de muchos eventos que se transmitirán.',
        'Fue una colaboración con los resultados esperados. Muchas gracias a [Mira Productions](https://zansumi.github.io/Mira-Productions/), seguiremos colaborando.'],
-     points:["Parte de LMC Battles, la batalla de construcción de LMC Studios.", "Regresó como El Jale, en colaboración con Mira Productions.", "Evento finalizado: ganó Papita21XD, con Articx2009 en segundo lugar.", "Pico de 30 jugadores simultáneos, sin caídas."],
      videos:[{src:'assets/avatars/el-jale-creditos.mp4', caption:'Créditos finales de El Jale'}],
      twitch:{clip:'WimpyAwkwardDolphinGrammarKing-2a4pYHKY9yRSTiRV', caption:'Clip del ganador · Papita21XD'},
      links:[{label:'Ver el evento en Twitch', url:'https://www.twitch.tv/videos/2965343142', icon:'fa-brands fa-twitch'},{label:'Mira Productions', url:'https://zansumi.github.io/Mira-Productions/'}],
@@ -150,7 +149,7 @@ const projects = [
    credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2082207789443604546', status:'Evento terminado',
    details:{
      slider:true,
-     stats:[{icon:'fa-solid fa-users', value:'23', label:'Pico de jugadores'},{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'},{icon:'fa-solid fa-trophy', value:'ElAlas90 y Yegopalth', label:'Ganadores'}],
+     stats:[{icon:'fa-solid fa-users', value:'23', label:'Pico de jugadores'},{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Versión'},{icon:'fa-solid fa-trophy', value:'ElAlas90 y Yegopalth', label:'Ganadores'}],
      long:['LMC Battles, nuestra batalla de construcción y segundo evento oficial del estudio, ya finalizó. Los ganadores fueron ElAlas90 y Yegopalth, y el tercer lugar fue para Dramauder.','Gracias a todas las personas que participaron y a quienes siguieron el evento. Mantente atento a nuestros próximos anuncios.'],
      points:["Anunciado originalmente para el 1 de agosto de 2026 como segundo evento oficial del estudio.", "Desarrollo completado: mapa de construcción y plugin de la modalidad.", "Relanzamiento en diciembre de 2026 como Build Battle navideño.", "Evento finalizado: ganaron ElAlas90 y Yegopalth, con Dramauder en tercer lugar.", "Los ganadores se llevaron el premio de $3 USD; los comprobantes de envío están más abajo, con los datos personales censurados."],
      videos:[{src:'assets/avatars/lmc-battles-anim.mp4', caption:'Animación de LMC Battles'}, {src:'assets/avatars/battles/creditos-finales.mp4', caption:'Créditos finales de LMC Battles'}],
@@ -187,7 +186,7 @@ const projects = [
    desc:'Network con skywars, bedwars, survival, pvp y más. Hecha bajo Team LMC.',
    credit:'zFrixz y LMC Studios ™', url:'https://www.tiktok.com/@zanfrix_network', status:'Servidor terminado',
    details:{
-     stats:[{icon:'fa-solid fa-users', value:'20', label:'Jugadores simultáneos (aprox.)'},{icon:'fa-solid fa-microchip', value:'Paper 1.20.4', label:'Loader'}],
+     stats:[{icon:'fa-solid fa-users', value:'20', label:'Jugadores simultáneos (aprox.)'},{icon:'fa-solid fa-microchip', value:'Paper 1.20.4', label:'Versión'}],
      long:['Un servidor de minijuegos (skywars, bedwars, survival, pvp y más) hecho fuera del estudio, pero considerado parte de él porque se creó bajo Team LMC Studios, antes de separarse de Team LMC en 2024.',
        'Idea de zFrixz y LMC Studios, motivados por explorar la creación de servidores y eventos. Tras una experiencia poco satisfactoria en otras networks, levantaron la propia sobre el equipo local de LMC Studios.'],
      points:["Apertura el 20 de abril de 2024 como network de minijuegos bajo Team LMC, antecedente directo del estudio.", "Plugins y sistemas personalizados desarrollados por LMC Studios; promoción en TikTok y mediante streamers invitados.", "Alcanzó cerca de 20 jugadores simultáneos, resultado acorde a lo esperado.", "La experiencia consolidó la decisión de crear nuevos proyectos y dio origen a LMC Studios ™.", "El cierre se realizó junto a la comunidad y quedó registrado en un clip."],
@@ -199,7 +198,7 @@ const projects = [
    desc:'Network ambiciosa con tienda web, hosting externo y 10 jugadores activos.',
    credit:'zFrixz', url:'https://www.tiktok.com/@sumixcraft', status:'Servidor terminado',
    details:{
-     stats:[{icon:'fa-solid fa-users', value:'10', label:'Pico de jugadores activos'},{icon:'fa-solid fa-microchip', value:'Paper 1.21.1', label:'Loader'}],
+     stats:[{icon:'fa-solid fa-users', value:'10', label:'Pico de jugadores activos'},{icon:'fa-solid fa-microchip', value:'Paper 1.21.1', label:'Versión'}],
      long:['Una network que tomó un rumbo raro: se consolidó como uno de los primeros proyectos de Team LMC Studios, incluso antes de OshanZumi, con un presupuesto más grande y hosting externo (no mencionado por exclusividad).',
        'Producido exclusivamente por zFrixz, fue uno de sus primeros trabajos incluidos al estudio por petición suya, con ayuda de un dev, ProgamerYT.'],
      points:["Lanzamiento aproximado en noviembre de 2025, con un mes de actividad.", "Proyecto de gran alcance: tienda web, hosting externo y plugins públicos (warps, tpa, scoreboard).", "Producido por zFrixz con apoyo de ProgamerYT, quien asumió la dirección técnica tras un contratiempo del equipo.", "Cerró por falta de financiamiento para hosting, mapas y configuración; el setup quedó reservado para futuros lanzamientos."],
@@ -209,7 +208,7 @@ const projects = [
    desc:'Servidor privado para amigos y para grabar el primer video oficial de Team LMC.',
    credit:'LMC Studios ™', url:'https://www.youtube.com/watch?v=ehaIvwu6S5o', status:'Evento privado terminado',
    details:{
-     stats:[{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'},{icon:'fa-regular fa-clock', value:'1 día', label:'Activo'}],
+     stats:[{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Versión'},{icon:'fa-regular fa-clock', value:'1 día', label:'Activo'}],
      long:['Evento producido totalmente por LMC Studios: un servidor para amigos y para grabar un video de Team LMC. Fue muy chill y se hizo para grabar el primer video oficial con todos los miembros, en su canal de YouTube y en el de Team LMC.',
        'Hosteado por Minemu Hosting y activo un día con los miembros del team.'],
      points:["Evento privado realizado el 13 de abril de 2026, hosteado por Minemu Hosting.", "Texture pack personalizado, banners, voicechat y plugin propio, junto a plugins públicos.", "Concebido para grabar el primer video oficial de Team LMC con todos sus miembros, publicado en YouTube.", "Participaron Spritii y otros integrantes del team.", "El setup queda disponible para su venta o uso en futuros eventos."],
@@ -220,7 +219,7 @@ const projects = [
    desc:'Nuestro primer evento con mods y plugins: 3 vidas y un mundo enorme.',
    credit:'Oshawott0M y LMC Studios ™', url:'https://www.twitch.tv/videos/2673904387', status:'Evento terminado',
    details:{
-     stats:[{icon:'fa-solid fa-users', value:'10', label:'Jugadores activos'},{icon:'fa-regular fa-clock', value:'2 semanas', label:'De actividad'},{icon:'fa-solid fa-microchip', value:'Mohist 1.20.1', label:'Loader'}],
+     stats:[{icon:'fa-solid fa-users', value:'10', label:'Jugadores activos'},{icon:'fa-regular fa-clock', value:'2 semanas', label:'De actividad'},{icon:'fa-solid fa-microchip', value:'Mohist 1.20.1', label:'Versión'}],
      long:['Evento producido bajo el nombre de Team LMC Studios (hoy LMC Studios) y uno de los primeros proyectos independientes de LMC Studios: un trabajo arduo de un mes creando escenarios únicos para eventos, música custom y más. Funcionó 24/7 con eventos y actividades, 3 vidas y un mundo amplio con datapacks de dungeons y mazmorras.',
        'Gestionado promocionalmente por el estudio a través de X. Según sus comentarios, los jugadores vivieron una experiencia única y de mucho gusto.'],
      points:["Apertura prevista para diciembre de 2025, aprovechando la disponibilidad de la comunidad en vacaciones.", "Dos semanas de actividad continua con 10 jugadores activos.", "Primer evento del estudio con mods y plugins públicos; aportó una experiencia técnica decisiva.", "Hosting financiado por los desarrolladores; logo y piezas promocionales diseñados por LMC Studios.", "Trailer anunciado en X y desarrollo de escenarios documentado en la galería."],
@@ -242,7 +241,7 @@ const projects = [
    desc:'SMP hardcore con pvp, cambios de dificultad y streamers.',
    credit:'LMC Studios ™', url:'https://x.com/Andreuspf/status/2033276977755377756', status:'Evento terminado',
    details:{
-     stats:[{icon:'fa-solid fa-users', value:'20', label:'Pico de jugadores'},{icon:'fa-solid fa-microchip', value:'Forge 1.21.1', label:'Loader'},{icon:'fa-regular fa-clock', value:'3 días', label:'De duración'}],
+     stats:[{icon:'fa-solid fa-users', value:'20', label:'Pico de jugadores'},{icon:'fa-solid fa-microchip', value:'Forge 1.21.1', label:'Versión'},{icon:'fa-regular fa-clock', value:'3 días', label:'De duración'}],
      long:['Evento SMP hardcore con pvp, eventos, cambios de dificultad y cosas custom, producido y promocionado por LMC Studios junto a varios streamers que se enfrentaban entre sí.',
        'Con el respaldo de Minemu Hosting para el servidor. LMC Studios ayudó en el diseño de logotipos y la organización.'],
      points:["Desarrollado en Forge 1.21.1 con mods públicos y elementos personalizados.", "Picos de 20 jugadores durante 3 días; finalizó en marzo de 2026.", "LMC Studios colaboró con el diseño de logotipos y la organización; servidor respaldado por Minemu Hosting."],
@@ -252,7 +251,7 @@ const projects = [
    desc:'Survival custom con crossplay Java y Bedrock, misiones y minijuegos.',
    credit:'LMC Studios ™', url:'https://x.com/LMCStudi0s/status/2049005507633979520', status:'Evento terminado',
    details:{
-     stats:[{icon:'fa-solid fa-users', value:'20', label:'Pico de jugadores'},{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Loader'}],
+     stats:[{icon:'fa-solid fa-users', value:'20', label:'Pico de jugadores'},{icon:'fa-solid fa-microchip', value:'Paper 1.21.11', label:'Versión'}],
      long:['Un survival custom que abrió sus puertas el 27 de abril, producido y promocionado por LMC Studios para divertir a las comunidades de los streamers invitados. Uno de los proyectos más ambiciosos del estudio.',
        'Con presupuesto de LMC Studios y zFrixz, y hosting pagado por ellos.'],
      points:["Apertura el 27 de abril de 2026 con crossplay entre Java y Bedrock y sistema de rangos.", "Modalidades adicionales (TNT Tag, Luz Verde Luz Roja), sistema de misiones e imágenes en tabulador y scoreboard.", "Picos de hasta 20 jugadores; presupuesto y hosting financiados por el propio equipo.", "Programación con apoyo de zFrixz; el avance queda documentado en la galería."],
@@ -263,7 +262,7 @@ const projects = [
    desc:'Serie de roleplay con mods, estadio gigante y mini ciudad. Inconclusa.',
    credit:'LMC Studios ™', url:'https://x.com/team__lmc/status/2038030653686501456', status:'Serie terminada',
    details:{
-     stats:[{icon:'fa-solid fa-users', value:'~5', label:'Jugadores'},{icon:'fa-solid fa-microchip', value:'Mohist 1.20.1', label:'Loader'}],
+     stats:[{icon:'fa-solid fa-users', value:'~5', label:'Jugadores'},{icon:'fa-solid fa-microchip', value:'Mohist 1.20.1', label:'Versión'}],
      long:['TeamLMCraft, una serie de roleplay con mods y cosas interesantes presentada por LMC Studios y zFrixz. Quedó inconclusa por falta de actividad y compromiso de los participantes; se desarrolló con rapidez reutilizando mods y el setup de OshanZumi.',
        'No logró avanzar mucho y se decidió cerrar y seguir guardando el setup.'],
      points:["Mapa con estadio de eventos y una mini ciudad con vehículos y locales funcionales.", "Reutilizó el setup y los mods de OshanZumi (Mohist 1.20.1), con unos 5 jugadores.", "Cerrada el 30 de marzo de 2026 por falta de actividad; el setup se conserva."],
@@ -274,7 +273,7 @@ const projects = [
    desc:'SMP de lore y roleplay dirigido por TheandreusPR, con mes y medio de duración y cine comunitario incluido.',
    credit:'TheandreusPR (dirección e idea original) y LMC Studios ™', url:'https://x.com/DeadLandsSMP/status/2055123133535867182', status:'Evento terminado',
    details:{
-     stats:[{icon:'fa-solid fa-users', value:'20', label:'Pico de jugadores'},{icon:'fa-regular fa-clock', value:'1.5 meses', label:'De duración'},{icon:'fa-solid fa-microchip', value:'Mohist 1.21.1', label:'Loader'}],
+     stats:[{icon:'fa-solid fa-users', value:'20', label:'Pico de jugadores'},{icon:'fa-regular fa-clock', value:'1.5 meses', label:'De duración'},{icon:'fa-solid fa-microchip', value:'Mohist 1.21.1', label:'Versión'}],
      long:['Dirigido y con idea original de TheandreusPR, este evento fue hecho por LMC Studios como iniciativa de nuevos proyectos en el estudio, de los primeros en concretarse y con una duración de mes y medio. Lore, roleplay y una experiencia inmersiva con mods gratuitos, producida por LMC Studios.',
        'Con aportaciones de Santiagovlog, que ayudó a LMC Studios a convertirlo en un servidor muy entretenido: cumpleaños, series en un cine comunitario y más. Marcó un antes y un después en el estudio.'],
      points:["Idea original y dirección de TheandreusPR, con aportes de Juliokingdom, ElMarcoPlays y LMC Studios; concluyó el 17 de mayo de 2026 tras mes y medio de actividad.", "Migrado de Mohist 1.20.1 a 1.21.1 con apoyo de Santiagovlog; modpack optimizado por Raulcasual_07.", "El costo del host contó con el respaldo económico de Emcant.", "Picos de 20 jugadores simultáneos, con hosting de Minemu Hosting y promoción desde @DeadLandsSMP en X.", "Fue uno de los proyectos más grandes del estudio hasta ser superado por ZOULCRAFT."],
@@ -318,9 +317,8 @@ projects.forEach(p => {
        ${p.status ? `<span class="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> ${esc(p.status)}</span>` : ''}
        <span class="cat">${esc(p.cat)} <span class="date">· ${esc(p.dateLabel)}</span></span>
        <h3>${esc(p.name)}</h3>${teaserHTML(p, 'sm')}
-       <p>${esc(p.desc)}</p>
-       ${p.credit ? `<span class="credit">${esc(p.credit)}</span>` : ''}
-       <a class="more" href="/proyecto/${p.slug}" aria-label="Ver detalles: ${esc(p.name)}">Ver detalles<i class="fa-solid fa-arrow-right"></i></a>
+       <p class="brief">${esc(p.desc.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚ¿¡])/)[0])}</p>
+       <a class="more" href="/proyecto/${p.slug}" aria-label="Ver detalles: ${esc(p.name)}">Clic para más detalles<i class="fa-solid fa-arrow-right"></i></a>
      </div>`;
   grid.appendChild(el);
 });
@@ -574,10 +572,9 @@ function renderProject(p){
      ${p.censored ? '<div class="cens-banner"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i>Información censurada · ???</div>' : ''}
      <div class="stats">${stats.map(x => `<div class="stat"><i class="${x.icon}" aria-hidden="true"></i><span>${x.label ? `<b class="st-l"><span>${esc(x.label)}</span>:</b> <span class="st-v">${esc(x.value)}</span>` : `<b>${esc(x.value)}</b>`}</span></div>`).join('')}</div>
      <div class="proj-main ${cls}${p.soon ? ' soon' : ''}">
-       ${L.length ? `<div class="pm-side">${L.join('')}</div>` : ''}
        <div class="proj-text">
          ${p.soon ? items.join('') : ''}<div class="proj-desc">${paras.map(t => `<p>${esc(t).replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')}</p>`).join('')}</div>
-         ${d.points && d.points.length ? `<h2 class="dev-h">Historia de desarrollo</h2><ol class="tl">${d.points.map((t,k) => `<li class="tl-i"><div class="tl-c"><span class="tl-n">Etapa ${String(k+1).padStart(2,'0')}</span><p>${esc(t)}</p></div></li>`).join('')}</ol>` : ''}
+         ${d.points && d.points.length ? `<h2 class="dev-h">Historia de desarrollo</h2><div class="story">${d.points.reduce((a,t,k) => (k % 3 ? a[a.length-1].push(t) : a.push([t]), a), []).map(g => `<p>${esc(g.join(' '))}</p>`).join('')}</div>` : ''}
          <div class="proj-actions">
            ${p.cta ? `<a class="btn primary" href="${esc(p.cta.url)}"><i class="${p.cta.icon || 'fa-solid fa-pen-to-square'}" aria-hidden="true"></i>${esc(p.cta.label)}</a>` : ''}
            ${p.censored ? '<span class="btn ghost off"><i class="fa-solid fa-lock" aria-hidden="true"></i>???</span>' : !p.url ? '' : `<a class="btn primary" href="${esc(p.url)}" target="_blank" rel="noopener"><i class="${ico}" aria-hidden="true"></i>${lbl}</a>`}
@@ -586,8 +583,8 @@ function renderProject(p){
            <a class="btn ghost" href="/contacto">Quiero algo así</a>
          </div>
        </div>
-       ${R.length ? `<div class="pm-side">${R.join('')}</div>` : ''}
      </div>
+     ${!p.soon && items.length ? `<div class="proj-sec"><h2>Videos y publicaciones</h2><div class="media-grid">${items.join('')}</div></div>` : ''}
      ${d.tools && d.tools.length ? `<div class="proj-sec"><h2>Herramientas y mods</h2><div class="tools">${d.tools.map(t => `<div class="tool"><i class="${t.icon || 'fa-solid fa-puzzle-piece'}" aria-hidden="true"></i><div><h3>${esc(t.name)}</h3>${t.note ? `<p>${esc(t.note)}</p>` : ''}</div></div>`).join('')}</div></div>` : ''}
      ${extraSecs}
      ${team.length ? `<div class="proj-sec"><h2>Equipo</h2><div class="crew">${team.map(m => {
