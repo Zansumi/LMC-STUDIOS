@@ -140,7 +140,7 @@ const projects = [
        'Fue una colaboración con los resultados esperados. Muchas gracias a [Mira Productions](https://zansumi.github.io/Mira-Productions/), seguiremos colaborando.'],
      videos:[{src:'assets/avatars/el-jale-creditos.mp4', caption:'Créditos finales de El Jale'}],
      twitch:{clip:'WimpyAwkwardDolphinGrammarKing-2a4pYHKY9yRSTiRV', caption:'Clip del ganador · Papita21XD'},
-     links:[{label:'Ver el evento en Twitch', url:'https://www.twitch.tv/videos/2965343142', icon:'fa-brands fa-twitch'},{label:'Mira Productions', url:'https://zansumi.github.io/Mira-Productions/'}],
+     links:[{label:'Mira Productions', url:'https://zansumi.github.io/Mira-Productions/'}],
      gallery:[{src:'assets/avatars/el-jale-puntajes.png', caption:'Puntajes de la ronda 3'},{src:'assets/avatars/el-jale-jugadores.png', caption:'Jugadores en el evento · 36 conectados en la lista'},{src:'assets/avatars/el-jale-banner.png', caption:'Banner oficial de El Jale'},{src:'assets/avatars/el-jale.png', caption:'El Jale · arte oficial'},{src:'assets/avatars/el-jale-collab.png', caption:'El Jale · colaboración'},{src:'assets/avatars/el-jale-logo.png', caption:'Logo de El Jale'}],
      team:[{"name": "Papita21XD", "role": "Ganador · 1.er lugar"}, {"name": "Articx2009", "role": "2.º lugar"}, {"name": "LMC Studios ™", "role": "Equipo de desarrollo · Producción y desarrollo original", "also": ["yokiu"]}, {"name": "Mira Productions", "role": "Producción en colaboración"}, {"name": "Zansumi", "role": "Diseño gráfico"}, {"name": "TheandreusPR", "role": "Desarrollador del plugin original"}, {"name": "Yokiu", "role": "Desarrollador del LMC Launcher"}, {"name": "Minemu Hosting", "role": "Hosting oficial"}]}},
 
@@ -512,7 +512,7 @@ function renderProject(p){
   clearInterval(galTimer);
   if (!curP || curP.slug !== p.slug) sliderSpread = false;
   const galN = (d.gallery || []).length + (d.comments || []).length + (d.proofs || []).length;
-  const useSl = !p.soon && !p.censored && galN >= 1;
+  const useSl = false; // sin carrusel: las imágenes van repartidas en la página
   curP = p; thumbsOn = useSl;
   const asSlider = useSl && !sliderSpread;
   document.getElementById('proj').className = p.censored ? 'censored' : '';
@@ -583,8 +583,9 @@ function renderProject(p){
            <a class="btn ghost" href="/contacto">Quiero algo así</a>
          </div>
        </div>
+       ${!p.soon && items.length ? `<div class="pm-side">${items.slice(0, 3).join('')}</div>` : ''}
      </div>
-     ${!p.soon && items.length ? `<div class="proj-sec"><h2>Videos y publicaciones</h2><div class="media-grid">${items.join('')}</div></div>` : ''}
+     ${!p.soon && items.length > 3 ? `<div class="proj-sec"><div class="media-grid">${items.slice(3).join('')}</div></div>` : ''}
      ${d.tools && d.tools.length ? `<div class="proj-sec"><h2>Herramientas y mods</h2><div class="tools">${d.tools.map(t => `<div class="tool"><i class="${t.icon || 'fa-solid fa-puzzle-piece'}" aria-hidden="true"></i><div><h3>${esc(t.name)}</h3>${t.note ? `<p>${esc(t.note)}</p>` : ''}</div></div>`).join('')}</div></div>` : ''}
      ${extraSecs}
      ${team.length ? `<div class="proj-sec"><h2>Equipo</h2><div class="crew">${team.map(m => {

@@ -1384,3 +1384,10 @@ body{letter-spacing:-.003em}
 .card{position:relative}
 .card .brief{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .more::after{content:"";position:absolute;inset:0}
+
+/* Texto a la izquierda, imágenes a la derecha */
+#proj .proj-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;max-width:none}
+#proj .proj-main>.proj-text:only-child{grid-column:1/-1;width:min(100%,72ch);justify-self:center}
+#proj .pm-side{display:grid;gap:20px;align-content:start}
+#proj .proj-desc,#proj .story{font-size:1.2rem}
+@media (max-width:860px){#proj .proj-main{grid-template-columns:minmax(0,1fr)}#proj .proj-desc,#proj .story{font-size:1.1rem}}
