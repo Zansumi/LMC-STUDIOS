@@ -6,7 +6,7 @@ function load(){
 if(P)return P;
 if(!C.apiKey||!C.projectId)return P=Promise.reject(new Error('sin-config'));
 P=Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]).then(function(m){
-var app=m[0].getApps().length?m[0].getApp():m[0].initializeApp(C),o={au:m[1],fs:m[2],auth:m[1].getAuth(app),db:m[2].getFirestore(app)};
+var K=window.LMCAuthKit,app=m[0].getApps().length?m[0].getApp():m[0].initializeApp(K?K.config(C):C),o={au:m[1],fs:m[2],auth:K?K.initAuth(m[1],app):m[1].getAuth(app),db:m[2].getFirestore(app)};
 return new Promise(function(ok){var first=true;
 m[1].onAuthStateChanged(o.auth,function(u){
 document.dispatchEvent(new CustomEvent('lmcauth',{detail:u}));
@@ -29,28 +29,66 @@ dlg.addEventListener('close',function(){if(wait){var w=wait;wait=null;w.rej(new 
 dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.close();return}
 var t=e.target.closest('[data-a]');if(!t)return;var a=t.dataset.a,au=o.au,u=o.auth.currentUser;
 if(a==='x')dlg.close();
-else if(a==='g')au.signInWithPopup(o.auth,new au.GoogleAuthProvider()).catch(function(x){if(x.code!=='auth/popup-closed-by-user'&&x.code!=='auth/cancelled-popup-request')msg(err(x))});
+else if(a==='g'){var K=window.LMCAuthKit;(K?K.google(au,o.auth):au.signInWithPopup(o.auth,new au.GoogleAuthProvider())).catch(function(x){var g=K?K.googleMsg(x):null;if(g===null)g=err(x);if(g)msg(g)})}
 else if(a==='sw'){mode=mode==='in'?'up':'in';draw(o)}
 else if(a==='rs'){var em=(dlg.querySelector('[name=e]')||{}).value;if(!em){msg('Escribe tu correo arriba y pulsa de nuevo.');return}au.sendPasswordResetEmail(o.auth,em).then(function(){msg('Te enviamos un correo para restablecer tu contraseña.',1)}).catch(function(x){msg(err(x))})}
 else if(a==='out')au.signOut(o.auth).then(function(){draw(o)});
-else if(a==='re')au.sendEmailVerification(u).then(function(){msg('Correo reenviado. Revisa también el spam.',1)}).catch(function(x){msg(err(x))});
+else if(a==='re')(window.LMCAuthKit?window.LMCAuthKit.verify(au,u):au.sendEmailVerification(u)).then(function(){msg('Correo reenviado. Revisa también el spam.',1)}).catch(function(x){msg(err(x))});
 else if(a==='ver')u.reload().then(function(){return u.getIdToken(true)}).then(function(){if(u.emailVerified){if(wait){var w=wait;wait=null;dlg.close();w.res(o)}else dlg.close()}else msg('Todavía no aparece confirmado. Abre el enlace del correo y vuelve a intentarlo.')}).catch(function(x){msg(err(x))})});
 dlg.addEventListener('submit',function(e){if(!e.target.matches('[data-f]'))return;e.preventDefault();
 var f=e.target,au=o.au,em=f.e.value.trim(),pw=f.p.value,nm=f.n?f.n.value.trim():'';
 if(!em||!pw){msg('Escribe tu correo y tu contraseña.');return}
 if(mode==='up'){if(nm.length<2){msg('Escribe un nombre o alias (mínimo 2 caracteres).');return}
-au.createUserWithEmailAndPassword(o.auth,em,pw).then(function(c){return au.updateProfile(c.user,{displayName:nm}).then(function(){document.dispatchEvent(new CustomEvent('lmcauth',{detail:c.user}));return au.sendEmailVerification(c.user)}).then(function(){draw(o)})}).catch(function(x){msg(err(x))})}
+au.createUserWithEmailAndPassword(o.auth,em,pw).then(function(c){return au.updateProfile(c.user,{displayName:nm}).then(function(){document.dispatchEvent(new CustomEvent('lmcauth',{detail:c.user}));return window.LMCAuthKit?window.LMCAuthKit.verify(au,c.user):au.sendEmailVerification(c.user)}).then(function(){draw(o)})}).catch(function(x){msg(err(x))})}
 else au.signInWithEmailAndPassword(o.auth,em,pw).then(function(){draw(o)}).catch(function(x){msg(err(x))})})}
 function need(){return load().then(function(o){var u=o.auth.currentUser;if(u&&u.emailVerified)return o;
-return new Promise(function(res,rej){build(o);wait={res:res,rej:rej};draw(o);dlg.showModal()})})}
+return new Promise(function(res,rej){build(o);wait={res:res,rej:rej};draw(o);warn();dlg.showModal()})})}
 document.addEventListener('lmcauth',function(e){var u=e.detail;document.querySelectorAll('[data-fbwho]').forEach(function(el){el.innerHTML=u?'Sesión: <b>'+esc(u.displayName||u.email||'')+'</b> · <button type="button" class="fbd-l" data-fbout>Salir</button>':'Se te pedirá iniciar sesión al enviar.'})});
 document.addEventListener('click',function(e){if(e.target.closest('[data-fbout]'))load().then(function(o){o.au.signOut(o.auth)})});
-function open(m){return load().then(function(o){mode=m==='up'?'up':'in';build(o);draw(o);if(!dlg.open)dlg.showModal();return o})}
+function warn(){var K=window.LMCAuthKit;if(K&&dlg&&dlg.querySelector('[name=e]')){var w=K.warning();if(w)msg(w)}}
+function open(m){return load().then(function(o){mode=m==='up'?'up':'in';build(o);draw(o);warn();if(!dlg.open)dlg.showModal();return o})}
+
+/* ===== Editar perfil (disponible en toda la web) ===== */
+var pics={};
+function okPic(f){return typeof f==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f)?f:''}
+function getPic(o,uid){return o.fs.getDoc(o.fs.doc(o.db,'lmc_top',uid)).then(function(s){return pics[uid]=okPic(s.exists()&&s.data().f)})}
+function saveProfile(o,u,name,pic){
+var fs=o.fs,ref=fs.doc(o.db,'lmc_top',u.uid);
+return o.au.updateProfile(u,{displayName:name}).then(function(){return fs.getDoc(ref)}).then(function(s){
+if(!s.exists()&&!pic)return;
+var d={uid:u.uid,n:name,t:fs.serverTimestamp()};
+if(!s.exists()){d.h=0;d.l=0;d.d=0;d.p=0}
+if(pic)d.f=pic;
+return fs.setDoc(ref,d,{merge:true})}).then(function(){
+pics[u.uid]=pic;
+document.dispatchEvent(new CustomEvent('lmcprofile',{detail:{uid:u.uid,name:name,photo:pic}}));
+document.dispatchEvent(new CustomEvent('lmcauth',{detail:u}))})}
+function profile(){return need().then(function(o){
+var u=o.auth.currentUser,en=(document.documentElement.lang||'es').slice(0,2)==='en',next='',touched=false;
+var t=en?{h:'Edit profile',n:'Your name',p:'Profile photo',i:'Same profile for Team LMC and LMC Studios. Your photo and name are public in the card leaderboard.',s:'Save changes',c:'Close',short:'Use at least 2 characters.',bad:'That image could not be read.',fail:'Could not save. Try again.'}
+:{h:'Editar perfil',n:'Tu nombre',p:'Foto de perfil',i:'Es tu mismo perfil en Team LMC y LMC Studios. Tu nombre y tu foto se ven en la clasificación de cartas.',s:'Guardar cambios',c:'Cerrar',short:'Escribe al menos 2 letras.',bad:'No se pudo leer esa imagen.',fail:'No se pudo guardar. Inténtalo de nuevo.'};
+var d=document.createElement('dialog');d.className='fbd';d.setAttribute('aria-label',t.h);
+d.innerHTML='<button class="fbd-x" type="button" data-x aria-label="'+t.c+'">×</button><h3>'+t.h+'</h3><p>'+t.i+'</p><form class="fbd-f" novalidate><img alt="" hidden style="width:96px;height:96px;border-radius:50%;object-fit:cover;margin:auto"><input name="n" maxlength="30" aria-label="'+t.n+'" placeholder="'+t.n+'"><input name="f" type="file" accept="image/*" aria-label="'+t.p+'"><button class="btn primary" type="submit">'+t.s+'</button></form><p class="fbd-m" role="status"></p>';
+document.body.appendChild(d);
+var f=d.querySelector('form'),im=d.querySelector('img'),m=d.querySelector('.fbd-m'),btn=f.querySelector('button');
+function show(p){next=p;if(p){im.src=p;im.hidden=false}}
+f.n.value=(u.displayName||'').slice(0,30);
+btn.disabled=true;
+getPic(o,u.uid).then(function(p){if(!touched)show(p)}).catch(function(){}).then(function(){btn.disabled=false});
+f.f.onchange=function(){var file=f.f.files[0];if(!file)return;var img=new Image(),url=URL.createObjectURL(file);
+img.onload=function(){var c=document.createElement('canvas');c.width=c.height=128;var s=Math.min(img.width,img.height);
+c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,128,128);URL.revokeObjectURL(url);touched=true;show(c.toDataURL('image/jpeg',.8))};
+img.onerror=function(){URL.revokeObjectURL(url);m.textContent=t.bad};img.src=url};
+f.onsubmit=function(e){e.preventDefault();var name=f.n.value.trim();if(name.length<2){m.textContent=t.short;return}
+btn.disabled=true;saveProfile(o,u,name,next).then(function(){d.close()}).catch(function(){m.textContent=t.fail;btn.disabled=false})};
+d.querySelector('[data-x]').onclick=function(){d.close()};
+d.addEventListener('close',function(){d.remove()});
+d.showModal()}).catch(function(e){if(!e||e.message!=='cancel')throw e})}
 
 /* ===== Botones de cuenta en la barra superior ===== */
 (function(){
 var HK='lmc-acc-hint',box=null,user;
-var T={es:{i:'Iniciar sesión',u:'Registrarse',e:'Entrar',o:'Salir',v:'Confirmar correo',a:'Cuenta'},en:{i:'Log in',u:'Sign up',e:'Log in',o:'Log out',v:'Confirm email',a:'Account'}};
+var T={es:{p:'Editar perfil',i:'Iniciar sesión',u:'Registrarse',e:'Entrar',o:'Salir',v:'Confirmar correo',a:'Cuenta'},en:{p:'Edit profile',i:'Log in',u:'Sign up',e:'Log in',o:'Log out',v:'Confirm email',a:'Account'}};
 function lg(){return(document.documentElement.lang||'es').slice(0,2)==='en'?'en':'es'}
 function hint(v){try{if(v===undefined)return localStorage.getItem(HK);if(v)localStorage.setItem(HK,v);else localStorage.removeItem(HK)}catch(e){}return null}
 function nm(u){return String(u.displayName||(u.email||'').split('@')[0]||'Usuario').trim()}
@@ -64,6 +102,8 @@ s.textContent='.lmc-acc{position:relative;display:flex;align-items:center;gap:6p
 +'.lmc-acc-u{display:flex;align-items:center;gap:9px;max-width:200px;min-height:38px;padding:3px 12px 3px 3px;border:1px solid var(--line,#2b2b2b);border-radius:999px;background:transparent;color:var(--text,var(--w,#fff));font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:border-color .2s}'
 +'.lmc-acc-u:hover,.lmc-acc.open .lmc-acc-u{border-color:var(--red,#e01e2b)}'
 +'.lmc-acc-av{width:30px;height:30px;border-radius:50%;background:var(--red,#e01e2b);color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700;flex:none;text-transform:uppercase}'
++'.fbd [hidden]{display:none!important}'
++'.lmc-acc-av img{width:100%;height:100%;border-radius:50%;object-fit:cover}'
 +'.lmc-acc-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px}'
 +'.lmc-acc-m{display:none;position:absolute;right:0;top:calc(100% + 10px);min-width:200px;padding:6px;background:var(--panel,var(--k3,#0d0d0e));border:1px solid var(--line,#2b2b2b);border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.8);z-index:90}'
 +'.lmc-acc.open .lmc-acc-m{display:block}'
@@ -76,9 +116,9 @@ s.textContent='.lmc-acc{position:relative;display:flex;align-items:center;gap:6p
 document.head.appendChild(s)}
 function render(){if(!box)return;var t=T[lg()],name=user?nm(user):(user===undefined?hint():null),h;
 if(name){var ver=!user||user.emailVerified;
-h='<button class="lmc-acc-u" type="button" data-acc="menu" aria-haspopup="true" aria-expanded="'+box.classList.contains('open')+'" aria-label="'+t.a+': '+esc(name)+'"><span class="lmc-acc-av" aria-hidden="true">'+esc(name.charAt(0))+'</span><span class="lmc-acc-nm">'+esc(name)+'</span></button>'
+h='<button class="lmc-acc-u" type="button" data-acc="menu" aria-haspopup="true" aria-expanded="'+box.classList.contains('open')+'" aria-label="'+t.a+': '+esc(name)+'"><span class="lmc-acc-av" aria-hidden="true">'+(user&&pics[user.uid]?'<img src="'+pics[user.uid]+'" alt="">':esc(name.charAt(0)))+'</span><span class="lmc-acc-nm">'+esc(name)+'</span></button>'
 +'<div class="lmc-acc-m" role="menu">'+(user&&user.email?'<div class="lmc-acc-em">'+esc(user.email)+'</div>':'')
-+(ver?'':'<button type="button" role="menuitem" data-acc="ver">'+t.v+'</button>')
++(ver?(user?'<button type="button" role="menuitem" data-acc="prof">'+t.p+'</button>':''):'<button type="button" role="menuitem" data-acc="ver">'+t.v+'</button>')
 +'<button type="button" role="menuitem" data-fbout>'+t.o+'</button></div>'}
 else h='<button class="lmc-acc-b i" type="button" data-acc="in">'+t.i+'</button><button class="lmc-acc-b u p" type="button" data-acc="up">'+t.u+'</button><button class="lmc-acc-b e p" type="button" data-acc="in" aria-label="'+t.i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="tx">'+t.e+'</span></button>';
 box.innerHTML=h}
@@ -91,14 +131,16 @@ box.addEventListener('click',function(e){var b=e.target.closest('[data-acc]');if
 if(a==='menu'){box.classList.toggle('open');b.setAttribute('aria-expanded',box.classList.contains('open'));return}
 box.classList.remove('open');
 if(a==='in'||a==='up')open(a).catch(function(){});
-else if(a==='ver')open('in').catch(function(){})});
+else if(a==='ver')open('in').catch(function(){});
+else if(a==='prof'){render();profile().catch(function(){})}});
 document.addEventListener('click',function(e){if(!box.contains(e.target)&&box.classList.contains('open')){box.classList.remove('open');render()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open')){box.classList.remove('open');render()}});
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 render();
 (window.requestIdleCallback||function(f){setTimeout(f,50)})(function(){load().catch(function(){})})}
-document.addEventListener('lmcauth',function(e){user=e.detail||null;hint(user?nm(user):null);if(box){box.classList.remove('open');render()}});
+document.addEventListener('lmcauth',function(e){user=e.detail||null;hint(user?nm(user):null);if(box){box.classList.remove('open');render()}
+var u=user;if(u&&u.emailVerified&&pics[u.uid]===undefined)load().then(function(o){return getPic(o,u.uid)}).then(render).catch(function(){})});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 
-window.LMCFB={load:load,need:need,open:open,isAdmin:isAdmin};
+window.LMCFB={load:load,need:need,open:open,profile:profile,isAdmin:isAdmin};
 })();

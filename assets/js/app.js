@@ -335,7 +335,7 @@ projects.forEach(p => {
 (function(){
   const box = document.getElementById('evt-box'), tabs = document.getElementById('evt-tabs'), stage = document.getElementById('evt-stage');
   if (!box) return;
-  const list = projects.filter(p => p.cat === 'Eventos' && !p.news && !p.censored && !p.soon);
+  const list = projects.filter(p => p.cat === 'Eventos' && !p.censored && !p.soon).sort((x, y) => y.date.localeCompare(x.date));
   if (!list.length) { box.hidden = true; return; }
   tabs.innerHTML = list.map((p, i) =>
     `<button type="button" class="evt-tab" role="tab" id="evt-t${i}" data-i="${i}" aria-selected="false" aria-controls="evt-stage" tabindex="-1">${p.censored ? 'Próximamente' : esc(p.name)}</button>`).join('');
@@ -397,19 +397,18 @@ const DISCORD_ANUNCIO = {
     <div class="nv-tw-head"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><div><h3>Noticias del estudio <span class="tag-new" data-until="2026-12-22">Nuevo</span></h3><span>Lo más reciente de @LMCStudi0s</span></div></div>
     <div class="nv-tw-body" id="tw-embed"><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none" data-lang="es"><a href="https://twitter.com/LMCStudi0s/status/2132916313106305082">Ver el último tuit del estudio</a></blockquote></div>
     <a class="nv-tw-foot" href="https://x.com/LMCStudi0s/status/2132916313106305082?a=1KIO2cAQMkPG65iGn7s&s=20" target="_blank" rel="noopener">Ver en X<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>`;
-  const bfSlide = `<div class="nv-slide nv-tweet nv-bf"><div class="bf-post"><div class="bf-ph"><img src="assets/avatars/lmcstudios.png" alt="" onerror="this.style.visibility='hidden'"><div><b>LMC Studios ™<i class="fa-solid fa-circle-check" aria-hidden="true"></i></b><span class="h">@LMCStudi0s · Noticias del estudio</span></div><span class="tag-new">Finalizado</span></div><p class="bf-pt"><b>🔥 Black Friday en LMC Studios · Finalizado.</b> La campaña del 99% de descuento terminó el 3 de diciembre. Gracias por el apoyo y la paciencia.</p></div></div>`;
   const videoSlide = `<a class="nv-slide nv-video" href="https://x.com/LMCStudi0s/status/2128200867492856058?a=sfADxk_d1XE7Qu65umg&s=20" target="_blank" rel="noopener" aria-label="Ver el Teaser Trailer en X"><video muted loop autoplay playsinline preload="metadata" src="assets/teaser.mp4"></video><span class="nv-vt"><span class="nv-badge"><i></i><b>Teaser Trailer</b></span></span></a>`;
-  const slide = s => s.bf ? bfSlide : s.video ? videoSlide : s.tweet ? tweetSlide : `<a class="nv-slide${s.img ? '' : ' tease'}" href="${esc(s.href)}"${s.ext ? ' target="_blank" rel="noopener"' : ''}>
+  const slide = s => s.video ? videoSlide : s.tweet ? tweetSlide : `<a class="nv-slide${s.img ? '' : ' tease'}" href="${esc(s.href)}"${s.ext ? ' target="_blank" rel="noopener"' : ''}>
     <div class="nv-img${s.logo ? ' nv-logo' : ''}"${s.img ? ` style="--bg:url('${encodeURI(s.img)}')"` : ''}>${s.img ? `<img src="${encodeURI(s.img)}" alt="" loading="lazy">` : ''}</div>
     <div class="nv-txt"><span class="nv-badge"><i></i><b>${esc(s.badge)}</b></span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p><span class="nv-more">Ver detalles</span></div></a>`;
 
   const list = [
+    ...projects.filter(p => p.status === 'Próximo evento').map(p => ({badge:p.status, title:p.name, desc:p.desc, href:'/proyecto/' + p.slug, img:A + p.img})),
     ...projects.filter(p => p.slug === 'lmc-battles').map(p => ({badge:'Evento finalizado', title:p.name, desc:'Ya tenemos ganadores: ElAlas90 y Yegopalth. Tercer lugar: Dramauder.', href:'/proyecto/' + p.slug, img:A + 'lmc-battles-ganadores.png', logo:true})),
-    {bf:true},
     {video:true},
     {tweet:true},
     {badge:'Beta', title:'LMC Launcher', desc:'Launcher de uso exclusivo para eventos. La descarga estará disponible en el próximo evento.', href:'/launcher', img:A + 'lmcstudios.png', logo:true},
-    ...projects.filter(p => p.news).slice(0, 4).map(p => ({badge:p.status || p.cat, title:p.name, desc:p.desc, href:'/proyecto/' + p.slug, img:A + p.img})),
+    ...projects.filter(p => p.news && p.slug !== 'lmc-battles' && p.status !== 'Próximo evento').sort((x, y) => y.date.localeCompare(x.date)).slice(0, 2).map(p => ({badge:p.status || p.cat, title:p.name, desc:p.desc, href:'/proyecto/' + p.slug, img:A + p.img})),
   ];
   root.innerHTML = `<div class="nv" role="region" aria-roledescription="carrusel" aria-label="Novedades">
     <div class="nv-stage">${list.map(slide).join('')}
@@ -835,7 +834,7 @@ document.addEventListener('click', e => {
   if (a.target && a.target !== '_self') return;
   const href = a.getAttribute('href');
   if (href.startsWith('//')) return;
-  /* Solo las secciones de esta página se manejan aquí; el resto (/inscripcion, /terminos-black-friday...)
+  /* Solo las secciones de esta página se manejan aquí; el resto (/inscripcion...)
      son páginas independientes y el navegador debe cargarlas normalmente. */
   const seg = href.replace(/^\/+/, '').split(/[/?#]/)[0];
   if (seg && !(seg in titles)) return;

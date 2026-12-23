@@ -464,8 +464,8 @@ var E=["🎄","🎁","⛏️","🧱","🏗️","❄️","⭐","🎅","🔔","�
 function pop(){if(RM||document.documentElement.classList.contains("sa"))return;var o=document.querySelector(".panel").getBoundingClientRect(),cx=o.left+o.width/2,cy=Math.min(o.top+o.height/2,innerHeight/2);for(var i=0;i<16;i++){var k=document.createElement("span"),a=Math.PI*2*i/16,L=90+Math.random()*120;k.className="pp";k.textContent=E[i%E.length];k.style.cssText="left:"+cx+"px;top:"+cy+"px;--x:"+Math.cos(a)*L+"px;--y:"+(Math.sin(a)*L-40)+"px";document.body.appendChild(k);setTimeout(function(k){k.remove()},1300,k)}}
 var LINKS={armadura:"/proyecto/siarmadura",battles:"/proyecto/lmc-battles"};
 var LOGOS={armadura:"/assets/sin-armadura-logo.png",battles:"/assets/lmc-battles-logo.png"};
-var OPTLOGO={"Sin Armadura":{k:"armadura",alt:"Sin Armadura"},"LMC Battles · Build Battle navideño":{k:"battles",alt:"LMC Battles",sub:"Evento finalizado",cls:"sq"}};
-var EVS=[{v:"LMC Battles · Build Battle navideño",k:"battles",p:"Este evento ya terminó",closed:1},{v:"Sin Armadura",k:"armadura",p:"Una conversación honesta sobre tu vida, dentro y fuera de la creación de contenido."},{v:"LMC Boxing · Velada de boxeo",k:"boxing",p:"Una velada de boxeo organizada por LMC Studios y traída por Minemu, Zansumi y TheAndreusPR. Pelea o vívela como espectador."},{v:"C▒▒▒▒▒C▒▒▒▒ · Nuevo evento",k:"coking",soon:1}];
+var OPTLOGO={"Sin Armadura":{k:"armadura",alt:"Sin Armadura"}};
+var EVS=[{v:"Sin Armadura",k:"armadura",p:"Una conversación honesta sobre tu vida, dentro y fuera de la creación de contenido."},{v:"LMC Boxing · Velada de boxeo",k:"boxing",p:"Una velada de boxeo organizada por LMC Studios y traída por Minemu, Zansumi y TheAndreusPR. Pelea o vívela como espectador."},{v:"C▒▒▒▒▒C▒▒▒▒ · Nuevo evento",k:"coking",soon:1}];
 var REG={id:"reg",l:"Acepto las reglas del evento y que usen mis datos solo para la inscripción",k:"radio",o:["Sí, acepto"],r:1,p:1};
 var ABOUT={t:"Cuéntanos de ti",s:"Tú",d:"",q:[
 {id:"mc",l:"¿Cuál es tu nombre de Minecraft?",k:"text",r:1},

@@ -89,7 +89,7 @@ service cloud.firestore {
       allow create: if verificado()
                     && request.resource.data.keys().hasOnly(['uid','email','ev','evn','nom','dc','resp','r','t'])
                     && request.resource.data.uid == request.auth.uid
-                    && request.resource.data.ev in ['battles','armadura']
+                    && request.resource.data.ev in ['battles','armadura','boxing']
                     && id == request.auth.uid + '_' + request.resource.data.ev
                     && request.resource.data.email is string && request.resource.data.email.size() <= 200
                     && request.resource.data.evn is string && request.resource.data.evn.size() <= 80
@@ -99,6 +99,42 @@ service cloud.firestore {
                     && request.resource.data.r is map
                     && request.resource.data.t == request.time;
       allow update: if false;
+      allow delete: if esAdmin();
+    }
+
+    // Team LMC: álbum de cartas (cada persona lee y guarda solo el suyo)
+    match /lmc_album/{uid} {
+      function hoy() { return (request.time.toMillis() - 21600000) / 86400000; }
+      function valido() {
+        return verificado() && uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['uid','c','t','day','n'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.c is map && request.resource.data.c.size() <= 100
+          && request.resource.data.day == hoy()
+          && request.resource.data.n is int
+          && request.resource.data.t == request.time;
+      }
+      allow read: if verificado() && uid == request.auth.uid;
+      allow create: if valido() && request.resource.data.n == 1;
+      allow update: if valido()
+          && (resource.data.get('day', 0) == request.resource.data.day
+              ? request.resource.data.n == resource.data.n + 1 && request.resource.data.n <= 5
+              : request.resource.data.n == 1);
+    }
+
+    // Team LMC: tabla de clasificación de las cartas (pública)
+    match /lmc_top/{uid} {
+      allow read: if true;
+      allow create, update: if verificado() && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','n','h','l','d','p','t','f'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.n is string && request.resource.data.n.size() <= 30
+                    && request.resource.data.get('f', '').size() <= 40000
+                    && (request.resource.data.get('f', '') == '' || request.resource.data.f.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+'))
+                    && request.resource.data.h is int && request.resource.data.l is int
+                    && request.resource.data.d is int && request.resource.data.d <= 500
+                    && request.resource.data.p is int
+                    && request.resource.data.t == request.time;
       allow delete: if esAdmin();
     }
   }
