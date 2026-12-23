@@ -118,7 +118,7 @@ service cloud.firestore {
       allow create: if valido() && (request.resource.data.n == 1 || esAdmin());
       allow update: if valido()
           && (esAdmin() || resource.data.get('day', 0) == request.resource.data.day
-              ? request.resource.data.n == resource.data.n + 1 && request.resource.data.n <= 5
+              ? request.resource.data.n == resource.data.n + 1 && request.resource.data.n <= 7
               : request.resource.data.n == 1);
     }
 

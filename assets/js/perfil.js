@@ -33,6 +33,6 @@ try{if(guest){keep({...s,pic});guest.done(name,pic,s)}else{await F.save(o,u,name
 catch(x){go.disabled=false;msg.textContent=x.code==="permission-denied"?"Faltan publicar las reglas nuevas de Firebase.":"No se pudo guardar. Inténtalo de nuevo."}};
 d.showModal()}
 function deco(){const a=document.querySelector(".lmc-acc-av");if(a){a.classList.add("pfd");a.dataset.deco=clean(local()).deco}}
-document.addEventListener("lmcauth",e=>{const u=e.detail;if(u?.emailVerified)F.load().then(o=>read(o,"lmc_perfil",u.uid)).then(p=>{if(p){keep({...clean(p),uid:u.uid});deco()}}).catch(()=>{})});
+document.addEventListener("lmcauth",e=>{const u=e.detail;if(u?.emailVerified)F.load().then(o=>read(o,"lmc_perfil",u.uid)).then(p=>{if(p){keep({...clean(p),uid:u.uid});deco()}else{const k="lmc-perfil-visto-"+u.uid;try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1")}catch(e){return}document.querySelectorAll("dialog.fbd[open]").forEach(d=>d.close());edit()}}).catch(()=>{})});
 new MutationObserver(()=>{const a=document.querySelector(".lmc-acc-av:not(.pfd)");if(a&&local().uid)deco()}).observe(document.body,{childList:true,subtree:true});
 F.profile=()=>edit();window.LMCPerfil={edit,card,avatar,modal,read,clean,local,okPic}})();
