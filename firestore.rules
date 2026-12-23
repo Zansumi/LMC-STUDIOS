@@ -1,0 +1,175 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Cambia el correo por el tuyo (debe ser el mismo que pongas en "admins" en index.html)
+    function esAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['zanjay444@gmail.com'];
+    }
+
+    match /opiniones/{uid} {
+      // Publico: solo opiniones aprobadas. Cada persona ve la suya. El admin ve todas.
+      allow read: if resource.data.ok == true
+                  || (request.auth != null && resource.data.uid == request.auth.uid)
+                  || esAdmin();
+
+      // Una opinión por persona (el id del documento es su uid), con correo verificado,
+      // sin aprobar, de 20 a 400 caracteres y calificación de 1 a 5.
+      allow create: if request.auth != null
+                    && request.auth.token.email_verified == true
+                    && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','n','txt','r','t','ok'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.ok == false
+                    && request.resource.data.n is string
+                    && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 30
+                    && request.resource.data.txt is string
+                    && request.resource.data.txt.size() >= 20 && request.resource.data.txt.size() <= 400
+                    && request.resource.data.r is int
+                    && request.resource.data.r >= 1 && request.resource.data.r <= 5
+                    && request.resource.data.t == request.time;
+
+      allow update: if esAdmin();                                   // aprobar
+      allow delete: if esAdmin() || (request.auth != null && uid == request.auth.uid);
+    }
+
+    function verificado() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    // Team LMC: solicitudes de ingreso (una por persona; solo tú las lees en la consola/admin)
+    match /solicitudes/{uid} {
+      allow read: if esAdmin();
+      allow create, update: if verificado() && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','email','alias','nom','con','why','sig','ver','t'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.alias is string && request.resource.data.alias.size() >= 1 && request.resource.data.alias.size() <= 60
+                    && request.resource.data.nom is string && request.resource.data.nom.size() <= 90
+                    && request.resource.data.con is string && request.resource.data.con.size() >= 1 && request.resource.data.con.size() <= 120
+                    && request.resource.data.why is string && request.resource.data.why.size() >= 30 && request.resource.data.why.size() <= 600
+                    && request.resource.data.sig is string && request.resource.data.sig.size() < 200000
+                    && request.resource.data.t == request.time;
+      allow delete: if esAdmin();
+    }
+
+    // LMC Studios: opiniones (se publican al instante, con sesión iniciada)
+    match /lmc_opiniones/{uid} {
+      allow read: if true;
+      allow create, update: if verificado() && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','n','txt','t'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.n is string && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 30
+                    && request.resource.data.txt is string && request.resource.data.txt.size() >= 20 && request.resource.data.txt.size() <= 400
+                    && request.resource.data.t == request.time;
+      allow delete: if esAdmin() || (verificado() && uid == request.auth.uid);
+    }
+
+    // LMC Studios: postulaciones al equipo (Builder, Dev, Renderista, Editor) (imágenes comprimidas dentro del documento)
+    match /lmc_builders/{uid} {
+      allow read: if esAdmin();
+      allow create, update: if verificado() && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','email','roles','n','con','exp','link','imgs','ver','t'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.n is string && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 40
+                    && request.resource.data.con is string && request.resource.data.con.size() >= 3 && request.resource.data.con.size() <= 100
+                    && request.resource.data.exp is string && request.resource.data.exp.size() >= 40 && request.resource.data.exp.size() <= 800
+                    && request.resource.data.link is string && request.resource.data.link.size() <= 200
+                    && request.resource.data.imgs is list && request.resource.data.imgs.size() <= 3
+                    && request.resource.data.roles is list && request.resource.data.roles.size() >= 1 && request.resource.data.roles.size() <= 4
+                    && request.resource.data.t == request.time;
+      allow delete: if esAdmin();
+    }
+
+    // Inscripciones a eventos (LMC Battles, Sin Armadura): una por persona y por evento.
+    // El id del documento es "<uid>_<evento>". Solo el admin las lee.
+    match /inscripciones/{id} {
+      allow read: if esAdmin();
+      allow create: if verificado()
+                    && request.resource.data.keys().hasOnly(['uid','email','ev','evn','nom','dc','resp','r','t'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.ev in ['battles','armadura','boxing']
+                    && id == request.auth.uid + '_' + request.resource.data.ev
+                    && request.resource.data.email is string && request.resource.data.email.size() <= 200
+                    && request.resource.data.evn is string && request.resource.data.evn.size() <= 80
+                    && request.resource.data.nom is string && request.resource.data.nom.size() >= 1 && request.resource.data.nom.size() <= 100
+                    && request.resource.data.dc is string && request.resource.data.dc.size() >= 1 && request.resource.data.dc.size() <= 100
+                    && request.resource.data.resp is string && request.resource.data.resp.size() <= 12000
+                    && request.resource.data.r is map
+                    && request.resource.data.t == request.time;
+      allow update: if false;
+      allow delete: if esAdmin();
+    }
+
+    // Team LMC: álbum de cartas (cada persona lee y guarda solo el suyo)
+    match /lmc_album/{uid} {
+      function hoy() { return (request.time.toMillis() - 21600000) / 86400000; }
+      function valido() {
+        return verificado() && uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['uid','c','t','day','n'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.c is map && request.resource.data.c.size() <= 100
+          && request.resource.data.day == hoy()
+          && request.resource.data.n is int
+          && request.resource.data.t == request.time;
+      }
+      allow read: if verificado() && uid == request.auth.uid;
+      allow create: if valido() && (request.resource.data.n == 1 || esAdmin());
+      allow update: if valido()
+          && (esAdmin() || resource.data.get('day', 0) == request.resource.data.day
+              ? request.resource.data.n == resource.data.n + 1 && request.resource.data.n <= 5
+              : request.resource.data.n == 1);
+    }
+
+    // Team LMC: tabla de clasificación de las cartas (pública)
+    match /lmc_top/{uid} {
+      allow read: if true;
+      allow create, update: if verificado() && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','n','h','l','d','p','t','f'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.n is string && request.resource.data.n.size() <= 30
+                    && request.resource.data.get('f', '').size() <= 40000
+                    && (request.resource.data.get('f', '') == '' || request.resource.data.f.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+'))
+                    && request.resource.data.h is int && request.resource.data.l is int
+                    && request.resource.data.d is int && request.resource.data.d <= 500
+                    && request.resource.data.p is int
+                    && request.resource.data.t == request.time;
+      allow delete: if esAdmin();
+    }
+
+    // NUEVO: perfil personalizado (decoración, portada, bio y redes)
+    match /lmc_perfil/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.token.email_verified == true
+                    && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','deco','ban','color','bio','links','t'])
+                    && request.resource.data.uid == uid
+                    && request.resource.data.bio is string && request.resource.data.bio.size() <= 120
+                    && request.resource.data.links is map && request.resource.data.links.size() <= 7
+                    && request.resource.data.t == request.time;
+      allow delete: if request.auth != null && uid == request.auth.uid;
+    }
+
+    // NUEVO: tabla de invitados (sesión anónima)
+    match /lmc_top_inv/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
+                    && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','n','h','l','d','p','f','deco','ban','color','bio','links','t'])
+                    && request.resource.data.uid == uid
+                    && request.resource.data.n is string && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 30
+                    && request.resource.data.h is int && request.resource.data.h >= 0 && request.resource.data.h <= 10000
+                    && request.resource.data.l is int && request.resource.data.l >= 0 && request.resource.data.l <= 10000
+                    && request.resource.data.d is int && request.resource.data.d >= 0 && request.resource.data.d <= 500
+                    && request.resource.data.p is int && request.resource.data.p >= 0 && request.resource.data.p <= 1000000
+                    && request.resource.data.f is string && request.resource.data.f.size() <= 40000
+                    && (request.resource.data.f == '' || request.resource.data.f.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+'))
+                    && request.resource.data.bio is string && request.resource.data.bio.size() <= 120
+                    && request.resource.data.links is map && request.resource.data.links.size() <= 7
+                    && request.resource.data.t == request.time;
+      allow delete: if esAdmin() || (request.auth != null && uid == request.auth.uid);
+    }
+
+  }
+}
