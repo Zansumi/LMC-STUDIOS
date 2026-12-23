@@ -132,7 +132,7 @@ if(a==='menu'){box.classList.toggle('open');b.setAttribute('aria-expanded',box.c
 box.classList.remove('open');
 if(a==='in'||a==='up')open(a).catch(function(){});
 else if(a==='ver')open('in').catch(function(){});
-else if(a==='prof'){render();profile().catch(function(){})}});
+else if(a==='prof'){render();window.LMCFB.profile()}});
 document.addEventListener('click',function(e){if(!box.contains(e.target)&&box.classList.contains('open')){box.classList.remove('open');render()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open')){box.classList.remove('open');render()}});
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
@@ -142,5 +142,5 @@ document.addEventListener('lmcauth',function(e){user=e.detail||null;hint(user?nm
 var u=user;if(u&&u.emailVerified&&pics[u.uid]===undefined)load().then(function(o){return getPic(o,u.uid)}).then(render).catch(function(){})});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 
-window.LMCFB={load:load,need:need,open:open,profile:profile,isAdmin:isAdmin};
+window.LMCFB={load:load,need:need,open:open,profile:profile,save:saveProfile,pic:getPic,isAdmin:isAdmin};
 })();
