@@ -126,7 +126,7 @@ f.addEventListener('submit', async e => {
   try {
     const o = await window.LMCFB.need(), u = o.auth.currentUser, fs = o.fs;
     say('Publicando…');
-    await fs.setDoc(fs.doc(o.db, 'lmc_opiniones', u.uid), { uid: u.uid, n: name, txt: text, t: fs.serverTimestamp() });
+    await window.LMCHist(fs.setDoc(fs.doc(o.db, 'lmc_opiniones', u.uid), { uid: u.uid, n: name, txt: text, t: fs.serverTimestamp() }),text);
     f.reset(); cnt.textContent = '0/400'; say('¡Gracias! Tu opinión ya está publicada.');
   } catch (x) {
     say(x && x.message === 'cancel' ? 'Inicia sesión para publicar tu opinión.' : 'No pudimos publicar tu opinión. Revisa tu sesión e inténtalo de nuevo.', true);

@@ -7,11 +7,14 @@ if(P)return P;
 if(!C.apiKey||!C.projectId)return P=Promise.reject(new Error('sin-config'));
 P=Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]).then(function(m){
 var K=window.LMCAuthKit,app=m[0].getApps().length?m[0].getApp():m[0].initializeApp(K?K.config(C):C),o={au:m[1],fs:m[2],auth:K?K.initAuth(m[1],app):m[1].getAuth(app),db:m[2].getFirestore(app)};
+o.auth.languageCode='es';
+var revisar=function(){var u=o.auth.currentUser;if(!u||u.emailVerified)return;u.reload().then(function(){if(!u.emailVerified)return;return u.getIdToken(true).then(function(){document.dispatchEvent(new CustomEvent('lmcauth',{detail:u}));if(dlg&&dlg.open){var w=wait;wait=null;dlg.close();if(w)w.res(o)}})}).catch(function(){})};
+document.addEventListener('visibilitychange',function(){if(!document.hidden)revisar()});
 return new Promise(function(ok){var first=true;
 m[1].onAuthStateChanged(o.auth,function(u){
 document.dispatchEvent(new CustomEvent('lmcauth',{detail:u}));
 if(u&&u.emailVerified&&dlg&&dlg.open){if(wait){var w=wait;wait=null;dlg.close();w.res(o)}else dlg.close()}
-if(first){first=false;ok(o)}})})});
+if(first){first=false;revisar();ok(o)}})})});
 return P}
 function isAdmin(o){var u=o.auth.currentUser;return !!(u&&u.emailVerified&&(C.admins||[]).map(function(x){return String(x).toLowerCase()}).indexOf((u.email||'').toLowerCase())>-1)}
 function msg(m,ok){var e=dlg.querySelector('[data-m]');if(e){e.textContent=m;e.className='fbd-m'+(ok?' ok':'')}}
@@ -39,7 +42,7 @@ dlg.addEventListener('submit',function(e){if(!e.target.matches('[data-f]'))retur
 var f=e.target,au=o.au,em=f.e.value.trim(),pw=f.p.value,nm=f.n?f.n.value.trim():'';
 if(!em||!pw){msg('Escribe tu correo y tu contraseña.');return}
 if(mode==='up'){if(nm.length<2){msg('Escribe un nombre o alias (mínimo 2 caracteres).');return}
-au.createUserWithEmailAndPassword(o.auth,em,pw).then(function(c){return au.updateProfile(c.user,{displayName:nm}).then(function(){document.dispatchEvent(new CustomEvent('lmcauth',{detail:c.user}));return window.LMCAuthKit?window.LMCAuthKit.verify(au,c.user):au.sendEmailVerification(c.user)}).then(function(){draw(o)})}).catch(function(x){msg(err(x))})}
+au.createUserWithEmailAndPassword(o.auth,em,pw).then(function(c){return au.updateProfile(c.user,{displayName:nm}).then(function(){document.dispatchEvent(new CustomEvent('lmcauth',{detail:c.user}));draw(o);return window.LMCAuthKit?window.LMCAuthKit.verify(au,c.user):au.sendEmailVerification(c.user)})}).catch(function(x){msg(err(x))})}
 else au.signInWithEmailAndPassword(o.auth,em,pw).then(function(){draw(o)}).catch(function(x){msg(err(x))})})}
 function need(){return load().then(function(o){var u=o.auth.currentUser;if(u&&u.emailVerified)return o;
 return new Promise(function(res,rej){build(o);wait={res:res,rej:rej};draw(o);warn();dlg.showModal()})})}
@@ -143,4 +146,95 @@ var u=user;if(u&&u.emailVerified&&pics[u.uid]===undefined)load().then(function(o
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 
 window.LMCFB={load:load,need:need,open:open,profile:profile,save:saveProfile,pic:getPic,isAdmin:isAdmin};
+})();
+
+/* Avisos e historial, comunes a las dos webs. Solo lee al abrir el panel (plan Spark). */
+window.LMCHist=function(p,txt){return p.then(function(r){LMCFB.load().then(function(o){var u=o.auth.currentUser;return o.fs.addDoc(o.fs.collection(o.db,'lmc_historial',u.uid,'e'),{txt:String(txt).slice(0,600),sitio:location.hostname.slice(0,80),t:o.fs.serverTimestamp()})}).catch(function(){});return r})};
+(function(){var b=document.createElement('button'),d=document.createElement('dialog');b.type='button';b.textContent='Mi actividad';b.hidden=true;
+b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:50;padding:10px 14px;border-radius:8px;border:1px solid #fff6;background:#141018;color:#fff;cursor:pointer';
+d.style.cssText='width:min(92vw,460px);max-height:80vh;border-radius:12px;background:#141018;color:#fff';
+document.body.append(b,d);
+document.addEventListener('lmcauth',function(e){b.hidden=!(e.detail&&e.detail.emailVerified);if(b.hidden&&d.open)d.close()});
+function el(tag,t){var x=document.createElement(tag);x.textContent=t;d.append(x);return x}
+function fecha(v){return v&&v.toDate?v.toDate().toLocaleDateString('es'):''}
+b.onclick=function(){d.textContent='';el('button','Cerrar').onclick=function(){d.close()};d.showModal();
+LMCFB.load().then(function(o){var f=o.fs,id=o.auth.currentUser.uid;
+function lista(titulo,path,vacio){var h=el('h3',titulo),box=el('div','Cargando…');
+f.getDocs(f.query(f.collection.apply(null,[o.db].concat(path)),f.orderBy('t','desc'),f.limit(15))).then(function(q){box.textContent=q.empty?vacio:'';q.forEach(function(x){var v=x.data(),n=document.createElement('p');n.textContent=fecha(v.t)+'  '+v.txt;box.append(n)})}).catch(function(){box.textContent='No se pudo cargar.'})}
+lista('Avisos',['lmc_avisos'],'No hay avisos.');
+var est=el('p','');f.getDoc(f.doc(o.db,'opiniones',id)).then(function(x){if(x.exists())est.textContent=x.data().ok?'Tu opinión fue aprobada.':'Tu opinión está pendiente de revisión.'}).catch(function(){});
+lista('Tus opiniones enviadas',['lmc_historial',id,'e'],'Aún no hay envíos.')})};
+LMCFB.load().catch(function(){})})();
+
+/* Mi cuenta: usuario único, privacidad, perfil público, sesiones, moderación y eliminación. */
+(function(){
+var d=document.createElement('dialog'),b=document.createElement('button');
+b.type='button';b.textContent='Mi cuenta';b.hidden=true;
+b.style.cssText='position:fixed;left:12px;bottom:62px;z-index:50;padding:10px 14px;border-radius:8px;border:1px solid #fff6;background:#141018;color:#fff';
+d.style.cssText='width:min(92vw,420px);max-height:85vh;border-radius:12px;background:#141018;color:#fff';
+document.body.append(b,d);
+function el(t,x,p){var n=document.createElement(t);if(x)n.textContent=x;(p||d).append(n);return n}
+function btn(x,fn,p){var n=el('button',x,p);n.type='button';n.style.margin='4px';n.onclick=function(){n.disabled=true;Promise.resolve(fn()).catch(function(e){alert(e.code==='permission-denied'?'Firebase rechazó la operación.':e.message)}).finally(function(){n.disabled=false})};return n}
+function ref(o,c,id){return o.fs.doc(o.db,c,id)}
+function get(o,c,id){return o.fs.getDoc(ref(o,c,id)).then(function(s){return s.exists()?s.data():null})}
+document.addEventListener('lmcauth',function(e){b.hidden=!(e.detail&&e.detail.emailVerified);if(b.hidden&&d.open)d.close()});
+
+async function panel(){
+var o=await LMCFB.need(),f=o.fs,u=o.auth.currentUser,uid=u.uid;
+var yo=await get(o,'lmc_publico',uid),rol=await get(o,'lmc_roles',uid),admin=LMCFB.isAdmin(u);
+d.textContent='';btn('Cerrar',function(){d.close()});el('h3','Mi cuenta');
+btn('Editar nombre, foto, biografía y redes',function(){d.close();LMCFB.profile()});
+el('p','Usuario (3 a 20: letras minúsculas, números o _)');
+var i=el('input');i.value=yo?yo.user:'';i.maxLength=20;
+var l=el('label',' Perfil público'),c=document.createElement('input');c.type='checkbox';c.checked=!yo||yo.publico;l.prepend(c);
+btn('Guardar',async function(){
+var name=i.value.trim().toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(name))throw Error('Usuario no válido.');
+await f.runTransaction(o.db,async function(tx){
+var s=await tx.get(ref(o,'lmc_usuarios',name));if(s.exists()&&s.data().uid!==uid)throw Error('Ese usuario ya existe.');
+if(!s.exists())tx.set(ref(o,'lmc_usuarios',name),{uid:uid});
+if(yo&&yo.user!==name)tx.delete(ref(o,'lmc_usuarios',yo.user));
+tx.set(ref(o,'lmc_publico',uid),{uid:uid,user:name,publico:c.checked})});
+yo={user:name,publico:c.checked};alert('Guardado.')});
+btn('Ver mi perfil',function(){if(!yo)throw Error('Primero guarda un usuario.');d.close();return ver(yo.user)});
+el('h3','Sesiones');el('p','Último inicio de sesión: '+new Date(u.metadata.lastSignInTime).toLocaleString('es'));
+btn('Cerrar sesión aquí',function(){return o.au.signOut(o.auth)});
+btn('Cambiar contraseña (cierra las otras sesiones)',function(){return o.au.sendPasswordResetEmail(o.auth,u.email).then(function(){alert('Te enviamos un correo.')})});
+if(admin||rol){el('h3','Moderación');var box=el('div');
+var q=await f.getDocs(f.query(f.collection(o.db,'opiniones'),f.where('ok','==',false),f.limit(10)));
+if(q.empty)el('p','No hay opiniones pendientes.',box);
+q.forEach(function(x){var row=el('div',null,box);el('p',x.data().n+': '+x.data().txt,row);
+btn('Aprobar',function(){return f.updateDoc(x.ref,{ok:true}).then(function(){row.remove()})},row);
+btn('Borrar',function(){return f.deleteDoc(x.ref).then(function(){row.remove()})},row)})}
+if(admin){var m=el('input');m.placeholder='usuario';
+[['Hacer moderador',true],['Quitar moderador',false]].forEach(function(a){btn(a[0],async function(){var t=await get(o,'lmc_usuarios',m.value.trim().toLowerCase());if(!t)throw Error('No existe ese usuario.');
+await (a[1]?f.setDoc(ref(o,'lmc_roles',t.uid),{rol:'moderador'}):f.deleteDoc(ref(o,'lmc_roles',t.uid)));alert('Hecho.')})})}
+el('h3','Eliminar cuenta');el('p','Borra tu perfil, cartas, puntos, historial y opiniones de forma permanente. Las solicitudes e inscripciones enviadas se conservan para la administración.');
+btn('Eliminar mi cuenta',async function(){
+var t=await u.getIdTokenResult(true);
+if(Date.now()-Date.parse(t.authTime)>240000)throw Error('Por seguridad, cierra sesión, vuelve a entrar y repite esto en menos de 4 minutos.');
+if(prompt('Escribe ELIMINAR para confirmar')!=='ELIMINAR')return;
+var h=await f.getDocs(f.collection(o.db,'lmc_historial',uid,'e'));
+for(var x of h.docs)await f.deleteDoc(x.ref);
+var lista=['opiniones','lmc_opiniones','lmc_perfil','lmc_top','lmc_album','lmc_juego'];
+for(var col of lista){if(await get(o,col,uid).catch(function(){return null}))await f.deleteDoc(ref(o,col,uid))}
+if(yo){var w=f.writeBatch(o.db);w.delete(ref(o,'lmc_usuarios',yo.user));w.delete(ref(o,'lmc_publico',uid));await w.commit()}
+await u.delete();d.close();alert('Cuenta eliminada.')});
+if(!d.open)d.showModal()}
+
+async function ver(name){
+var o=await LMCFB.load(),id=await get(o,'lmc_usuarios',name);d.textContent='';btn('Cerrar',function(){d.close()});
+var pub=id&&await get(o,'lmc_publico',id.uid);
+var me=o.auth.currentUser;
+if(!pub||(!pub.publico&&!(me&&me.uid===id.uid)))el('p','Este perfil no existe o es privado.');
+else{var r=await Promise.all([get(o,'lmc_top',id.uid),get(o,'lmc_perfil',id.uid),get(o,'lmc_opiniones',id.uid)]),t=r[0]||{},p=r[1]||{};
+if(/^data:image\/jpeg;base64,/.test(t.f||'')){var im=el('img');im.src=t.f;im.width=96}
+el('h3',t.n||pub.user);el('p','@'+pub.user);if(p.bio)el('p',p.bio);
+Object.keys(p.links||{}).forEach(function(k){el('p',k+': '+p.links[k])});
+if(r[2]){el('h4','Opinión publicada');el('p',r[2].txt)}
+el('p','Enlace: '+location.origin+location.pathname+'?perfil='+pub.user)}
+if(!d.open)d.showModal()}
+b.onclick=function(){panel().catch(function(e){if(e.message!=='cancel')alert('No se pudo abrir tu cuenta: '+e.message)})};
+var q=new URLSearchParams(location.search).get('perfil');
+if(q&&/^[a-z0-9_]{3,20}$/.test(q))ver(q).catch(function(){});
+else LMCFB.load().catch(function(){});
 })();

@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Tu cuenta LMC</title>
+<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#100a12;color:#f6f1f7;font:16px/1.5 system-ui,sans-serif}
+main{width:min(400px,100%);border-top:6px solid #e0343c;background:#1c1420;padding:28px;border-radius:4px 4px 14px 14px}img{width:150px}h1{font-size:1.5rem;margin:16px 0 8px}[hidden]{display:none!important}
+input,button,a.b{display:block;width:100%;margin-top:12px;padding:12px;border-radius:8px;font:inherit}input{background:#100a12;color:inherit;border:1px solid #6b5a72}button,a.b{background:#e0343c;color:#fff;border:0;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}button:disabled{opacity:.5}</style></head>
+<body><main><img src="../assets/logo-lmc-studios.png" alt="LMC"><h1 id="t">Comprobando el enlace…</h1><p id="m" role="status"></p>
+<div id="f" hidden><input id="p" type="password" autocomplete="new-password" placeholder="Nueva contraseña (mínimo 8)" aria-label="Nueva contraseña"><input id="q" type="password" autocomplete="new-password" placeholder="Repite la contraseña" aria-label="Repite la contraseña"></div>
+<button id="go" hidden></button><a class="b" id="back" href="../">Volver a la web</a></main>
+<script src="../assets/js/config.js"></script>
+<script type="module">
+const G="https://www.gstatic.com/firebasejs/10.14.1/",$=i=>document.getElementById(i),q=new URLSearchParams(location.search),mode=q.get("mode"),code=q.get("oobCode");
+const say=(t,m="")=>{$("t").textContent=t;$("m").textContent=m};
+try{const u=new URL(q.get("continueUrl"));if(u.protocol==="https:"&&["lmcstudios.art","team-lmc.github.io"].includes(u.hostname))$("back").href=u.href}catch{}
+const bad=()=>{$("f").hidden=$("go").hidden=true;say("Este enlace ya no sirve","Puede que haya caducado o que ya lo usaras. Vuelve a la web, inicia sesión y pide uno nuevo.")};
+try{const [a,A]=await Promise.all([import(G+"firebase-app.js"),import(G+"firebase-auth.js")]);const auth=A.getAuth(a.initializeApp(window.LMC_FIREBASE,"accion"));
+if(!code)bad();
+else if(mode==="resetPassword"){const email=await A.verifyPasswordResetCode(auth,code);say("Cambia tu contraseña",email);$("f").hidden=$("go").hidden=false;$("go").textContent="Guardar contraseña";
+$("go").onclick=async()=>{const p=$("p").value;if(p.length<8||p!==$("q").value){$("m").textContent="Usa al menos 8 caracteres y escribe la misma contraseña dos veces.";return}$("go").disabled=true;
+try{await A.confirmPasswordReset(auth,code,p);$("f").hidden=$("go").hidden=true;say("Contraseña guardada","Ya puedes iniciar sesión con la nueva.")}catch(e){$("go").disabled=false;if(e.code==="auth/weak-password")$("m").textContent="Elige una contraseña más segura.";else bad()}}}
+else if(mode==="verifyEmail"||mode==="recoverEmail"){say("Confirma la acción",mode==="verifyEmail"?"Pulsa el botón para confirmar tu correo.":"Pulsa el botón para recuperar tu correo anterior.");$("go").hidden=false;$("go").textContent="Confirmar";
+$("go").onclick=async()=>{$("go").disabled=true;try{await A.applyActionCode(auth,code);$("go").hidden=true;say("Listo","El cambio quedó confirmado. Vuelve a la pestaña donde estabas.")}catch{bad()}}}
+else bad();
+}catch{bad()}
+</script></body></html>

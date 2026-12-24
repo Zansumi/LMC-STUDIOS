@@ -9,11 +9,38 @@ service cloud.firestore {
         && request.auth.token.email in ['zanjay444@gmail.com'];
     }
 
+    function esMod() {
+      return esAdmin() || (request.auth != null && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/lmc_roles/$(request.auth.uid)));
+    }
+    function dueno(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    match /lmc_roles/{uid} { allow read: if dueno(uid) || esAdmin(); allow write: if esAdmin(); }
+
+    match /lmc_usuarios/{name} {
+      allow get: if true;
+      allow create: if dueno(request.resource.data.uid) && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['uid']) && name.matches('^[a-z0-9_]{3,20}$')
+        && getAfter(/databases/$(database)/documents/lmc_publico/$(request.auth.uid)).data.user == name;
+      allow delete: if dueno(resource.data.uid);
+    }
+
+    match /lmc_publico/{uid} {
+      allow get: if true;
+      allow create, update: if dueno(uid) && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['uid','user','publico'])
+        && request.resource.data.uid == uid && request.resource.data.publico is bool
+        && getAfter(/databases/$(database)/documents/lmc_usuarios/$(request.resource.data.user)).data.uid == uid
+        && (resource == null || resource.data.user == request.resource.data.user
+            || !existsAfter(/databases/$(database)/documents/lmc_usuarios/$(resource.data.user)));
+      allow delete: if dueno(uid);
+    }
+
     match /opiniones/{uid} {
       // Publico: solo opiniones aprobadas. Cada persona ve la suya. El admin ve todas.
       allow read: if resource.data.ok == true
                   || (request.auth != null && resource.data.uid == request.auth.uid)
-                  || esAdmin();
+                  || esMod();
 
       // Una opinión por persona (el id del documento es su uid), con correo verificado,
       // sin aprobar, de 20 a 400 caracteres y calificación de 1 a 5.
@@ -31,8 +58,8 @@ service cloud.firestore {
                     && request.resource.data.r >= 1 && request.resource.data.r <= 5
                     && request.resource.data.t == request.time;
 
-      allow update: if esAdmin();                                   // aprobar
-      allow delete: if esAdmin() || (request.auth != null && uid == request.auth.uid);
+      allow update: if esMod() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ok']);
+      allow delete: if esMod() || dueno(uid);
     }
 
     function verificado() {
@@ -63,7 +90,7 @@ service cloud.firestore {
                     && request.resource.data.n is string && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 30
                     && request.resource.data.txt is string && request.resource.data.txt.size() >= 20 && request.resource.data.txt.size() <= 400
                     && request.resource.data.t == request.time;
-      allow delete: if esAdmin() || (verificado() && uid == request.auth.uid);
+      allow delete: if esMod() || (verificado() && uid == request.auth.uid);
     }
 
     // LMC Studios: postulaciones al equipo (Builder, Dev, Renderista, Editor) (imágenes comprimidas dentro del documento)
@@ -103,7 +130,23 @@ service cloud.firestore {
     }
 
     // Team LMC: álbum de cartas (cada persona lee y guarda solo el suyo)
+    match /lmc_avisos/{id} {
+      allow read: if request.auth != null && request.auth.token.email_verified == true;
+      allow write: if esAdmin();
+    }
+    match /lmc_historial/{uid}/e/{id} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow delete: if dueno(uid);
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && request.resource.data.keys().hasOnly(['txt','sitio','t'])
+        && request.resource.data.txt is string && request.resource.data.txt.size() <= 600
+        && request.resource.data.sitio is string && request.resource.data.sitio.size() <= 80
+        && request.resource.data.t == request.time;
+    }
+
     match /lmc_album/{uid} {
+      allow delete: if dueno(uid);
       function hoy() { return (request.time.toMillis() - 21600000) / 86400000; }
       function valido() {
         return verificado() && uid == request.auth.uid
@@ -117,9 +160,45 @@ service cloud.firestore {
       allow read: if verificado() && uid == request.auth.uid;
       allow create: if valido() && (request.resource.data.n == 1 || esAdmin());
       allow update: if valido()
-          && (esAdmin() || resource.data.get('day', 0) == request.resource.data.day
+          && (esAdmin() || (resource.data.get('day', 0) == request.resource.data.day
               ? request.resource.data.n == resource.data.n + 1 && request.resource.data.n <= 7
-              : request.resource.data.n == 1);
+              : request.resource.data.n == 1));
+    }
+
+    // Minijuegos: puntos, récords y canjes
+    match /lmc_juego/{uid} {
+      allow delete: if dueno(uid);
+      function mio() { return verificado() && uid == request.auth.uid; }
+      function nuevo() { return request.resource.data; }
+      function dif() { return nuevo().diff(resource.data).affectedKeys(); }
+      function gana() { return nuevo().pts - resource.data.pts; }
+      allow read: if mio();
+      allow create: if mio() && nuevo().keys().hasOnly(['uid','pts','rec','canjes','ini','t'])
+        && nuevo().uid == uid && nuevo().pts == 0 && nuevo().rec == 0 && nuevo().canjes == 0
+        && nuevo().ini == request.time && nuevo().t == request.time;
+      allow update: if mio() && nuevo().t == request.time && (
+           (dif().hasOnly(['ini','t']) && nuevo().ini == request.time)
+        || (dif().hasOnly(['pts','rec','ini','t']) && nuevo().ini == request.time
+            && gana() is int && gana() >= 0 && gana() <= 100
+            && request.time.toMillis() - resource.data.ini.toMillis() >= gana() * 1000
+            && nuevo().rec is int && nuevo().rec >= resource.data.rec
+            && (nuevo().rec == resource.data.rec || nuevo().rec == gana()))
+        || (dif().hasOnly(['pts','canjes','t']) && nuevo().canjes == resource.data.canjes + 1
+            && (resource.data.pts - nuevo().pts) in [20,40,60] && nuevo().pts >= 0));
+    }
+
+    match /lmc_album/{uid} {
+      allow delete: if dueno(uid);
+      function canje() {
+        return verificado() && uid == request.auth.uid
+          && getAfter(/databases/$(database)/documents/lmc_juego/$(uid)).data.canjes
+             == get(/databases/$(database)/documents/lmc_juego/$(uid)).data.canjes + 1;
+      }
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['c','t'])
+        && request.resource.data.c is map && request.resource.data.c.size() <= 100 && canje();
+      allow create: if request.resource.data.keys().hasOnly(['uid','c','t','day','n'])
+        && request.resource.data.uid == uid && request.resource.data.n == 0
+        && request.resource.data.day == (request.time.toMillis() - 21600000) / 86400000 && canje();
     }
 
     // Team LMC: tabla de clasificación de las cartas (pública)
@@ -135,12 +214,14 @@ service cloud.firestore {
                     && request.resource.data.d is int && request.resource.data.d <= 500
                     && request.resource.data.p is int
                     && request.resource.data.t == request.time;
-      allow delete: if esAdmin();
+      allow delete: if esAdmin() || dueno(uid);
     }
 
     // NUEVO: perfil personalizado (decoración, portada, bio y redes)
     match /lmc_perfil/{uid} {
-      allow read: if true;
+      allow read: if dueno(uid) || esAdmin()
+        || !exists(/databases/$(database)/documents/lmc_publico/$(uid))
+        || get(/databases/$(database)/documents/lmc_publico/$(uid)).data.publico == true;
       allow create, update: if request.auth != null && request.auth.token.email_verified == true
                     && uid == request.auth.uid
                     && request.resource.data.keys().hasOnly(['uid','deco','ban','color','bio','links','t'])
