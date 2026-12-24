@@ -154,9 +154,15 @@ window.LMCHist=function(p,txt){return p.then(function(r){LMCFB.load().then(funct
 b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:50;padding:10px 14px;border-radius:8px;border:1px solid #fff6;background:#141018;color:#fff;cursor:pointer';
 d.style.cssText='width:min(92vw,460px);max-height:80vh;border-radius:12px;background:#141018;color:#fff';
 document.body.append(b,d);
+var caja;
+function ref(o,c,id){return o.fs.doc(o.db,c,id)}
+function get(o,c,id){return o.fs.getDoc(ref(o,c,id)).then(function(s){return s.exists()?s.data():null})}
+function el(t,x,p){var n=document.createElement(t);if(x!=null)n.textContent=x;(p||caja).appendChild(n);return n}
+function btn(x,fn,p){var n=el('button',x,p);n.type='button';n.onclick=async function(){n.disabled=true;try{await fn()}catch(e){alert(e.code==='permission-denied'?'Firebase rechazó la operación. Revisa las reglas.':e.message)}n.disabled=false};return n}
+function cerrar(){document.querySelectorAll('dialog[open]').forEach(function(m){m.close()})}
 async function panel(box0){
 var o=await LMCFB.need(),f=o.fs,u=o.auth.currentUser,uid=u.uid;
-var yo=await get(o,'lmc_publico',uid),rol=await get(o,'lmc_roles',uid),admin=LMCFB.isAdmin(u);
+var yo=await get(o,'lmc_publico',uid),rol=await get(o,'lmc_roles',uid),admin=LMCFB.isAdmin(o);
 caja=box0;caja.textContent='';el('p','Correo: '+u.email);el('p','Rol: '+(admin?'Administrador':rol?'Moderador':'Usuario'));
 el('p','Usuario (3 a 20: letras minúsculas, números o _)');
 var i=el('input');i.value=yo?yo.user:'';i.maxLength=20;
