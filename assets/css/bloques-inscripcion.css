@@ -1,0 +1,100 @@
+/* LMC Studios · formulario de inscripción con el diseño «Atardecer rojo».
+   Solo apariencia. El tema de Sin Armadura (html.sa) conserva su blanco y negro. */
+:root{--bg:#0b0b0c;--bg-rgb:11,11,12;--panel:#1c1819;--line:#2c2627;--line2:#463c3e;--text:#f4f2f0;--text2:#dcd6d3;--muted:#b7afac;--red:#d91c2a;--pink:#d91c2a;--red-soft:#ff7a82;--grad:#d91c2a;--glow:transparent;
+  --perfil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='48' shape-rendering='crispEdges'%3E%3Cpath d='M0 48V32h32V16h32V0h48v16h16v16h48V16h32V0h64v16h32v16h32V16h16V0h32v16h48v16h16V16h32V0h16v16h16v16h32v16z'/%3E%3C/svg%3E")}
+body{background:var(--bg);font-size:17px}
+html:not(.sa) body{background:var(--bg) url(../mundo/roca.webp) 50% 0/640px}
+html:not(.sa) .hero:before{background:var(--bg) url(../mundo/roca.webp) 50% 0/640px!important}
+#bg{display:none}
+h1,h2,h3{letter-spacing:-.035em}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:0}
+
+/* Entrada */
+#gate{background:linear-gradient(rgba(11,11,12,.35),rgba(11,11,12,.7)),#240a0d url(../mundo/inscripcion.webp) 62% 50%/cover no-repeat;-webkit-backdrop-filter:none;backdrop-filter:none}
+.gate-btn{gap:8px;border-radius:0}
+.gate-logo{width:clamp(210px,46vw,320px);height:auto;padding:0;background:none;border:0;border-radius:0;box-shadow:none!important;animation:logoIn .8s cubic-bezier(.2,.9,.25,1.15) both!important}
+.gate-btn:hover .gate-logo{transform:none}
+.gate-title,.gate-title b{color:#17110f}
+.gate-title{padding:20px 28px 25px;background:#fff;box-shadow:inset 0 -6px 0 #cdbfbd;font-size:clamp(20px,3vw,26px);letter-spacing:-.02em}
+.gate-title b{color:#b81722;font-weight:800}
+.gate-title:after{display:none}
+.gate-btn:hover .gate-title{background:#d91c2a;color:#fff;box-shadow:inset 0 -6px 0 #96101b}
+.gate-btn:hover .gate-title b{color:#fff}
+.gate-btn:focus-visible .gate-title{outline:3px solid #fff;outline-offset:4px}
+
+/* Barra */
+.topbar{background:#141415;border:0;font-size:14px;color:#c9c4c2}
+.tb-logo span{border:0}.tb-logo:hover{color:#ff9aa0;transform:none}.tb-logo:hover img{transform:none}
+.nav{background:#0b0b0c;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:10px 20px}
+.nav:after{height:4px;bottom:0}
+.brand,html.sa .brand{padding:0;background:none;border:0;border-radius:0;box-shadow:none;animation:none}
+.brand:before,.brand:after{display:none!important}
+.brand img,html.sa .brand img{height:64px;animation:none}
+.brand:hover{transform:none}
+
+/* Cabecera con la arena */
+html:not(.sa) .hero{min-height:clamp(380px,30vw,540px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px 80px;background:linear-gradient(rgba(16,4,6,.3),rgba(16,4,6,.5)),#240a0d url(../mundo/inscripcion.webp) 50% 58%/cover no-repeat}
+html:not(.sa) .hero:before{inset:auto 0 -1px;z-index:0;height:48px;background:var(--bg);animation:none;-webkit-mask:var(--perfil) 0 0/512px 48px repeat-x;mask:var(--perfil) 0 0/512px 48px repeat-x}
+.hero-tag,html.sa .hero-tag{padding:0;border:0;border-radius:0;background:none;color:#fff;font-size:18px;font-weight:600;letter-spacing:0;text-transform:none}
+.hero-tag i{display:none}
+html:not(.sa) .hero h1{margin:0;background:none;color:#fff;-webkit-text-fill-color:#fff;font-size:clamp(56px,8.6vw,136px);line-height:.95;letter-spacing:-.045em;animation:rise .8s var(--ease) both}
+.hero p{color:#fff;font-size:19px;font-weight:500;margin-top:18px}
+
+/* Formulario */
+main{width:min(1240px,100% - 40px)}
+html:not(.sa) main{margin-top:12px}
+.panel,html.sa .panel{border:0;border-radius:0;background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}
+.st b,html.sa .st b{border-radius:0;width:36px;height:36px;border:0;background:var(--line2);color:#fff;font-size:15px}
+.st{font-size:16px}
+.st.on b{color:#fff;background:var(--red);box-shadow:inset 0 -4px 0 #96101b}
+.st.dn b{background:var(--red)}
+html.sa .st.on b,html.sa .st.dn b{background:#fff;color:#000;box-shadow:none}
+.ln{height:4px;background:var(--line2)}
+.step h2{font-size:clamp(30px,3.6vw,50px);font-weight:800}
+.q>label,.q>.l{font-size:18px}.hint,.err{font-size:15px}
+input[type=text],input[type=number],textarea,.auth input[type=email],.auth input[type=password]{border:0;border-radius:0;background:#151213;box-shadow:inset 0 0 0 2px var(--line2);font-size:17px}
+input[type=text]:focus,input[type=number]:focus,textarea:focus,.auth input[type=email]:focus,.auth input[type=password]:focus{transform:none;box-shadow:inset 0 0 0 3px var(--red-soft)}
+.opt,html.sa .opt{border:0;border-radius:0;background:#332c2e;min-height:58px;font-weight:600;padding:12px 18px 16px;box-shadow:inset 0 -4px 0 #151213}
+html.sa .opt{background:#1c1c1c;box-shadow:inset 0 -4px 0 #000}
+.opt:hover{transform:none;filter:brightness(1.14)}
+.opt:has(input:checked){background:var(--red);box-shadow:inset 0 -4px 0 #96101b;animation:none}
+html.sa .opt:has(input:checked){background:#fff;color:#000;box-shadow:inset 0 -4px 0 #bbb}
+.opt:has(input:checked) .wm small,.opt:has(input:checked) .hint{color:inherit}
+.opt:has(input:checked) .wm img{filter:none}
+.opt input,.opt input[type=checkbox],td input{border-radius:0;border-color:#8b7f80}
+.opt input:before,td input:before{border-radius:0}
+.opt input:checked,td input:checked{background:#fff;border-color:#fff}
+.opt input:checked:before,td input:checked:before{background:#d91c2a}
+html.sa .opt input:checked{background:#000}html.sa .opt input:checked:before{background:#fff}
+.opt .wm b,.opt .wm small{letter-spacing:0;text-transform:none}
+.opt .wm b{font-size:20px}.opt .wm small{font-size:15px}
+.follow,.auth,.q.qnote p,.senderr,html.sa .follow{border:0;border-radius:0;background:#151213}
+.fa,.fa .av,.fa .av img,.lkx,.addlk,.ab,#authDlg{border-radius:0}
+.fa{border:0;background:#332c2e}.fa:hover{transform:none}
+.fa .go2,html.sa .fa .go2{border-radius:0;border:0;background:var(--red);color:#fff;text-transform:none;letter-spacing:0;font-size:15px}
+html.sa .fa .go2{background:#fff;color:#000}
+.fa .xb{border-radius:0}
+.btn,.sec,html.sa .btn,html.sa .sec{border:0;border-radius:0;min-height:58px;padding:0 28px 5px;font:600 17px/1.2 var(--body);letter-spacing:0;text-transform:none;box-shadow:inset 0 -5px 0 #96101b;transition:filter .15s}
+.sec{background:#332c2e;color:#fff;box-shadow:inset 0 -5px 0 #0b0b0c}
+html.sa .btn{box-shadow:inset 0 -5px 0 #bbb}html.sa .sec{background:#1c1c1c;color:#fff;box-shadow:inset 0 -5px 0 #000}
+.btn:hover,.sec:hover{transform:none;translate:none;filter:brightness(1.14);box-shadow:inset 0 -5px 0 #96101b}
+.sec:hover{background:#332c2e;box-shadow:inset 0 -5px 0 #0b0b0c}
+.btn:active,.sec:active{transform:none;padding:5px 28px 0;box-shadow:inset 0 5px 0 #96101b}
+.btn:disabled{transform:none;box-shadow:none}
+.lk input{min-height:56px}.lkx{height:56px;width:56px}
+footer{border:0;padding:56px 20px 64px;font-size:16px}
+footer small{font-size:15px}
+@media(max-width:820px){
+  .brand img,html.sa .brand img{height:52px}
+  html:not(.sa) .hero{background-image:linear-gradient(rgba(16,4,6,.2),rgba(16,4,6,.5)),url(../mundo/inscripcion-cel.webp);background-position:50% 50%}
+  #gate{background-image:linear-gradient(rgba(11,11,12,.3),rgba(11,11,12,.65)),url(../mundo/inscripcion-cel.webp);background-position:50% 50%}
+  main{width:calc(100% - 24px)}.panel{padding:28px 16px}
+  .q>label,.q>.l,.err{text-align:center}
+  html:not(.sa) .hero h1{font-size:clamp(50px,15.5vw,96px)}
+}
+html.sa .hero h1:not(:has(img)){font-size:clamp(46px,7vw,104px);line-height:1;letter-spacing:-.03em}
+html.sa input[type=text],html.sa input[type=number],html.sa textarea{border-radius:0}
+#bk[style*="hidden"]{display:none}
+.opts{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+footer .lg-herxe{display:block;margin-top:14px}
+footer .lg-herxe a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px}
