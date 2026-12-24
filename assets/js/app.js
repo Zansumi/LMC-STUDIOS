@@ -405,7 +405,8 @@ const DISCORD_ANUNCIO = {
   const list = [
     ...projects.filter(p => p.status === 'Próximo evento').map(p => ({badge:p.status, title:p.name, desc:p.desc, href:'/proyecto/' + p.slug, img:A + p.img})),
     ...projects.filter(p => p.slug === 'lmc-battles').map(p => ({badge:'Evento finalizado', title:p.name, desc:'Ya tenemos ganadores: ElAlas90 y Yegopalth. Tercer lugar: Dramauder.', href:'/proyecto/' + p.slug, img:A + 'lmc-battles-ganadores.png', logo:true})),
-    // Para volver a mostrar el teaser o el tuit, agregar aquí: {video:true}, {tweet:true},
+    {video:true},
+    {tweet:true},
     {badge:'Beta', title:'LMC Launcher', desc:'Launcher de uso exclusivo para eventos. La descarga estará disponible en el próximo evento.', href:'/launcher', img:A + 'lmcstudios.png', logo:true},
     ...projects.filter(p => p.news && p.slug !== 'lmc-battles' && p.status !== 'Próximo evento').sort((x, y) => y.date.localeCompare(x.date)).slice(0, 2).map(p => ({badge:p.status || p.cat, title:p.name, desc:p.desc, href:'/proyecto/' + p.slug, img:A + p.img})),
   ];
